@@ -92,6 +92,7 @@ cd veriops && pip install -e .
   title  = {{VeriOps: Auditing Goodhart's Law and Verifier-Truth Gaps in Stateful Operational RLVR}},
   author = {{Baraa Albetar}},
   year   = {{2026}},
+  doi    = {{10.5281/zenodo.25836043}},
   url    = {{https://github.com/BaraaAlb/veriops}}
 }}
 ```
@@ -119,6 +120,8 @@ tags:
 
 # VeriOps QLoRA Adapters for `Qwen2.5-Coder-3B-Instruct`
 
+[![DOI](https://zenodo.org/badge/github/1519494973.svg)](https://doi.org/10.5281/zenodo.25836043)
+
 This repository releases all four controlled QLoRA post-training adapters ($r=16, \\alpha=32$, 7 linear projections) trained on `Qwen/Qwen2.5-Coder-3B-Instruct` over the 600-task in-distribution split of **VeriOps-Bench** ([{username}/veriops-bench](https://huggingface.co/datasets/{username}/veriops-bench)):
 
 - `sft/` — 3-epoch QLoRA SFT on gold `<think>` + `<plan>` workflows (`val_strict = 95.0%`)
@@ -127,6 +130,7 @@ This repository releases all four controlled QLoRA post-training adapters ($r=16
 - `sft_grpo_strict/` — 75-step warm-start GRPO-Strict initialized from `sft/` (empirical study of SFT entropy collapse)
 
 - **Code & Verifier Sandbox:** [https://github.com/BaraaAlb/veriops](https://github.com/BaraaAlb/veriops)
+- **Zenodo Archival Record (DOI):** [https://doi.org/10.5281/zenodo.25836043](https://doi.org/10.5281/zenodo.25836043)
 - **Preprint PDF:** [paper/main.pdf](https://github.com/BaraaAlb/veriops/blob/main/paper/main.pdf)
 
 ## Benchmark Summary (`Qwen2.5-Coder-3B-Instruct` Family)
@@ -163,6 +167,7 @@ model = PeftModel.from_pretrained(
   title  = {{VeriOps: Auditing Goodhart's Law and Verifier-Truth Gaps in Stateful Operational RLVR}},
   author = {{Baraa Albetar}},
   year   = {{2026}},
+  doi    = {{10.5281/zenodo.25836043}},
   url    = {{https://github.com/BaraaAlb/veriops}}
 }}
 ```
