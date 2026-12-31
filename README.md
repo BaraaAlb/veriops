@@ -1,5 +1,11 @@
 # VeriOps: Auditing Goodhart's Law and Verifier-Truth Gaps in Stateful Operational RLVR
 
+[![DOI](https://zenodo.org/badge/github/1519494973.svg)](https://doi.org/10.5281/zenodo.25836043)
+[![Hugging Face Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-BaraaAl%2Fveriops--bench-FFD21E)](https://huggingface.co/datasets/BaraaAl/veriops-bench)
+[![Hugging Face Adapters](https://img.shields.io/badge/%F0%9F%A4%97%20Adapters-Qwen2.5--Coder--3B-blue)](https://huggingface.co/BaraaAl/veriops-qwen2.5-coder-3b-adapters)
+[![Preprint PDF](https://img.shields.io/badge/Preprint-PDF%20(24%20pp.)-b31b1b)](https://github.com/BaraaAlb/veriops/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 **VeriOps** is a procedural, contamination-free benchmark (**VeriOps-Bench**), sub-2 ms multi-database SQLite verification sandbox (**VeriOps-Env**), and end-to-end reproducible RLVR research codebase built to audit **Goodhart's Law**, the **Verifier-Truth Gap ($\Delta_{\text{VT}}$)**, and small-model post-training dynamics in stateful operational SQL agents.
 
 ![VeriOps Architecture](paper/figures/fig1_architecture.png)
@@ -157,6 +163,7 @@ If you find **VeriOps-Bench** or **VeriOps-Env** useful, please cite:
   title  = {VeriOps: Auditing Goodhart's Law and Verifier-Truth Gaps in Stateful Operational RLVR},
   author = {Baraa Albetar},
   year   = {2026},
+  doi    = {10.5281/zenodo.25836043},
   url    = {https://github.com/BaraaAlb/veriops}
 }
 ```

@@ -169,7 +169,7 @@ model = PeftModel.from_pretrained(
 """
 
 
-def publish(token: Optional[str] = None, skip_adapters: bool = False) -> None:
+def publish(token: Optional[str] = None, skip_adapters: bool = False, skip_dataset: bool = False) -> None:
     root = Path(__file__).resolve().parents[1]
     api = HfApi(token=token)
     who = api.whoami()
@@ -177,24 +177,25 @@ def publish(token: Optional[str] = None, skip_adapters: bool = False) -> None:
     print(f"Authenticated on Hugging Face as: {username}")
 
     # 1. Dataset repo: <username>/veriops-bench
-    ds_repo = f"{username}/veriops-bench"
-    api.create_repo(repo_id=ds_repo, repo_type="dataset", exist_ok=True, private=False)
-    api.upload_file(
-        path_or_fileobj=DATASET_CARD.format(username=username).encode("utf-8"),
-        path_in_repo="README.md",
-        repo_id=ds_repo,
-        repo_type="dataset",
-        commit_message="Add VeriOps-Bench dataset card",
-    )
-    api.upload_folder(
-        folder_path=str(root / "data"),
-        path_in_repo="data",
-        repo_id=ds_repo,
-        repo_type="dataset",
-        allow_patterns=["*.jsonl"],
-        commit_message="Upload 980-task VeriOps-Bench splits (seed=42)",
-    )
-    print(f"Published dataset: https://huggingface.co/datasets/{ds_repo}")
+    if not skip_dataset:
+        ds_repo = f"{username}/veriops-bench"
+        api.create_repo(repo_id=ds_repo, repo_type="dataset", exist_ok=True, private=False)
+        api.upload_file(
+            path_or_fileobj=DATASET_CARD.format(username=username).encode("utf-8"),
+            path_in_repo="README.md",
+            repo_id=ds_repo,
+            repo_type="dataset",
+            commit_message="Add VeriOps-Bench dataset card",
+        )
+        api.upload_folder(
+            folder_path=str(root / "data"),
+            path_in_repo="data",
+            repo_id=ds_repo,
+            repo_type="dataset",
+            allow_patterns=["*.jsonl"],
+            commit_message="Upload 980-task VeriOps-Bench splits (seed=42)",
+        )
+        print(f"Published dataset: https://huggingface.co/datasets/{ds_repo}")
 
     if skip_adapters:
         return
@@ -224,6 +225,7 @@ def publish(token: Optional[str] = None, skip_adapters: bool = False) -> None:
             path_in_repo=subfolder,
             repo_id=model_repo,
             repo_type="model",
+            ignore_patterns=["ref/*", "ref/**"],
             commit_message=f"Upload {subfolder} QLoRA adapter",
         )
         print(f"  Uploaded adapter subfolder: {subfolder}/")
@@ -234,8 +236,9 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Publish VeriOps dataset and adapters to Hugging Face Hub.")
     parser.add_argument("--token", default=None, help="Hugging Face write token (optional if logged in via hf auth login)")
     parser.add_argument("--skip-adapters", action="store_true", help="Upload only the dataset repo")
+    parser.add_argument("--skip-dataset", action="store_true", help="Upload only the adapters repo")
     args = parser.parse_args()
-    publish(token=args.token, skip_adapters=args.skip_adapters)
+    publish(token=args.token, skip_adapters=args.skip_adapters, skip_dataset=args.skip_dataset)
 
 
 if __name__ == "__main__":
