@@ -1,0 +1,24 @@
+{
+  "title": "VeriOps: Auditing Goodhart's Law and Verifier-Truth Gaps in Stateful Operational RLVR",
+  "description": "VeriOps-Bench (980 procedural, contamination-free multi-table SQLite operational workflows across 4 normalized enterprise domains and 3 difficulty tiers), VeriOps-Env (sub-2 ms multi-database verification sandbox computing both single-snapshot Proxy and full-state multi-DB Strict Oracle rewards alongside the Verifier-Truth Gap), full 12-run experimental logs (8 open-weight baselines 0.5B–7B plus 4 controlled QLoRA post-training regimes on Qwen2.5-Coder-3B-Instruct), publication figures, LaTeX tables, and the complete 24-page preprint.",
+  "creators": [
+    {
+      "name": "Albetar, Baraa",
+      "affiliation": "Independent Research, Münster, Germany"
+    }
+  ],
+  "keywords": [
+    "Reinforcement Learning with Verifiable Rewards",
+    "RLVR",
+    "GRPO",
+    "Goodhart's Law",
+    "Verifier-Truth Gap",
+    "LLM Benchmarks",
+    "Stateful SQL Agents",
+    "Tool Use",
+    "QLoRA"
+  ],
+  "license": "MIT",
+  "upload_type": "software",
+  "access_right": "open"
+}
