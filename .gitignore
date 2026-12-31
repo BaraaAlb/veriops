@@ -16,6 +16,7 @@ dist/
 # Model checkpoints & archives
 checkpoints/
 *.zip
+*.tar.gz
 
 # Test & tool caches
 .pytest_cache/
