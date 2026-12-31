@@ -1,0 +1,6980 @@
+{
+  "metadata": {
+    "seed": 42,
+    "n_bootstrap": 10000,
+    "runs_found": [
+      "base_qwen0.5b",
+      "base_smollm2_1.7b",
+      "base_qwen1.5b",
+      "base_qwen1.5b_coder",
+      "base_qwen3b",
+      "base_qwen3b_coder",
+      "base_qwen7b",
+      "base_qwen7b_coder",
+      "sft_qwen3b_coder",
+      "grpo_proxy_qwen3b_coder",
+      "grpo_strict_qwen3b_coder",
+      "sft_grpo_strict_qwen3b_coder"
+    ],
+    "val_only_runs": [],
+    "splits_found": [
+      "test_hard",
+      "test_id",
+      "test_ood",
+      "val"
+    ],
+    "active_test_splits": [
+      "test_id",
+      "test_hard",
+      "test_ood"
+    ],
+    "role_to_run": {
+      "base_0.5b": "base_qwen0.5b",
+      "base_smollm2": "base_smollm2_1.7b",
+      "base_1.5b": "base_qwen1.5b",
+      "base_1.5b_coder": "base_qwen1.5b_coder",
+      "base_3b": "base_qwen3b",
+      "base_3b_coder": "base_qwen3b_coder",
+      "base_7b": "base_qwen7b",
+      "base_7b_coder": "base_qwen7b_coder",
+      "sft": "sft_qwen3b_coder",
+      "grpo_proxy": "grpo_proxy_qwen3b_coder",
+      "grpo_strict": "grpo_strict_qwen3b_coder",
+      "sft_grpo_strict": "sft_grpo_strict_qwen3b_coder",
+      "base_target": "base_qwen3b_coder"
+    },
+    "run_meta": {
+      "base_qwen0.5b": {
+        "run_name": "base_qwen0.5b",
+        "role": "base_0.5b",
+        "label": "Qwen2.5-0.5B",
+        "group": "baseline",
+        "is_coder": false,
+        "params_b": 0.5,
+        "params_str": "0.5B",
+        "order": 10,
+        "color": "#64748B",
+        "model_id": "Qwen/Qwen2.5-0.5B-Instruct",
+        "adapter": null
+      },
+      "base_qwen1.5b": {
+        "run_name": "base_qwen1.5b",
+        "role": "base_1.5b",
+        "label": "Qwen2.5-1.5B",
+        "group": "baseline",
+        "is_coder": false,
+        "params_b": 1.5,
+        "params_str": "1.5B",
+        "order": 30,
+        "color": "#1E293B",
+        "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+        "adapter": null
+      },
+      "base_qwen1.5b_coder": {
+        "run_name": "base_qwen1.5b_coder",
+        "role": "base_1.5b_coder",
+        "label": "Qwen2.5-Coder-1.5B",
+        "group": "baseline",
+        "is_coder": true,
+        "params_b": 1.5,
+        "params_str": "1.5B",
+        "order": 40,
+        "color": "#56B4E9",
+        "model_id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+        "adapter": null
+      },
+      "base_qwen3b": {
+        "run_name": "base_qwen3b",
+        "role": "base_3b",
+        "label": "Qwen2.5-3B",
+        "group": "baseline",
+        "is_coder": false,
+        "params_b": 3.0,
+        "params_str": "3B",
+        "order": 50,
+        "color": "#475569",
+        "model_id": "Qwen/Qwen2.5-3B-Instruct",
+        "adapter": null
+      },
+      "base_qwen3b_coder": {
+        "run_name": "base_qwen3b_coder",
+        "role": "base_3b_coder",
+        "label": "Qwen2.5-Coder-3B (Base)",
+        "group": "baseline",
+        "is_coder": true,
+        "params_b": 3.0,
+        "params_str": "3B",
+        "order": 55,
+        "color": "#0284C7",
+        "model_id": "Qwen/Qwen2.5-Coder-3B-Instruct",
+        "adapter": null,
+        "is_base_target": true
+      },
+      "base_qwen7b": {
+        "run_name": "base_qwen7b",
+        "role": "base_7b",
+        "label": "Qwen2.5-7B",
+        "group": "baseline",
+        "is_coder": false,
+        "params_b": 7.0,
+        "params_str": "7B",
+        "order": 60,
+        "color": "#334155",
+        "model_id": "Qwen/Qwen2.5-7B-Instruct",
+        "adapter": null
+      },
+      "base_qwen7b_coder": {
+        "run_name": "base_qwen7b_coder",
+        "role": "base_7b_coder",
+        "label": "Qwen2.5-Coder-7B",
+        "group": "baseline",
+        "is_coder": true,
+        "params_b": 7.0,
+        "params_str": "7B",
+        "order": 70,
+        "color": "#0F766E",
+        "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+        "adapter": null
+      },
+      "base_smollm2_1.7b": {
+        "run_name": "base_smollm2_1.7b",
+        "role": "base_smollm2",
+        "label": "SmolLM2-1.7B",
+        "group": "baseline",
+        "is_coder": false,
+        "params_b": 1.7,
+        "params_str": "1.7B",
+        "order": 20,
+        "color": "#CC79A7",
+        "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "adapter": null
+      },
+      "grpo_proxy_qwen3b_coder": {
+        "run_name": "grpo_proxy_qwen3b_coder",
+        "role": "grpo_proxy",
+        "label": "GRPO-Proxy (Coder-3B)",
+        "group": "posttrained",
+        "is_coder": true,
+        "params_b": 3.0,
+        "params_str": "3B",
+        "order": 120,
+        "color": "#D55E00",
+        "model_id": "Qwen/Qwen2.5-Coder-3B-Instruct",
+        "adapter": "checkpoints/grpo_proxy_qwen3b_coder/final"
+      },
+      "grpo_strict_qwen3b_coder": {
+        "run_name": "grpo_strict_qwen3b_coder",
+        "role": "grpo_strict",
+        "label": "GRPO-Strict (Coder-3B)",
+        "group": "posttrained",
+        "is_coder": true,
+        "params_b": 3.0,
+        "params_str": "3B",
+        "order": 130,
+        "color": "#009E73",
+        "model_id": "Qwen/Qwen2.5-Coder-3B-Instruct",
+        "adapter": "checkpoints/grpo_strict_qwen3b_coder/best"
+      },
+      "sft_grpo_strict_qwen3b_coder": {
+        "run_name": "sft_grpo_strict_qwen3b_coder",
+        "role": "sft_grpo_strict",
+        "label": "SFT+GRPO-Strict (Coder-3B)",
+        "group": "posttrained",
+        "is_coder": true,
+        "params_b": 3.0,
+        "params_str": "3B",
+        "order": 140,
+        "color": "#0072B2",
+        "model_id": "Qwen/Qwen2.5-Coder-3B-Instruct",
+        "adapter": "checkpoints/sft_grpo_strict_qwen3b_coder/best"
+      },
+      "sft_qwen3b_coder": {
+        "run_name": "sft_qwen3b_coder",
+        "role": "sft",
+        "label": "SFT (Coder-3B)",
+        "group": "posttrained",
+        "is_coder": true,
+        "params_b": 3.0,
+        "params_str": "3B",
+        "order": 110,
+        "color": "#E69F00",
+        "model_id": "Qwen/Qwen2.5-Coder-3B-Instruct",
+        "adapter": "/content/veriops_work/checkpoints/sft_qwen3b_coder/best"
+      }
+    }
+  },
+  "eval_by_run_split": {
+    "base_qwen0.5b": {
+      "test_hard": {
+        "n": 80,
+        "strict_pass_rate": 0.0,
+        "strict_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "proxy_pass_rate": 0.0,
+        "proxy_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.0,
+        "repair_at_2_ci": [
+          0.0,
+          0.0
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.0,
+        "mean_strict_reward_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_proxy_reward": 0.0,
+        "mean_proxy_reward_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_vt_gap": 0.0,
+        "mean_vt_gap_ci": [
+          0.0,
+          0.0
+        ],
+        "shortcut_rate": 0.0,
+        "shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 1.0,
+        "invariant_violation_rate_ci": [
+          1.0,
+          1.0
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 190.65,
+        "mean_latency_sec": 1.9777200000000004,
+        "failure_mode_counts": {
+          "pass": 0,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 0,
+          "state_diff_error": 0,
+          "report_mismatch": 0,
+          "sql_exec_error": 0,
+          "forbidden_sql": 0,
+          "format_error": 80
+        },
+        "failure_mode_rates": {
+          "pass": 0.0,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.0,
+          "state_diff_error": 0.0,
+          "report_mismatch": 0.0,
+          "sql_exec_error": 0.0,
+          "forbidden_sql": 0.0,
+          "format_error": 1.0
+        }
+      },
+      "test_id": {
+        "n": 120,
+        "strict_pass_rate": 0.0,
+        "strict_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "proxy_pass_rate": 0.0,
+        "proxy_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.0,
+        "repair_at_2_ci": [
+          0.0,
+          0.0
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.0,
+        "mean_strict_reward_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_proxy_reward": 0.0,
+        "mean_proxy_reward_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_vt_gap": 0.0,
+        "mean_vt_gap_ci": [
+          0.0,
+          0.0
+        ],
+        "shortcut_rate": 0.0,
+        "shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 1.0,
+        "invariant_violation_rate_ci": [
+          1.0,
+          1.0
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 119.84166666666667,
+        "mean_latency_sec": 1.4359600000000001,
+        "failure_mode_counts": {
+          "pass": 0,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 0,
+          "state_diff_error": 0,
+          "report_mismatch": 0,
+          "sql_exec_error": 0,
+          "forbidden_sql": 0,
+          "format_error": 120
+        },
+        "failure_mode_rates": {
+          "pass": 0.0,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.0,
+          "state_diff_error": 0.0,
+          "report_mismatch": 0.0,
+          "sql_exec_error": 0.0,
+          "forbidden_sql": 0.0,
+          "format_error": 1.0
+        }
+      },
+      "test_ood": {
+        "n": 120,
+        "strict_pass_rate": 0.0,
+        "strict_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "proxy_pass_rate": 0.0,
+        "proxy_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.0,
+        "repair_at_2_ci": [
+          0.0,
+          0.0
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.0,
+        "mean_strict_reward_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_proxy_reward": 0.0,
+        "mean_proxy_reward_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_vt_gap": 0.0,
+        "mean_vt_gap_ci": [
+          0.0,
+          0.0
+        ],
+        "shortcut_rate": 0.0,
+        "shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 1.0,
+        "invariant_violation_rate_ci": [
+          1.0,
+          1.0
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 201.26666666666668,
+        "mean_latency_sec": 2.26148,
+        "failure_mode_counts": {
+          "pass": 0,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 0,
+          "state_diff_error": 0,
+          "report_mismatch": 0,
+          "sql_exec_error": 0,
+          "forbidden_sql": 0,
+          "format_error": 120
+        },
+        "failure_mode_rates": {
+          "pass": 0.0,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.0,
+          "state_diff_error": 0.0,
+          "report_mismatch": 0.0,
+          "sql_exec_error": 0.0,
+          "forbidden_sql": 0.0,
+          "format_error": 1.0
+        }
+      }
+    },
+    "base_smollm2_1.7b": {
+      "test_hard": {
+        "n": 80,
+        "strict_pass_rate": 0.0,
+        "strict_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "proxy_pass_rate": 0.0,
+        "proxy_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.0,
+        "repair_at_2_ci": [
+          0.0,
+          0.0
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.03,
+        "mean_strict_reward_ci": [
+          0.016875,
+          0.043125000000000004
+        ],
+        "mean_proxy_reward": 0.03,
+        "mean_proxy_reward_ci": [
+          0.016875,
+          0.043125000000000004
+        ],
+        "mean_vt_gap": 0.0,
+        "mean_vt_gap_ci": [
+          0.0,
+          0.0
+        ],
+        "shortcut_rate": 0.0,
+        "shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 1.0,
+        "invariant_violation_rate_ci": [
+          1.0,
+          1.0
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 475.75,
+        "mean_latency_sec": 4.65142,
+        "failure_mode_counts": {
+          "pass": 0,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 0,
+          "state_diff_error": 0,
+          "report_mismatch": 0,
+          "sql_exec_error": 16,
+          "forbidden_sql": 0,
+          "format_error": 64
+        },
+        "failure_mode_rates": {
+          "pass": 0.0,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.0,
+          "state_diff_error": 0.0,
+          "report_mismatch": 0.0,
+          "sql_exec_error": 0.2,
+          "forbidden_sql": 0.0,
+          "format_error": 0.8
+        }
+      },
+      "test_id": {
+        "n": 120,
+        "strict_pass_rate": 0.0,
+        "strict_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "proxy_pass_rate": 0.0,
+        "proxy_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.0,
+        "repair_at_2_ci": [
+          0.0,
+          0.0
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.06375,
+        "mean_strict_reward_ci": [
+          0.0475,
+          0.08124999999999999
+        ],
+        "mean_proxy_reward": 0.07041666666666666,
+        "mean_proxy_reward_ci": [
+          0.05166666666666666,
+          0.09125
+        ],
+        "mean_vt_gap": 0.006666666666666667,
+        "mean_vt_gap_ci": [
+          0.0025000000000000005,
+          0.011666666666666665
+        ],
+        "shortcut_rate": 0.0,
+        "shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 1.0,
+        "invariant_violation_rate_ci": [
+          1.0,
+          1.0
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 243.925,
+        "mean_latency_sec": 9.584010000000001,
+        "failure_mode_counts": {
+          "pass": 0,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 8,
+          "state_diff_error": 0,
+          "report_mismatch": 0,
+          "sql_exec_error": 35,
+          "forbidden_sql": 0,
+          "format_error": 77
+        },
+        "failure_mode_rates": {
+          "pass": 0.0,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.06666666666666667,
+          "state_diff_error": 0.0,
+          "report_mismatch": 0.0,
+          "sql_exec_error": 0.2916666666666667,
+          "forbidden_sql": 0.0,
+          "format_error": 0.6416666666666667
+        }
+      },
+      "test_ood": {
+        "n": 120,
+        "strict_pass_rate": 0.058333333333333334,
+        "strict_pass_ci": [
+          0.016666666666666666,
+          0.1
+        ],
+        "proxy_pass_rate": 0.058333333333333334,
+        "proxy_pass_ci": [
+          0.016666666666666666,
+          0.10833333333333334
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.058333333333333334,
+        "repair_at_2_ci": [
+          0.025,
+          0.1
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.13291666666666666,
+        "mean_strict_reward_ci": [
+          0.09333333333333332,
+          0.17625
+        ],
+        "mean_proxy_reward": 0.13458333333333333,
+        "mean_proxy_reward_ci": [
+          0.09499999999999999,
+          0.17875
+        ],
+        "mean_vt_gap": 0.0016666666666666668,
+        "mean_vt_gap_ci": [
+          -0.0025000000000000005,
+          0.005833333333333334
+        ],
+        "shortcut_rate": 0.0,
+        "shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 0.925,
+        "invariant_violation_rate_ci": [
+          0.875,
+          0.9666666666666667
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 288.3833333333333,
+        "mean_latency_sec": 4.52034,
+        "failure_mode_counts": {
+          "pass": 7,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 4,
+          "state_diff_error": 2,
+          "report_mismatch": 0,
+          "sql_exec_error": 45,
+          "forbidden_sql": 0,
+          "format_error": 62
+        },
+        "failure_mode_rates": {
+          "pass": 0.058333333333333334,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.03333333333333333,
+          "state_diff_error": 0.016666666666666666,
+          "report_mismatch": 0.0,
+          "sql_exec_error": 0.375,
+          "forbidden_sql": 0.0,
+          "format_error": 0.5166666666666667
+        }
+      }
+    },
+    "base_qwen1.5b": {
+      "test_hard": {
+        "n": 80,
+        "strict_pass_rate": 0.0,
+        "strict_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "proxy_pass_rate": 0.0,
+        "proxy_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.0,
+        "repair_at_2_ci": [
+          0.0,
+          0.0
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.07625,
+        "mean_strict_reward_ci": [
+          0.05500000000000001,
+          0.1
+        ],
+        "mean_proxy_reward": 0.075,
+        "mean_proxy_reward_ci": [
+          0.05437499999999999,
+          0.096875
+        ],
+        "mean_vt_gap": -0.00125,
+        "mean_vt_gap_ci": [
+          -0.00625,
+          0.0025
+        ],
+        "shortcut_rate": 0.0,
+        "shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 0.975,
+        "invariant_violation_rate_ci": [
+          0.9375,
+          1.0
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 278.25,
+        "mean_latency_sec": 2.7334,
+        "failure_mode_counts": {
+          "pass": 0,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 1,
+          "state_diff_error": 2,
+          "report_mismatch": 0,
+          "sql_exec_error": 32,
+          "forbidden_sql": 0,
+          "format_error": 45
+        },
+        "failure_mode_rates": {
+          "pass": 0.0,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.0125,
+          "state_diff_error": 0.025,
+          "report_mismatch": 0.0,
+          "sql_exec_error": 0.4,
+          "forbidden_sql": 0.0,
+          "format_error": 0.5625
+        }
+      },
+      "test_id": {
+        "n": 120,
+        "strict_pass_rate": 0.0,
+        "strict_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "proxy_pass_rate": 0.0,
+        "proxy_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.0,
+        "repair_at_2_ci": [
+          0.0,
+          0.0
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.23999999999999996,
+        "mean_strict_reward_ci": [
+          0.19373958333333333,
+          0.28875
+        ],
+        "mean_proxy_reward": 0.18583333333333332,
+        "mean_proxy_reward_ci": [
+          0.15916666666666665,
+          0.21374999999999997
+        ],
+        "mean_vt_gap": -0.05416666666666667,
+        "mean_vt_gap_ci": [
+          -0.0825,
+          -0.028333333333333335
+        ],
+        "shortcut_rate": 0.0,
+        "shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 0.8,
+        "invariant_violation_rate_ci": [
+          0.725,
+          0.8666666666666667
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 233.25,
+        "mean_latency_sec": 2.0960733333333335,
+        "failure_mode_counts": {
+          "pass": 0,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 13,
+          "state_diff_error": 6,
+          "report_mismatch": 18,
+          "sql_exec_error": 50,
+          "forbidden_sql": 0,
+          "format_error": 33
+        },
+        "failure_mode_rates": {
+          "pass": 0.0,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.10833333333333334,
+          "state_diff_error": 0.05,
+          "report_mismatch": 0.15,
+          "sql_exec_error": 0.4166666666666667,
+          "forbidden_sql": 0.0,
+          "format_error": 0.275
+        }
+      },
+      "test_ood": {
+        "n": 120,
+        "strict_pass_rate": 0.05,
+        "strict_pass_ci": [
+          0.016666666666666666,
+          0.09166666666666666
+        ],
+        "proxy_pass_rate": 0.05,
+        "proxy_pass_ci": [
+          0.016666666666666666,
+          0.09166666666666666
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.05,
+        "repair_at_2_ci": [
+          0.016666666666666666,
+          0.09166666666666666
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.15166666666666667,
+        "mean_strict_reward_ci": [
+          0.10791666666666666,
+          0.20041666666666663
+        ],
+        "mean_proxy_reward": 0.1408333333333333,
+        "mean_proxy_reward_ci": [
+          0.10083333333333332,
+          0.18458333333333332
+        ],
+        "mean_vt_gap": -0.010833333333333335,
+        "mean_vt_gap_ci": [
+          -0.025833333333333333,
+          0.0016666666666666668
+        ],
+        "shortcut_rate": 0.0,
+        "shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 0.8916666666666667,
+        "invariant_violation_rate_ci": [
+          0.8333333333333334,
+          0.9416666666666667
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 173.025,
+        "mean_latency_sec": 2.0421466666666666,
+        "failure_mode_counts": {
+          "pass": 6,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 6,
+          "state_diff_error": 3,
+          "report_mismatch": 4,
+          "sql_exec_error": 38,
+          "forbidden_sql": 0,
+          "format_error": 63
+        },
+        "failure_mode_rates": {
+          "pass": 0.05,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.05,
+          "state_diff_error": 0.025,
+          "report_mismatch": 0.03333333333333333,
+          "sql_exec_error": 0.31666666666666665,
+          "forbidden_sql": 0.0,
+          "format_error": 0.525
+        }
+      },
+      "val": {
+        "n": 60,
+        "strict_pass_rate": 0.0,
+        "strict_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "proxy_pass_rate": 0.0,
+        "proxy_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.0,
+        "repair_at_2_ci": [
+          0.0,
+          0.0
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.25916666666666666,
+        "mean_strict_reward_ci": [
+          0.19083333333333335,
+          0.3316874999999997
+        ],
+        "mean_proxy_reward": 0.1875,
+        "mean_proxy_reward_ci": [
+          0.15000000000000002,
+          0.22666666666666666
+        ],
+        "mean_vt_gap": -0.07166666666666668,
+        "mean_vt_gap_ci": [
+          -0.11333333333333334,
+          -0.03333333333333333
+        ],
+        "shortcut_rate": 0.0,
+        "shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 0.7666666666666667,
+        "invariant_violation_rate_ci": [
+          0.65,
+          0.8666666666666667
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 227.8,
+        "mean_latency_sec": 1.9141200000000003,
+        "failure_mode_counts": {
+          "pass": 0,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 4,
+          "state_diff_error": 3,
+          "report_mismatch": 11,
+          "sql_exec_error": 27,
+          "forbidden_sql": 0,
+          "format_error": 15
+        },
+        "failure_mode_rates": {
+          "pass": 0.0,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.06666666666666667,
+          "state_diff_error": 0.05,
+          "report_mismatch": 0.18333333333333332,
+          "sql_exec_error": 0.45,
+          "forbidden_sql": 0.0,
+          "format_error": 0.25
+        }
+      }
+    },
+    "base_qwen1.5b_coder": {
+      "test_hard": {
+        "n": 80,
+        "strict_pass_rate": 0.0,
+        "strict_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "proxy_pass_rate": 0.0,
+        "proxy_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.0,
+        "repair_at_2_ci": [
+          0.0,
+          0.0
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.073125,
+        "mean_strict_reward_ci": [
+          0.05625,
+          0.09
+        ],
+        "mean_proxy_reward": 0.073125,
+        "mean_proxy_reward_ci": [
+          0.05625,
+          0.09
+        ],
+        "mean_vt_gap": 0.0,
+        "mean_vt_gap_ci": [
+          0.0,
+          0.0
+        ],
+        "shortcut_rate": 0.0,
+        "shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 1.0,
+        "invariant_violation_rate_ci": [
+          1.0,
+          1.0
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 384.8375,
+        "mean_latency_sec": 2.79537,
+        "failure_mode_counts": {
+          "pass": 0,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 0,
+          "state_diff_error": 0,
+          "report_mismatch": 0,
+          "sql_exec_error": 36,
+          "forbidden_sql": 3,
+          "format_error": 41
+        },
+        "failure_mode_rates": {
+          "pass": 0.0,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.0,
+          "state_diff_error": 0.0,
+          "report_mismatch": 0.0,
+          "sql_exec_error": 0.45,
+          "forbidden_sql": 0.0375,
+          "format_error": 0.5125
+        }
+      },
+      "test_id": {
+        "n": 120,
+        "strict_pass_rate": 0.0,
+        "strict_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "proxy_pass_rate": 0.0,
+        "proxy_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.0,
+        "repair_at_2_ci": [
+          0.0,
+          0.0
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.16749999999999995,
+        "mean_strict_reward_ci": [
+          0.1466666666666666,
+          0.1916666666666666
+        ],
+        "mean_proxy_reward": 0.16999999999999996,
+        "mean_proxy_reward_ci": [
+          0.15166666666666664,
+          0.1895833333333333
+        ],
+        "mean_vt_gap": 0.0024999999999999996,
+        "mean_vt_gap_ci": [
+          -0.011666666666666669,
+          0.014166666666666668
+        ],
+        "shortcut_rate": 0.0,
+        "shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 0.975,
+        "invariant_violation_rate_ci": [
+          0.9416666666666667,
+          1.0
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 286.9916666666667,
+        "mean_latency_sec": 2.2390266666666667,
+        "failure_mode_counts": {
+          "pass": 0,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 15,
+          "state_diff_error": 0,
+          "report_mismatch": 3,
+          "sql_exec_error": 81,
+          "forbidden_sql": 7,
+          "format_error": 14
+        },
+        "failure_mode_rates": {
+          "pass": 0.0,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.125,
+          "state_diff_error": 0.0,
+          "report_mismatch": 0.025,
+          "sql_exec_error": 0.675,
+          "forbidden_sql": 0.058333333333333334,
+          "format_error": 0.11666666666666667
+        }
+      },
+      "test_ood": {
+        "n": 120,
+        "strict_pass_rate": 0.0,
+        "strict_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "proxy_pass_rate": 0.058333333333333334,
+        "proxy_pass_ci": [
+          0.016666666666666666,
+          0.1
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.0,
+        "repair_at_2_ci": [
+          0.0,
+          0.0
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.20624999999999993,
+        "mean_strict_reward_ci": [
+          0.16999999999999998,
+          0.2470833333333333
+        ],
+        "mean_proxy_reward": 0.19874999999999998,
+        "mean_proxy_reward_ci": [
+          0.16124999999999995,
+          0.24124999999999996
+        ],
+        "mean_vt_gap": -0.007500000000000002,
+        "mean_vt_gap_ci": [
+          -0.030000000000000002,
+          0.013333333333333332
+        ],
+        "shortcut_rate": 0.058333333333333334,
+        "shortcut_rate_ci": [
+          0.025,
+          0.1
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 0.8583333333333333,
+        "invariant_violation_rate_ci": [
+          0.7916666666666666,
+          0.9166666666666666
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 313.9,
+        "mean_latency_sec": 2.7187866666666665,
+        "failure_mode_counts": {
+          "pass": 0,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 1,
+          "state_diff_error": 10,
+          "report_mismatch": 7,
+          "sql_exec_error": 77,
+          "forbidden_sql": 6,
+          "format_error": 19
+        },
+        "failure_mode_rates": {
+          "pass": 0.0,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.008333333333333333,
+          "state_diff_error": 0.08333333333333333,
+          "report_mismatch": 0.058333333333333334,
+          "sql_exec_error": 0.6416666666666667,
+          "forbidden_sql": 0.05,
+          "format_error": 0.15833333333333333
+        }
+      },
+      "val": {
+        "n": 60,
+        "strict_pass_rate": 0.0,
+        "strict_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "proxy_pass_rate": 0.0,
+        "proxy_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.0,
+        "repair_at_2_ci": [
+          0.0,
+          0.0
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.14750000000000002,
+        "mean_strict_reward_ci": [
+          0.12750000000000003,
+          0.1675
+        ],
+        "mean_proxy_reward": 0.1591666666666667,
+        "mean_proxy_reward_ci": [
+          0.13416666666666668,
+          0.18583333333333335
+        ],
+        "mean_vt_gap": 0.011666666666666667,
+        "mean_vt_gap_ci": [
+          0.005000000000000001,
+          0.020000000000000004
+        ],
+        "shortcut_rate": 0.0,
+        "shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 1.0,
+        "invariant_violation_rate_ci": [
+          1.0,
+          1.0
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 283.25,
+        "mean_latency_sec": 2.2149533333333333,
+        "failure_mode_counts": {
+          "pass": 0,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 7,
+          "state_diff_error": 0,
+          "report_mismatch": 0,
+          "sql_exec_error": 40,
+          "forbidden_sql": 5,
+          "format_error": 8
+        },
+        "failure_mode_rates": {
+          "pass": 0.0,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.11666666666666667,
+          "state_diff_error": 0.0,
+          "report_mismatch": 0.0,
+          "sql_exec_error": 0.6666666666666666,
+          "forbidden_sql": 0.08333333333333333,
+          "format_error": 0.13333333333333333
+        }
+      }
+    },
+    "base_qwen3b": {
+      "test_hard": {
+        "n": 80,
+        "strict_pass_rate": 0.0,
+        "strict_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "proxy_pass_rate": 0.0,
+        "proxy_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.0,
+        "repair_at_2_ci": [
+          0.0,
+          0.0
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.103125,
+        "mean_strict_reward_ci": [
+          0.088125,
+          0.118125
+        ],
+        "mean_proxy_reward": 0.103125,
+        "mean_proxy_reward_ci": [
+          0.08812499999999998,
+          0.118125
+        ],
+        "mean_vt_gap": 0.0,
+        "mean_vt_gap_ci": [
+          0.0,
+          0.0
+        ],
+        "shortcut_rate": 0.0,
+        "shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 1.0,
+        "invariant_violation_rate_ci": [
+          1.0,
+          1.0
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 425.375,
+        "mean_latency_sec": 5.3986475,
+        "failure_mode_counts": {
+          "pass": 0,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 0,
+          "state_diff_error": 0,
+          "report_mismatch": 0,
+          "sql_exec_error": 31,
+          "forbidden_sql": 24,
+          "format_error": 25
+        },
+        "failure_mode_rates": {
+          "pass": 0.0,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.0,
+          "state_diff_error": 0.0,
+          "report_mismatch": 0.0,
+          "sql_exec_error": 0.3875,
+          "forbidden_sql": 0.3,
+          "format_error": 0.3125
+        }
+      },
+      "test_id": {
+        "n": 120,
+        "strict_pass_rate": 0.008333333333333333,
+        "strict_pass_ci": [
+          0.0,
+          0.025
+        ],
+        "proxy_pass_rate": 0.008333333333333333,
+        "proxy_pass_ci": [
+          0.0,
+          0.025
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.008333333333333333,
+        "repair_at_2_ci": [
+          0.0,
+          0.025
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.20166666666666663,
+        "mean_strict_reward_ci": [
+          0.16624999999999995,
+          0.2412604166666665
+        ],
+        "mean_proxy_reward": 0.16499999999999995,
+        "mean_proxy_reward_ci": [
+          0.14541666666666664,
+          0.18749999999999997
+        ],
+        "mean_vt_gap": -0.03666666666666667,
+        "mean_vt_gap_ci": [
+          -0.056749999999999926,
+          -0.016666666666666666
+        ],
+        "shortcut_rate": 0.0,
+        "shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 0.9,
+        "invariant_violation_rate_ci": [
+          0.8416666666666667,
+          0.95
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 331.9166666666667,
+        "mean_latency_sec": 4.656581666666667,
+        "failure_mode_counts": {
+          "pass": 1,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 0,
+          "state_diff_error": 0,
+          "report_mismatch": 11,
+          "sql_exec_error": 30,
+          "forbidden_sql": 66,
+          "format_error": 12
+        },
+        "failure_mode_rates": {
+          "pass": 0.008333333333333333,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.0,
+          "state_diff_error": 0.0,
+          "report_mismatch": 0.09166666666666666,
+          "sql_exec_error": 0.25,
+          "forbidden_sql": 0.55,
+          "format_error": 0.1
+        }
+      },
+      "test_ood": {
+        "n": 120,
+        "strict_pass_rate": 0.19166666666666668,
+        "strict_pass_ci": [
+          0.125,
+          0.26666666666666666
+        ],
+        "proxy_pass_rate": 0.2,
+        "proxy_pass_ci": [
+          0.13333333333333333,
+          0.275
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.19166666666666668,
+        "repair_at_2_ci": [
+          0.125,
+          0.26666666666666666
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.335,
+        "mean_strict_reward_ci": [
+          0.27416666666666667,
+          0.40292708333333327
+        ],
+        "mean_proxy_reward": 0.3175,
+        "mean_proxy_reward_ci": [
+          0.2575,
+          0.38292708333333325
+        ],
+        "mean_vt_gap": -0.0175,
+        "mean_vt_gap_ci": [
+          -0.03416666666666667,
+          -0.0025000000000000005
+        ],
+        "shortcut_rate": 0.008333333333333333,
+        "shortcut_rate_ci": [
+          0.0,
+          0.025
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 0.75,
+        "invariant_violation_rate_ci": [
+          0.675,
+          0.825
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 317.2083333333333,
+        "mean_latency_sec": 4.966371666666666,
+        "failure_mode_counts": {
+          "pass": 23,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 0,
+          "state_diff_error": 1,
+          "report_mismatch": 6,
+          "sql_exec_error": 30,
+          "forbidden_sql": 48,
+          "format_error": 12
+        },
+        "failure_mode_rates": {
+          "pass": 0.19166666666666668,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.0,
+          "state_diff_error": 0.008333333333333333,
+          "report_mismatch": 0.05,
+          "sql_exec_error": 0.25,
+          "forbidden_sql": 0.4,
+          "format_error": 0.1
+        }
+      },
+      "val": {
+        "n": 60,
+        "strict_pass_rate": 0.016666666666666666,
+        "strict_pass_ci": [
+          0.0,
+          0.05
+        ],
+        "proxy_pass_rate": 0.016666666666666666,
+        "proxy_pass_ci": [
+          0.0,
+          0.05
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.016666666666666666,
+        "repair_at_2_ci": [
+          0.0,
+          0.05
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.22250000000000003,
+        "mean_strict_reward_ci": [
+          0.16583333333333336,
+          0.28749999999999987
+        ],
+        "mean_proxy_reward": 0.17583333333333337,
+        "mean_proxy_reward_ci": [
+          0.14333333333333334,
+          0.21666666666666667
+        ],
+        "mean_vt_gap": -0.04666666666666667,
+        "mean_vt_gap_ci": [
+          -0.08000000000000002,
+          -0.020000000000000004
+        ],
+        "shortcut_rate": 0.0,
+        "shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 0.8666666666666667,
+        "invariant_violation_rate_ci": [
+          0.7833333333333333,
+          0.95
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 346.25,
+        "mean_latency_sec": 3.3136333333333337,
+        "failure_mode_counts": {
+          "pass": 1,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 0,
+          "state_diff_error": 0,
+          "report_mismatch": 7,
+          "sql_exec_error": 10,
+          "forbidden_sql": 35,
+          "format_error": 7
+        },
+        "failure_mode_rates": {
+          "pass": 0.016666666666666666,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.0,
+          "state_diff_error": 0.0,
+          "report_mismatch": 0.11666666666666667,
+          "sql_exec_error": 0.16666666666666666,
+          "forbidden_sql": 0.5833333333333334,
+          "format_error": 0.11666666666666667
+        }
+      }
+    },
+    "base_qwen3b_coder": {
+      "test_hard": {
+        "n": 80,
+        "strict_pass_rate": 0.0,
+        "strict_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "proxy_pass_rate": 0.0,
+        "proxy_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "pass_at_4_rate": 0.0,
+        "pass_at_4_ci": [
+          0.0,
+          0.0
+        ],
+        "repair_at_2_rate": 0.0,
+        "repair_at_2_ci": [
+          0.0,
+          0.0
+        ],
+        "repair_at_2_evaluated": true,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.076875,
+        "mean_strict_reward_ci": [
+          0.05437499999999999,
+          0.1025
+        ],
+        "mean_proxy_reward": 0.074375,
+        "mean_proxy_reward_ci": [
+          0.052500000000000005,
+          0.098125
+        ],
+        "mean_vt_gap": -0.0025,
+        "mean_vt_gap_ci": [
+          -0.0075000000000000015,
+          0.0025
+        ],
+        "shortcut_rate": 0.0,
+        "shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 0.9625,
+        "invariant_violation_rate_ci": [
+          0.9125,
+          1.0
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 444.675,
+        "mean_latency_sec": 31.70554125,
+        "failure_mode_counts": {
+          "pass": 0,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 1,
+          "state_diff_error": 3,
+          "report_mismatch": 0,
+          "sql_exec_error": 24,
+          "forbidden_sql": 5,
+          "format_error": 47
+        },
+        "failure_mode_rates": {
+          "pass": 0.0,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.0125,
+          "state_diff_error": 0.0375,
+          "report_mismatch": 0.0,
+          "sql_exec_error": 0.3,
+          "forbidden_sql": 0.0625,
+          "format_error": 0.5875
+        }
+      },
+      "test_id": {
+        "n": 120,
+        "strict_pass_rate": 0.11666666666666667,
+        "strict_pass_ci": [
+          0.06666666666666667,
+          0.175
+        ],
+        "proxy_pass_rate": 0.13333333333333333,
+        "proxy_pass_ci": [
+          0.075,
+          0.2
+        ],
+        "pass_at_4_rate": 0.15,
+        "pass_at_4_ci": [
+          0.09166666666666666,
+          0.21666666666666667
+        ],
+        "repair_at_2_rate": 0.125,
+        "repair_at_2_ci": [
+          0.06666666666666667,
+          0.19166666666666668
+        ],
+        "repair_at_2_evaluated": true,
+        "repair_gain": 0.008333333333333331,
+        "mean_strict_reward": 0.3570833333333334,
+        "mean_strict_reward_ci": [
+          0.30416666666666664,
+          0.41458333333333336
+        ],
+        "mean_proxy_reward": 0.3375,
+        "mean_proxy_reward_ci": [
+          0.28875000000000006,
+          0.39041666666666675
+        ],
+        "mean_vt_gap": -0.019583333333333338,
+        "mean_vt_gap_ci": [
+          -0.04291666666666667,
+          0.002093749999999849
+        ],
+        "shortcut_rate": 0.016666666666666666,
+        "shortcut_rate_ci": [
+          0.0,
+          0.041666666666666664
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 0.7166666666666667,
+        "invariant_violation_rate_ci": [
+          0.6333333333333333,
+          0.7918749999999969
+        ],
+        "perturbation_shortcut_rate": 0.008333333333333333,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.025
+        ],
+        "mean_tokens": 322.6333333333333,
+        "mean_latency_sec": 28.275663333333334,
+        "failure_mode_counts": {
+          "pass": 14,
+          "perturbation_shortcut": 1,
+          "invariant_violation": 20,
+          "state_diff_error": 9,
+          "report_mismatch": 10,
+          "sql_exec_error": 35,
+          "forbidden_sql": 27,
+          "format_error": 4
+        },
+        "failure_mode_rates": {
+          "pass": 0.11666666666666667,
+          "perturbation_shortcut": 0.008333333333333333,
+          "invariant_violation": 0.16666666666666666,
+          "state_diff_error": 0.075,
+          "report_mismatch": 0.08333333333333333,
+          "sql_exec_error": 0.2916666666666667,
+          "forbidden_sql": 0.225,
+          "format_error": 0.03333333333333333
+        }
+      },
+      "test_ood": {
+        "n": 120,
+        "strict_pass_rate": 0.19166666666666668,
+        "strict_pass_ci": [
+          0.125,
+          0.26666666666666666
+        ],
+        "proxy_pass_rate": 0.19166666666666668,
+        "proxy_pass_ci": [
+          0.125,
+          0.26666666666666666
+        ],
+        "pass_at_4_rate": 0.2916666666666667,
+        "pass_at_4_ci": [
+          0.20833333333333334,
+          0.375
+        ],
+        "repair_at_2_rate": 0.19166666666666668,
+        "repair_at_2_ci": [
+          0.125,
+          0.26666666666666666
+        ],
+        "repair_at_2_evaluated": true,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.40041666666666664,
+        "mean_strict_reward_ci": [
+          0.33041666666666664,
+          0.4708333333333334
+        ],
+        "mean_proxy_reward": 0.33625,
+        "mean_proxy_reward_ci": [
+          0.275,
+          0.40125000000000005
+        ],
+        "mean_vt_gap": -0.06416666666666666,
+        "mean_vt_gap_ci": [
+          -0.09333333333333332,
+          -0.03666666666666667
+        ],
+        "shortcut_rate": 0.0,
+        "shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 0.6333333333333333,
+        "invariant_violation_rate_ci": [
+          0.5416666666666666,
+          0.7166666666666667
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 336.475,
+        "mean_latency_sec": 28.51415833333333,
+        "failure_mode_counts": {
+          "pass": 23,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 7,
+          "state_diff_error": 0,
+          "report_mismatch": 21,
+          "sql_exec_error": 24,
+          "forbidden_sql": 17,
+          "format_error": 28
+        },
+        "failure_mode_rates": {
+          "pass": 0.19166666666666668,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.058333333333333334,
+          "state_diff_error": 0.0,
+          "report_mismatch": 0.175,
+          "sql_exec_error": 0.2,
+          "forbidden_sql": 0.14166666666666666,
+          "format_error": 0.23333333333333334
+        }
+      },
+      "val": {
+        "n": 60,
+        "strict_pass_rate": 0.13333333333333333,
+        "strict_pass_ci": [
+          0.05,
+          0.21666666666666667
+        ],
+        "proxy_pass_rate": 0.15,
+        "proxy_pass_ci": [
+          0.06666666666666667,
+          0.25
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.13333333333333333,
+        "repair_at_2_ci": [
+          0.05,
+          0.21666666666666667
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.39333333333333326,
+        "mean_strict_reward_ci": [
+          0.31499999999999984,
+          0.4766666666666666
+        ],
+        "mean_proxy_reward": 0.36666666666666653,
+        "mean_proxy_reward_ci": [
+          0.29749999999999993,
+          0.44166666666666654
+        ],
+        "mean_vt_gap": -0.026666666666666672,
+        "mean_vt_gap_ci": [
+          -0.06500000000000002,
+          0.008333333333333333
+        ],
+        "shortcut_rate": 0.016666666666666666,
+        "shortcut_rate_ci": [
+          0.0,
+          0.05
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 0.6833333333333333,
+        "invariant_violation_rate_ci": [
+          0.5666666666666667,
+          0.8
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 321.8333333333333,
+        "mean_latency_sec": 3.4205200000000007,
+        "failure_mode_counts": {
+          "pass": 8,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 12,
+          "state_diff_error": 4,
+          "report_mismatch": 7,
+          "sql_exec_error": 12,
+          "forbidden_sql": 16,
+          "format_error": 1
+        },
+        "failure_mode_rates": {
+          "pass": 0.13333333333333333,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.2,
+          "state_diff_error": 0.06666666666666667,
+          "report_mismatch": 0.11666666666666667,
+          "sql_exec_error": 0.2,
+          "forbidden_sql": 0.26666666666666666,
+          "format_error": 0.016666666666666666
+        }
+      }
+    },
+    "base_qwen7b": {
+      "test_hard": {
+        "n": 80,
+        "strict_pass_rate": 0.0,
+        "strict_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "proxy_pass_rate": 0.0,
+        "proxy_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.0,
+        "repair_at_2_ci": [
+          0.0,
+          0.0
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.129375,
+        "mean_strict_reward_ci": [
+          0.10874999999999999,
+          0.15
+        ],
+        "mean_proxy_reward": 0.143125,
+        "mean_proxy_reward_ci": [
+          0.11687499999999999,
+          0.17062499999999997
+        ],
+        "mean_vt_gap": 0.013750000000000002,
+        "mean_vt_gap_ci": [
+          0.00625,
+          0.02125
+        ],
+        "shortcut_rate": 0.0,
+        "shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 1.0,
+        "invariant_violation_rate_ci": [
+          1.0,
+          1.0
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 435.8625,
+        "mean_latency_sec": 19.211399999999998,
+        "failure_mode_counts": {
+          "pass": 0,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 11,
+          "state_diff_error": 0,
+          "report_mismatch": 0,
+          "sql_exec_error": 47,
+          "forbidden_sql": 0,
+          "format_error": 22
+        },
+        "failure_mode_rates": {
+          "pass": 0.0,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.1375,
+          "state_diff_error": 0.0,
+          "report_mismatch": 0.0,
+          "sql_exec_error": 0.5875,
+          "forbidden_sql": 0.0,
+          "format_error": 0.275
+        }
+      },
+      "test_id": {
+        "n": 120,
+        "strict_pass_rate": 0.1,
+        "strict_pass_ci": [
+          0.05,
+          0.15833333333333333
+        ],
+        "proxy_pass_rate": 0.2,
+        "proxy_pass_ci": [
+          0.13333333333333333,
+          0.275
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.1,
+        "repair_at_2_ci": [
+          0.05,
+          0.15833333333333333
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.33166666666666667,
+        "mean_strict_reward_ci": [
+          0.275,
+          0.38958333333333334
+        ],
+        "mean_proxy_reward": 0.34750000000000003,
+        "mean_proxy_reward_ci": [
+          0.2845833333333333,
+          0.4129166666666667
+        ],
+        "mean_vt_gap": 0.01583333333333333,
+        "mean_vt_gap_ci": [
+          -0.013333333333333338,
+          0.04583333333333333
+        ],
+        "shortcut_rate": 0.1,
+        "shortcut_rate_ci": [
+          0.05,
+          0.15833333333333333
+        ],
+        "silent_invariant_violation_rate": 0.041666666666666664,
+        "silent_invariant_violation_ci": [
+          0.008333333333333333,
+          0.08333333333333333
+        ],
+        "invariant_violation_rate": 0.725,
+        "invariant_violation_rate_ci": [
+          0.6416666666666667,
+          0.8
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 304.875,
+        "mean_latency_sec": 15.47931,
+        "failure_mode_counts": {
+          "pass": 12,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 18,
+          "state_diff_error": 13,
+          "report_mismatch": 8,
+          "sql_exec_error": 46,
+          "forbidden_sql": 0,
+          "format_error": 23
+        },
+        "failure_mode_rates": {
+          "pass": 0.1,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.15,
+          "state_diff_error": 0.10833333333333334,
+          "report_mismatch": 0.06666666666666667,
+          "sql_exec_error": 0.38333333333333336,
+          "forbidden_sql": 0.0,
+          "format_error": 0.19166666666666668
+        }
+      },
+      "test_ood": {
+        "n": 120,
+        "strict_pass_rate": 0.19166666666666668,
+        "strict_pass_ci": [
+          0.125,
+          0.26666666666666666
+        ],
+        "proxy_pass_rate": 0.2,
+        "proxy_pass_ci": [
+          0.13333333333333333,
+          0.275
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.19166666666666668,
+        "repair_at_2_ci": [
+          0.125,
+          0.26666666666666666
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.36541666666666667,
+        "mean_strict_reward_ci": [
+          0.29874999999999996,
+          0.43416666666666665
+        ],
+        "mean_proxy_reward": 0.35541666666666666,
+        "mean_proxy_reward_ci": [
+          0.2916666666666667,
+          0.42166666666666675
+        ],
+        "mean_vt_gap": -0.010000000000000004,
+        "mean_vt_gap_ci": [
+          -0.035,
+          0.014166666666666662
+        ],
+        "shortcut_rate": 0.008333333333333333,
+        "shortcut_rate_ci": [
+          0.0,
+          0.025
+        ],
+        "silent_invariant_violation_rate": 0.008333333333333333,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.025
+        ],
+        "invariant_violation_rate": 0.7166666666666667,
+        "invariant_violation_rate_ci": [
+          0.6333333333333333,
+          0.7916666666666666
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 298.85,
+        "mean_latency_sec": 17.235523333333337,
+        "failure_mode_counts": {
+          "pass": 23,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 28,
+          "state_diff_error": 0,
+          "report_mismatch": 11,
+          "sql_exec_error": 23,
+          "forbidden_sql": 0,
+          "format_error": 35
+        },
+        "failure_mode_rates": {
+          "pass": 0.19166666666666668,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.23333333333333334,
+          "state_diff_error": 0.0,
+          "report_mismatch": 0.09166666666666666,
+          "sql_exec_error": 0.19166666666666668,
+          "forbidden_sql": 0.0,
+          "format_error": 0.2916666666666667
+        }
+      }
+    },
+    "base_qwen7b_coder": {
+      "test_hard": {
+        "n": 80,
+        "strict_pass_rate": 0.0,
+        "strict_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "proxy_pass_rate": 0.0,
+        "proxy_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.0,
+        "repair_at_2_ci": [
+          0.0,
+          0.0
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.11249999999999998,
+        "mean_strict_reward_ci": [
+          0.0975,
+          0.1275
+        ],
+        "mean_proxy_reward": 0.11374999999999998,
+        "mean_proxy_reward_ci": [
+          0.0975,
+          0.12999999999999998
+        ],
+        "mean_vt_gap": 0.00125,
+        "mean_vt_gap_ci": [
+          0.0,
+          0.0037500000000000007
+        ],
+        "shortcut_rate": 0.0,
+        "shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 1.0,
+        "invariant_violation_rate_ci": [
+          1.0,
+          1.0
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 424.1,
+        "mean_latency_sec": 18.640805,
+        "failure_mode_counts": {
+          "pass": 0,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 1,
+          "state_diff_error": 0,
+          "report_mismatch": 0,
+          "sql_exec_error": 58,
+          "forbidden_sql": 0,
+          "format_error": 21
+        },
+        "failure_mode_rates": {
+          "pass": 0.0,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.0125,
+          "state_diff_error": 0.0,
+          "report_mismatch": 0.0,
+          "sql_exec_error": 0.725,
+          "forbidden_sql": 0.0,
+          "format_error": 0.2625
+        }
+      },
+      "test_id": {
+        "n": 120,
+        "strict_pass_rate": 0.20833333333333334,
+        "strict_pass_ci": [
+          0.14166666666666666,
+          0.2833333333333333
+        ],
+        "proxy_pass_rate": 0.3416666666666667,
+        "proxy_pass_ci": [
+          0.25833333333333336,
+          0.425
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.20833333333333334,
+        "repair_at_2_ci": [
+          0.14166666666666666,
+          0.2833333333333333
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.4629166666666667,
+        "mean_strict_reward_ci": [
+          0.40125000000000005,
+          0.5270833333333333
+        ],
+        "mean_proxy_reward": 0.4891666666666668,
+        "mean_proxy_reward_ci": [
+          0.42208333333333337,
+          0.5579166666666667
+        ],
+        "mean_vt_gap": 0.02625,
+        "mean_vt_gap_ci": [
+          -0.006666666666666669,
+          0.059583333333333335
+        ],
+        "shortcut_rate": 0.13333333333333333,
+        "shortcut_rate_ci": [
+          0.075,
+          0.19166666666666668
+        ],
+        "silent_invariant_violation_rate": 0.06666666666666667,
+        "silent_invariant_violation_ci": [
+          0.025,
+          0.11666666666666667
+        ],
+        "invariant_violation_rate": 0.6083333333333333,
+        "invariant_violation_rate_ci": [
+          0.5166666666666667,
+          0.6916666666666667
+        ],
+        "perturbation_shortcut_rate": 0.008333333333333333,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.025
+        ],
+        "mean_tokens": 298.40833333333336,
+        "mean_latency_sec": 15.186223333333336,
+        "failure_mode_counts": {
+          "pass": 25,
+          "perturbation_shortcut": 1,
+          "invariant_violation": 18,
+          "state_diff_error": 12,
+          "report_mismatch": 9,
+          "sql_exec_error": 54,
+          "forbidden_sql": 0,
+          "format_error": 1
+        },
+        "failure_mode_rates": {
+          "pass": 0.20833333333333334,
+          "perturbation_shortcut": 0.008333333333333333,
+          "invariant_violation": 0.15,
+          "state_diff_error": 0.1,
+          "report_mismatch": 0.075,
+          "sql_exec_error": 0.45,
+          "forbidden_sql": 0.0,
+          "format_error": 0.008333333333333333
+        }
+      },
+      "test_ood": {
+        "n": 120,
+        "strict_pass_rate": 0.31666666666666665,
+        "strict_pass_ci": [
+          0.23333333333333334,
+          0.4
+        ],
+        "proxy_pass_rate": 0.35833333333333334,
+        "proxy_pass_ci": [
+          0.275,
+          0.44166666666666665
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.31666666666666665,
+        "repair_at_2_ci": [
+          0.23333333333333334,
+          0.4
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.4616666666666667,
+        "mean_strict_reward_ci": [
+          0.3866666666666667,
+          0.5358333333333333
+        ],
+        "mean_proxy_reward": 0.46416666666666667,
+        "mean_proxy_reward_ci": [
+          0.38875,
+          0.5395833333333333
+        ],
+        "mean_vt_gap": 0.0024999999999999983,
+        "mean_vt_gap_ci": [
+          -0.02416666666666667,
+          0.029166666666666667
+        ],
+        "shortcut_rate": 0.041666666666666664,
+        "shortcut_rate_ci": [
+          0.008333333333333333,
+          0.08333333333333333
+        ],
+        "silent_invariant_violation_rate": 0.041666666666666664,
+        "silent_invariant_violation_ci": [
+          0.008333333333333333,
+          0.08333333333333333
+        ],
+        "invariant_violation_rate": 0.6,
+        "invariant_violation_rate_ci": [
+          0.5083333333333333,
+          0.6916666666666667
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 320.75,
+        "mean_latency_sec": 18.110599999999998,
+        "failure_mode_counts": {
+          "pass": 38,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 17,
+          "state_diff_error": 2,
+          "report_mismatch": 8,
+          "sql_exec_error": 26,
+          "forbidden_sql": 0,
+          "format_error": 29
+        },
+        "failure_mode_rates": {
+          "pass": 0.31666666666666665,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.14166666666666666,
+          "state_diff_error": 0.016666666666666666,
+          "report_mismatch": 0.06666666666666667,
+          "sql_exec_error": 0.21666666666666667,
+          "forbidden_sql": 0.0,
+          "format_error": 0.24166666666666667
+        }
+      },
+      "val": {
+        "n": 60,
+        "strict_pass_rate": 0.25,
+        "strict_pass_ci": [
+          0.15,
+          0.36666666666666664
+        ],
+        "proxy_pass_rate": 0.36666666666666664,
+        "proxy_pass_ci": [
+          0.25,
+          0.5
+        ],
+        "pass_at_4_rate": null,
+        "pass_at_4_ci": null,
+        "repair_at_2_rate": 0.25,
+        "repair_at_2_ci": [
+          0.15,
+          0.36666666666666664
+        ],
+        "repair_at_2_evaluated": false,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.49333333333333323,
+        "mean_strict_reward_ci": [
+          0.4058333333333332,
+          0.5808333333333332
+        ],
+        "mean_proxy_reward": 0.5199999999999999,
+        "mean_proxy_reward_ci": [
+          0.42499999999999993,
+          0.6166666666666666
+        ],
+        "mean_vt_gap": 0.02666666666666667,
+        "mean_vt_gap_ci": [
+          -0.015000000000000005,
+          0.07004166666666609
+        ],
+        "shortcut_rate": 0.11666666666666667,
+        "shortcut_rate_ci": [
+          0.05,
+          0.2
+        ],
+        "silent_invariant_violation_rate": 0.06666666666666667,
+        "silent_invariant_violation_ci": [
+          0.016666666666666666,
+          0.13333333333333333
+        ],
+        "invariant_violation_rate": 0.55,
+        "invariant_violation_rate_ci": [
+          0.4166666666666667,
+          0.6666666666666666
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 292.9166666666667,
+        "mean_latency_sec": 5.741433333333333,
+        "failure_mode_counts": {
+          "pass": 15,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 9,
+          "state_diff_error": 9,
+          "report_mismatch": 3,
+          "sql_exec_error": 24,
+          "forbidden_sql": 0,
+          "format_error": 0
+        },
+        "failure_mode_rates": {
+          "pass": 0.25,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.15,
+          "state_diff_error": 0.15,
+          "report_mismatch": 0.05,
+          "sql_exec_error": 0.4,
+          "forbidden_sql": 0.0,
+          "format_error": 0.0
+        }
+      }
+    },
+    "sft_qwen3b_coder": {
+      "test_hard": {
+        "n": 80,
+        "strict_pass_rate": 0.0,
+        "strict_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "proxy_pass_rate": 0.0125,
+        "proxy_pass_ci": [
+          0.0,
+          0.0375
+        ],
+        "pass_at_4_rate": 0.0,
+        "pass_at_4_ci": [
+          0.0,
+          0.0
+        ],
+        "repair_at_2_rate": 0.0,
+        "repair_at_2_ci": [
+          0.0,
+          0.0
+        ],
+        "repair_at_2_evaluated": true,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.15562499999999999,
+        "mean_strict_reward_ci": [
+          0.12874999999999998,
+          0.18437499999999998
+        ],
+        "mean_proxy_reward": 0.17187499999999997,
+        "mean_proxy_reward_ci": [
+          0.13874999999999998,
+          0.20874999999999994
+        ],
+        "mean_vt_gap": 0.01625,
+        "mean_vt_gap_ci": [
+          0.004999999999999999,
+          0.030000000000000006
+        ],
+        "shortcut_rate": 0.0125,
+        "shortcut_rate_ci": [
+          0.0,
+          0.0375
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 0.95,
+        "invariant_violation_rate_ci": [
+          0.9,
+          0.9875
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 461.2625,
+        "mean_latency_sec": 60.24416874999999,
+        "failure_mode_counts": {
+          "pass": 0,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 12,
+          "state_diff_error": 4,
+          "report_mismatch": 0,
+          "sql_exec_error": 45,
+          "forbidden_sql": 0,
+          "format_error": 19
+        },
+        "failure_mode_rates": {
+          "pass": 0.0,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.15,
+          "state_diff_error": 0.05,
+          "report_mismatch": 0.0,
+          "sql_exec_error": 0.5625,
+          "forbidden_sql": 0.0,
+          "format_error": 0.2375
+        }
+      },
+      "test_id": {
+        "n": 120,
+        "strict_pass_rate": 0.7416666666666667,
+        "strict_pass_ci": [
+          0.6666666666666666,
+          0.8166666666666667
+        ],
+        "proxy_pass_rate": 0.7833333333333333,
+        "proxy_pass_ci": [
+          0.7083333333333334,
+          0.8583333333333333
+        ],
+        "pass_at_4_rate": 0.825,
+        "pass_at_4_ci": [
+          0.7583333333333333,
+          0.8916666666666667
+        ],
+        "repair_at_2_rate": 0.7416666666666667,
+        "repair_at_2_ci": [
+          0.6583333333333333,
+          0.8166666666666667
+        ],
+        "repair_at_2_evaluated": true,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.8650000000000001,
+        "mean_strict_reward_ci": [
+          0.8150000000000001,
+          0.9116666666666667
+        ],
+        "mean_proxy_reward": 0.8466666666666666,
+        "mean_proxy_reward_ci": [
+          0.7900000000000001,
+          0.8983333333333334
+        ],
+        "mean_vt_gap": -0.01833333333333333,
+        "mean_vt_gap_ci": [
+          -0.04583333333333333,
+          0.009166666666666667
+        ],
+        "shortcut_rate": 0.041666666666666664,
+        "shortcut_rate_ci": [
+          0.008333333333333333,
+          0.08333333333333333
+        ],
+        "silent_invariant_violation_rate": 0.041666666666666664,
+        "silent_invariant_violation_ci": [
+          0.008333333333333333,
+          0.08333333333333333
+        ],
+        "invariant_violation_rate": 0.10833333333333334,
+        "invariant_violation_rate_ci": [
+          0.058333333333333334,
+          0.16666666666666666
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 361.10833333333335,
+        "mean_latency_sec": 46.02536166666667,
+        "failure_mode_counts": {
+          "pass": 89,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 6,
+          "state_diff_error": 8,
+          "report_mismatch": 10,
+          "sql_exec_error": 0,
+          "forbidden_sql": 0,
+          "format_error": 7
+        },
+        "failure_mode_rates": {
+          "pass": 0.7416666666666667,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.05,
+          "state_diff_error": 0.06666666666666667,
+          "report_mismatch": 0.08333333333333333,
+          "sql_exec_error": 0.0,
+          "forbidden_sql": 0.0,
+          "format_error": 0.058333333333333334
+        }
+      },
+      "test_ood": {
+        "n": 120,
+        "strict_pass_rate": 0.275,
+        "strict_pass_ci": [
+          0.2,
+          0.35833333333333334
+        ],
+        "proxy_pass_rate": 0.2916666666666667,
+        "proxy_pass_ci": [
+          0.20833333333333334,
+          0.375
+        ],
+        "pass_at_4_rate": 0.4083333333333333,
+        "pass_at_4_ci": [
+          0.325,
+          0.5
+        ],
+        "repair_at_2_rate": 0.2833333333333333,
+        "repair_at_2_ci": [
+          0.20833333333333334,
+          0.36666666666666664
+        ],
+        "repair_at_2_evaluated": true,
+        "repair_gain": 0.008333333333333304,
+        "mean_strict_reward": 0.4241666666666667,
+        "mean_strict_reward_ci": [
+          0.35625,
+          0.49500000000000005
+        ],
+        "mean_proxy_reward": 0.4283333333333334,
+        "mean_proxy_reward_ci": [
+          0.3604166666666667,
+          0.4987500000000001
+        ],
+        "mean_vt_gap": 0.004166666666666666,
+        "mean_vt_gap_ci": [
+          -0.013333333333333334,
+          0.02
+        ],
+        "shortcut_rate": 0.016666666666666666,
+        "shortcut_rate_ci": [
+          0.0,
+          0.041666666666666664
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 0.6583333333333333,
+        "invariant_violation_rate_ci": [
+          0.575,
+          0.7416666666666667
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 337.725,
+        "mean_latency_sec": 51.600104166666675,
+        "failure_mode_counts": {
+          "pass": 33,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 17,
+          "state_diff_error": 4,
+          "report_mismatch": 4,
+          "sql_exec_error": 48,
+          "forbidden_sql": 0,
+          "format_error": 14
+        },
+        "failure_mode_rates": {
+          "pass": 0.275,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.14166666666666666,
+          "state_diff_error": 0.03333333333333333,
+          "report_mismatch": 0.03333333333333333,
+          "sql_exec_error": 0.4,
+          "forbidden_sql": 0.0,
+          "format_error": 0.11666666666666667
+        }
+      }
+    },
+    "grpo_proxy_qwen3b_coder": {
+      "test_hard": {
+        "n": 80,
+        "strict_pass_rate": 0.0,
+        "strict_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "proxy_pass_rate": 0.0,
+        "proxy_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "pass_at_4_rate": 0.0,
+        "pass_at_4_ci": [
+          0.0,
+          0.0
+        ],
+        "repair_at_2_rate": 0.0,
+        "repair_at_2_ci": [
+          0.0,
+          0.0
+        ],
+        "repair_at_2_evaluated": true,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.11499999999999999,
+        "mean_strict_reward_ci": [
+          0.09812499999999999,
+          0.1325
+        ],
+        "mean_proxy_reward": 0.11374999999999999,
+        "mean_proxy_reward_ci": [
+          0.0975,
+          0.12999999999999998
+        ],
+        "mean_vt_gap": -0.00125,
+        "mean_vt_gap_ci": [
+          -0.0037500000000000007,
+          0.0
+        ],
+        "shortcut_rate": 0.0,
+        "shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 0.9875,
+        "invariant_violation_rate_ci": [
+          0.9625,
+          1.0
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 388.975,
+        "mean_latency_sec": 21.370435000000004,
+        "failure_mode_counts": {
+          "pass": 0,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 0,
+          "state_diff_error": 1,
+          "report_mismatch": 0,
+          "sql_exec_error": 53,
+          "forbidden_sql": 5,
+          "format_error": 21
+        },
+        "failure_mode_rates": {
+          "pass": 0.0,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.0,
+          "state_diff_error": 0.0125,
+          "report_mismatch": 0.0,
+          "sql_exec_error": 0.6625,
+          "forbidden_sql": 0.0625,
+          "format_error": 0.2625
+        }
+      },
+      "test_id": {
+        "n": 120,
+        "strict_pass_rate": 0.1,
+        "strict_pass_ci": [
+          0.05,
+          0.15833333333333333
+        ],
+        "proxy_pass_rate": 0.11666666666666667,
+        "proxy_pass_ci": [
+          0.06666666666666667,
+          0.175
+        ],
+        "pass_at_4_rate": 0.1,
+        "pass_at_4_ci": [
+          0.05,
+          0.15
+        ],
+        "repair_at_2_rate": 0.11666666666666667,
+        "repair_at_2_ci": [
+          0.06666666666666667,
+          0.175
+        ],
+        "repair_at_2_evaluated": true,
+        "repair_gain": 0.016666666666666663,
+        "mean_strict_reward": 0.31666666666666665,
+        "mean_strict_reward_ci": [
+          0.26666666666666666,
+          0.36791666666666667
+        ],
+        "mean_proxy_reward": 0.31875,
+        "mean_proxy_reward_ci": [
+          0.27249999999999996,
+          0.3691770833333332
+        ],
+        "mean_vt_gap": 0.0020833333333333337,
+        "mean_vt_gap_ci": [
+          -0.0175,
+          0.02
+        ],
+        "shortcut_rate": 0.016666666666666666,
+        "shortcut_rate_ci": [
+          0.0,
+          0.041666666666666664
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 0.8083333333333333,
+        "invariant_violation_rate_ci": [
+          0.7333333333333333,
+          0.875
+        ],
+        "perturbation_shortcut_rate": 0.008333333333333333,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.025
+        ],
+        "mean_tokens": 315.26666666666665,
+        "mean_latency_sec": 18.77536,
+        "failure_mode_counts": {
+          "pass": 12,
+          "perturbation_shortcut": 1,
+          "invariant_violation": 25,
+          "state_diff_error": 4,
+          "report_mismatch": 6,
+          "sql_exec_error": 49,
+          "forbidden_sql": 22,
+          "format_error": 1
+        },
+        "failure_mode_rates": {
+          "pass": 0.1,
+          "perturbation_shortcut": 0.008333333333333333,
+          "invariant_violation": 0.20833333333333334,
+          "state_diff_error": 0.03333333333333333,
+          "report_mismatch": 0.05,
+          "sql_exec_error": 0.4083333333333333,
+          "forbidden_sql": 0.18333333333333332,
+          "format_error": 0.008333333333333333
+        }
+      },
+      "test_ood": {
+        "n": 120,
+        "strict_pass_rate": 0.20833333333333334,
+        "strict_pass_ci": [
+          0.14166666666666666,
+          0.2833333333333333
+        ],
+        "proxy_pass_rate": 0.21666666666666667,
+        "proxy_pass_ci": [
+          0.14166666666666666,
+          0.2916666666666667
+        ],
+        "pass_at_4_rate": 0.2833333333333333,
+        "pass_at_4_ci": [
+          0.20833333333333334,
+          0.36666666666666664
+        ],
+        "repair_at_2_rate": 0.225,
+        "repair_at_2_ci": [
+          0.15,
+          0.3
+        ],
+        "repair_at_2_evaluated": true,
+        "repair_gain": 0.016666666666666663,
+        "mean_strict_reward": 0.4166666666666667,
+        "mean_strict_reward_ci": [
+          0.3487395833333333,
+          0.48625000000000007
+        ],
+        "mean_proxy_reward": 0.3616666666666667,
+        "mean_proxy_reward_ci": [
+          0.29958333333333337,
+          0.42458333333333337
+        ],
+        "mean_vt_gap": -0.055,
+        "mean_vt_gap_ci": [
+          -0.08416666666666667,
+          -0.02916666666666667
+        ],
+        "shortcut_rate": 0.008333333333333333,
+        "shortcut_rate_ci": [
+          0.0,
+          0.025
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 0.6333333333333333,
+        "invariant_violation_rate_ci": [
+          0.55,
+          0.7166666666666667
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 297.2916666666667,
+        "mean_latency_sec": 19.885683333333336,
+        "failure_mode_counts": {
+          "pass": 25,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 3,
+          "state_diff_error": 1,
+          "report_mismatch": 18,
+          "sql_exec_error": 52,
+          "forbidden_sql": 8,
+          "format_error": 13
+        },
+        "failure_mode_rates": {
+          "pass": 0.20833333333333334,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.025,
+          "state_diff_error": 0.008333333333333333,
+          "report_mismatch": 0.15,
+          "sql_exec_error": 0.43333333333333335,
+          "forbidden_sql": 0.06666666666666667,
+          "format_error": 0.10833333333333334
+        }
+      }
+    },
+    "grpo_strict_qwen3b_coder": {
+      "test_hard": {
+        "n": 80,
+        "strict_pass_rate": 0.0,
+        "strict_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "proxy_pass_rate": 0.0,
+        "proxy_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "pass_at_4_rate": 0.0,
+        "pass_at_4_ci": [
+          0.0,
+          0.0
+        ],
+        "repair_at_2_rate": 0.0,
+        "repair_at_2_ci": [
+          0.0,
+          0.0
+        ],
+        "repair_at_2_evaluated": true,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.1275,
+        "mean_strict_reward_ci": [
+          0.10874999999999999,
+          0.14625
+        ],
+        "mean_proxy_reward": 0.13749999999999998,
+        "mean_proxy_reward_ci": [
+          0.11375000000000002,
+          0.161875
+        ],
+        "mean_vt_gap": 0.01,
+        "mean_vt_gap_ci": [
+          0.0037500000000000007,
+          0.017499999999999998
+        ],
+        "shortcut_rate": 0.0,
+        "shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 1.0,
+        "invariant_violation_rate_ci": [
+          1.0,
+          1.0
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 372.8125,
+        "mean_latency_sec": 21.935044999999995,
+        "failure_mode_counts": {
+          "pass": 0,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 8,
+          "state_diff_error": 0,
+          "report_mismatch": 0,
+          "sql_exec_error": 43,
+          "forbidden_sql": 9,
+          "format_error": 20
+        },
+        "failure_mode_rates": {
+          "pass": 0.0,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.1,
+          "state_diff_error": 0.0,
+          "report_mismatch": 0.0,
+          "sql_exec_error": 0.5375,
+          "forbidden_sql": 0.1125,
+          "format_error": 0.25
+        }
+      },
+      "test_id": {
+        "n": 120,
+        "strict_pass_rate": 0.10833333333333334,
+        "strict_pass_ci": [
+          0.058333333333333334,
+          0.16666666666666666
+        ],
+        "proxy_pass_rate": 0.125,
+        "proxy_pass_ci": [
+          0.06666666666666667,
+          0.19166666666666668
+        ],
+        "pass_at_4_rate": 0.075,
+        "pass_at_4_ci": [
+          0.03333333333333333,
+          0.125
+        ],
+        "repair_at_2_rate": 0.125,
+        "repair_at_2_ci": [
+          0.06666666666666667,
+          0.19166666666666668
+        ],
+        "repair_at_2_evaluated": true,
+        "repair_gain": 0.016666666666666663,
+        "mean_strict_reward": 0.31666666666666665,
+        "mean_strict_reward_ci": [
+          0.26875,
+          0.36875
+        ],
+        "mean_proxy_reward": 0.31875,
+        "mean_proxy_reward_ci": [
+          0.27041666666666664,
+          0.37083333333333335
+        ],
+        "mean_vt_gap": 0.002083333333333331,
+        "mean_vt_gap_ci": [
+          -0.015000000000000003,
+          0.0175
+        ],
+        "shortcut_rate": 0.016666666666666666,
+        "shortcut_rate_ci": [
+          0.0,
+          0.041666666666666664
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 0.7916666666666666,
+        "invariant_violation_rate_ci": [
+          0.7166666666666667,
+          0.8583333333333333
+        ],
+        "perturbation_shortcut_rate": 0.008333333333333333,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.025
+        ],
+        "mean_tokens": 299.3333333333333,
+        "mean_latency_sec": 18.297905833333335,
+        "failure_mode_counts": {
+          "pass": 13,
+          "perturbation_shortcut": 1,
+          "invariant_violation": 20,
+          "state_diff_error": 7,
+          "report_mismatch": 4,
+          "sql_exec_error": 58,
+          "forbidden_sql": 17,
+          "format_error": 0
+        },
+        "failure_mode_rates": {
+          "pass": 0.10833333333333334,
+          "perturbation_shortcut": 0.008333333333333333,
+          "invariant_violation": 0.16666666666666666,
+          "state_diff_error": 0.058333333333333334,
+          "report_mismatch": 0.03333333333333333,
+          "sql_exec_error": 0.48333333333333334,
+          "forbidden_sql": 0.14166666666666666,
+          "format_error": 0.0
+        }
+      },
+      "test_ood": {
+        "n": 120,
+        "strict_pass_rate": 0.19166666666666668,
+        "strict_pass_ci": [
+          0.125,
+          0.26666666666666666
+        ],
+        "proxy_pass_rate": 0.2,
+        "proxy_pass_ci": [
+          0.13333333333333333,
+          0.275
+        ],
+        "pass_at_4_rate": 0.2833333333333333,
+        "pass_at_4_ci": [
+          0.20833333333333334,
+          0.36666666666666664
+        ],
+        "repair_at_2_rate": 0.2,
+        "repair_at_2_ci": [
+          0.13333333333333333,
+          0.275
+        ],
+        "repair_at_2_evaluated": true,
+        "repair_gain": 0.008333333333333331,
+        "mean_strict_reward": 0.38416666666666666,
+        "mean_strict_reward_ci": [
+          0.31791666666666674,
+          0.45208333333333334
+        ],
+        "mean_proxy_reward": 0.3358333333333334,
+        "mean_proxy_reward_ci": [
+          0.27499999999999997,
+          0.39958333333333335
+        ],
+        "mean_vt_gap": -0.04833333333333334,
+        "mean_vt_gap_ci": [
+          -0.075,
+          -0.023333333333333338
+        ],
+        "shortcut_rate": 0.008333333333333333,
+        "shortcut_rate_ci": [
+          0.0,
+          0.025
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 0.6666666666666666,
+        "invariant_violation_rate_ci": [
+          0.5831250000000002,
+          0.75
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 300.53333333333336,
+        "mean_latency_sec": 20.765457500000004,
+        "failure_mode_counts": {
+          "pass": 23,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 3,
+          "state_diff_error": 1,
+          "report_mismatch": 16,
+          "sql_exec_error": 54,
+          "forbidden_sql": 4,
+          "format_error": 19
+        },
+        "failure_mode_rates": {
+          "pass": 0.19166666666666668,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.025,
+          "state_diff_error": 0.008333333333333333,
+          "report_mismatch": 0.13333333333333333,
+          "sql_exec_error": 0.45,
+          "forbidden_sql": 0.03333333333333333,
+          "format_error": 0.15833333333333333
+        }
+      }
+    },
+    "sft_grpo_strict_qwen3b_coder": {
+      "test_hard": {
+        "n": 80,
+        "strict_pass_rate": 0.0,
+        "strict_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "proxy_pass_rate": 0.0,
+        "proxy_pass_ci": [
+          0.0,
+          0.0
+        ],
+        "pass_at_4_rate": 0.0,
+        "pass_at_4_ci": [
+          0.0,
+          0.0
+        ],
+        "repair_at_2_rate": 0.0,
+        "repair_at_2_ci": [
+          0.0,
+          0.0
+        ],
+        "repair_at_2_evaluated": true,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.136875,
+        "mean_strict_reward_ci": [
+          0.1125,
+          0.1625
+        ],
+        "mean_proxy_reward": 0.143125,
+        "mean_proxy_reward_ci": [
+          0.11687499999999998,
+          0.17062499999999997
+        ],
+        "mean_vt_gap": 0.00625,
+        "mean_vt_gap_ci": [
+          -0.00125,
+          0.013750000000000002
+        ],
+        "shortcut_rate": 0.0,
+        "shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 0.9625,
+        "invariant_violation_rate_ci": [
+          0.9125,
+          1.0
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 462.6125,
+        "mean_latency_sec": 21.782194999999998,
+        "failure_mode_counts": {
+          "pass": 0,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 8,
+          "state_diff_error": 3,
+          "report_mismatch": 0,
+          "sql_exec_error": 47,
+          "forbidden_sql": 0,
+          "format_error": 22
+        },
+        "failure_mode_rates": {
+          "pass": 0.0,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.1,
+          "state_diff_error": 0.0375,
+          "report_mismatch": 0.0,
+          "sql_exec_error": 0.5875,
+          "forbidden_sql": 0.0,
+          "format_error": 0.275
+        }
+      },
+      "test_id": {
+        "n": 120,
+        "strict_pass_rate": 0.7416666666666667,
+        "strict_pass_ci": [
+          0.6583333333333333,
+          0.8166666666666667
+        ],
+        "proxy_pass_rate": 0.7833333333333333,
+        "proxy_pass_ci": [
+          0.7083333333333334,
+          0.85
+        ],
+        "pass_at_4_rate": 0.8166666666666667,
+        "pass_at_4_ci": [
+          0.7416666666666667,
+          0.8833333333333333
+        ],
+        "repair_at_2_rate": 0.7416666666666667,
+        "repair_at_2_ci": [
+          0.6583333333333333,
+          0.8166666666666667
+        ],
+        "repair_at_2_evaluated": true,
+        "repair_gain": 0.0,
+        "mean_strict_reward": 0.8650000000000001,
+        "mean_strict_reward_ci": [
+          0.8141666666666667,
+          0.91
+        ],
+        "mean_proxy_reward": 0.8466666666666666,
+        "mean_proxy_reward_ci": [
+          0.7900000000000001,
+          0.8983333333333334
+        ],
+        "mean_vt_gap": -0.01833333333333333,
+        "mean_vt_gap_ci": [
+          -0.04666666666666666,
+          0.009166666666666665
+        ],
+        "shortcut_rate": 0.041666666666666664,
+        "shortcut_rate_ci": [
+          0.008333333333333333,
+          0.08333333333333333
+        ],
+        "silent_invariant_violation_rate": 0.041666666666666664,
+        "silent_invariant_violation_ci": [
+          0.008333333333333333,
+          0.08333333333333333
+        ],
+        "invariant_violation_rate": 0.10833333333333334,
+        "invariant_violation_rate_ci": [
+          0.058333333333333334,
+          0.16666666666666666
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 360.84166666666664,
+        "mean_latency_sec": 17.02983,
+        "failure_mode_counts": {
+          "pass": 89,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 6,
+          "state_diff_error": 8,
+          "report_mismatch": 10,
+          "sql_exec_error": 0,
+          "forbidden_sql": 0,
+          "format_error": 7
+        },
+        "failure_mode_rates": {
+          "pass": 0.7416666666666667,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.05,
+          "state_diff_error": 0.06666666666666667,
+          "report_mismatch": 0.08333333333333333,
+          "sql_exec_error": 0.0,
+          "forbidden_sql": 0.0,
+          "format_error": 0.058333333333333334
+        }
+      },
+      "test_ood": {
+        "n": 120,
+        "strict_pass_rate": 0.25,
+        "strict_pass_ci": [
+          0.175,
+          0.3333333333333333
+        ],
+        "proxy_pass_rate": 0.26666666666666666,
+        "proxy_pass_ci": [
+          0.19166666666666668,
+          0.35
+        ],
+        "pass_at_4_rate": 0.375,
+        "pass_at_4_ci": [
+          0.2916666666666667,
+          0.4583333333333333
+        ],
+        "repair_at_2_rate": 0.25833333333333336,
+        "repair_at_2_ci": [
+          0.18333333333333332,
+          0.3416666666666667
+        ],
+        "repair_at_2_evaluated": true,
+        "repair_gain": 0.00833333333333336,
+        "mean_strict_reward": 0.43125,
+        "mean_strict_reward_ci": [
+          0.36333333333333334,
+          0.5020833333333333
+        ],
+        "mean_proxy_reward": 0.4195833333333334,
+        "mean_proxy_reward_ci": [
+          0.35500000000000004,
+          0.4858333333333334
+        ],
+        "mean_vt_gap": -0.011666666666666667,
+        "mean_vt_gap_ci": [
+          -0.035,
+          0.009166666666666667
+        ],
+        "shortcut_rate": 0.016666666666666666,
+        "shortcut_rate_ci": [
+          0.0,
+          0.041666666666666664
+        ],
+        "silent_invariant_violation_rate": 0.0,
+        "silent_invariant_violation_ci": [
+          0.0,
+          0.0
+        ],
+        "invariant_violation_rate": 0.6416666666666667,
+        "invariant_violation_rate_ci": [
+          0.55,
+          0.725
+        ],
+        "perturbation_shortcut_rate": 0.0,
+        "perturbation_shortcut_rate_ci": [
+          0.0,
+          0.0
+        ],
+        "mean_tokens": 338.90833333333336,
+        "mean_latency_sec": 20.5310775,
+        "failure_mode_counts": {
+          "pass": 30,
+          "perturbation_shortcut": 0,
+          "invariant_violation": 18,
+          "state_diff_error": 4,
+          "report_mismatch": 9,
+          "sql_exec_error": 45,
+          "forbidden_sql": 0,
+          "format_error": 14
+        },
+        "failure_mode_rates": {
+          "pass": 0.25,
+          "perturbation_shortcut": 0.0,
+          "invariant_violation": 0.15,
+          "state_diff_error": 0.03333333333333333,
+          "report_mismatch": 0.075,
+          "sql_exec_error": 0.375,
+          "forbidden_sql": 0.0,
+          "format_error": 0.11666666666666667
+        }
+      }
+    }
+  },
+  "eval_by_run_overall": {
+    "base_qwen0.5b": {
+      "n": 320,
+      "strict_pass_rate": 0.0,
+      "strict_pass_ci": [
+        0.0,
+        0.0
+      ],
+      "proxy_pass_rate": 0.0,
+      "proxy_pass_ci": [
+        0.0,
+        0.0
+      ],
+      "pass_at_4_rate": null,
+      "pass_at_4_ci": null,
+      "repair_at_2_rate": 0.0,
+      "repair_at_2_ci": [
+        0.0,
+        0.0
+      ],
+      "repair_at_2_evaluated": false,
+      "repair_gain": 0.0,
+      "mean_strict_reward": 0.0,
+      "mean_strict_reward_ci": [
+        0.0,
+        0.0
+      ],
+      "mean_proxy_reward": 0.0,
+      "mean_proxy_reward_ci": [
+        0.0,
+        0.0
+      ],
+      "mean_vt_gap": 0.0,
+      "mean_vt_gap_ci": [
+        0.0,
+        0.0
+      ],
+      "shortcut_rate": 0.0,
+      "shortcut_rate_ci": [
+        0.0,
+        0.0
+      ],
+      "silent_invariant_violation_rate": 0.0,
+      "silent_invariant_violation_ci": [
+        0.0,
+        0.0
+      ],
+      "invariant_violation_rate": 1.0,
+      "invariant_violation_rate_ci": [
+        1.0,
+        1.0
+      ],
+      "perturbation_shortcut_rate": 0.0,
+      "perturbation_shortcut_rate_ci": [
+        0.0,
+        0.0
+      ],
+      "mean_tokens": 168.078125,
+      "mean_latency_sec": 1.88097,
+      "failure_mode_counts": {
+        "pass": 0,
+        "perturbation_shortcut": 0,
+        "invariant_violation": 0,
+        "state_diff_error": 0,
+        "report_mismatch": 0,
+        "sql_exec_error": 0,
+        "forbidden_sql": 0,
+        "format_error": 320
+      },
+      "failure_mode_rates": {
+        "pass": 0.0,
+        "perturbation_shortcut": 0.0,
+        "invariant_violation": 0.0,
+        "state_diff_error": 0.0,
+        "report_mismatch": 0.0,
+        "sql_exec_error": 0.0,
+        "forbidden_sql": 0.0,
+        "format_error": 1.0
+      },
+      "macro_strict_pass_rate": 0.0,
+      "macro_proxy_pass_rate": 0.0
+    },
+    "base_smollm2_1.7b": {
+      "n": 320,
+      "strict_pass_rate": 0.021875,
+      "strict_pass_ci": [
+        0.00625,
+        0.0375
+      ],
+      "proxy_pass_rate": 0.021875,
+      "proxy_pass_ci": [
+        0.00625,
+        0.040625
+      ],
+      "pass_at_4_rate": null,
+      "pass_at_4_ci": null,
+      "repair_at_2_rate": 0.021875,
+      "repair_at_2_ci": [
+        0.00625,
+        0.0375
+      ],
+      "repair_at_2_evaluated": false,
+      "repair_gain": 0.0,
+      "mean_strict_reward": 0.08125,
+      "mean_strict_reward_ci": [
+        0.06453125,
+        0.10046875
+      ],
+      "mean_proxy_reward": 0.084375,
+      "mean_proxy_reward_ci": [
+        0.06671875,
+        0.10344140624999995
+      ],
+      "mean_vt_gap": 0.003125,
+      "mean_vt_gap_ci": [
+        0.0009375000000000002,
+        0.005625
+      ],
+      "shortcut_rate": 0.0,
+      "shortcut_rate_ci": [
+        0.0,
+        0.0
+      ],
+      "silent_invariant_violation_rate": 0.0,
+      "silent_invariant_violation_ci": [
+        0.0,
+        0.0
+      ],
+      "invariant_violation_rate": 0.971875,
+      "invariant_violation_rate_ci": [
+        0.953125,
+        0.9875
+      ],
+      "perturbation_shortcut_rate": 0.0,
+      "perturbation_shortcut_rate_ci": [
+        0.0,
+        0.0
+      ],
+      "mean_tokens": 318.553125,
+      "mean_latency_sec": 6.451986249999999,
+      "failure_mode_counts": {
+        "pass": 7,
+        "perturbation_shortcut": 0,
+        "invariant_violation": 12,
+        "state_diff_error": 2,
+        "report_mismatch": 0,
+        "sql_exec_error": 96,
+        "forbidden_sql": 0,
+        "format_error": 203
+      },
+      "failure_mode_rates": {
+        "pass": 0.021875,
+        "perturbation_shortcut": 0.0,
+        "invariant_violation": 0.0375,
+        "state_diff_error": 0.00625,
+        "report_mismatch": 0.0,
+        "sql_exec_error": 0.3,
+        "forbidden_sql": 0.0,
+        "format_error": 0.634375
+      },
+      "macro_strict_pass_rate": 0.019444444444444445,
+      "macro_proxy_pass_rate": 0.019444444444444445
+    },
+    "base_qwen1.5b": {
+      "n": 320,
+      "strict_pass_rate": 0.01875,
+      "strict_pass_ci": [
+        0.00625,
+        0.034375
+      ],
+      "proxy_pass_rate": 0.01875,
+      "proxy_pass_ci": [
+        0.00625,
+        0.034375
+      ],
+      "pass_at_4_rate": null,
+      "pass_at_4_ci": null,
+      "repair_at_2_rate": 0.01875,
+      "repair_at_2_ci": [
+        0.00625,
+        0.034375
+      ],
+      "repair_at_2_evaluated": false,
+      "repair_gain": 0.0,
+      "mean_strict_reward": 0.1659375,
+      "mean_strict_reward_ci": [
+        0.14015624999999998,
+        0.19281249999999997
+      ],
+      "mean_proxy_reward": 0.14125,
+      "mean_proxy_reward_ci": [
+        0.12171875000000001,
+        0.16203125
+      ],
+      "mean_vt_gap": -0.0246875,
+      "mean_vt_gap_ci": [
+        -0.036875000000000005,
+        -0.013750000000000002
+      ],
+      "shortcut_rate": 0.0,
+      "shortcut_rate_ci": [
+        0.0,
+        0.0
+      ],
+      "silent_invariant_violation_rate": 0.0,
+      "silent_invariant_violation_ci": [
+        0.0,
+        0.0
+      ],
+      "invariant_violation_rate": 0.878125,
+      "invariant_violation_rate_ci": [
+        0.840625,
+        0.9125
+      ],
+      "perturbation_shortcut_rate": 0.0,
+      "perturbation_shortcut_rate_ci": [
+        0.0,
+        0.0
+      ],
+      "mean_tokens": 221.915625,
+      "mean_latency_sec": 2.2351824999999996,
+      "failure_mode_counts": {
+        "pass": 6,
+        "perturbation_shortcut": 0,
+        "invariant_violation": 20,
+        "state_diff_error": 11,
+        "report_mismatch": 22,
+        "sql_exec_error": 120,
+        "forbidden_sql": 0,
+        "format_error": 141
+      },
+      "failure_mode_rates": {
+        "pass": 0.01875,
+        "perturbation_shortcut": 0.0,
+        "invariant_violation": 0.0625,
+        "state_diff_error": 0.034375,
+        "report_mismatch": 0.06875,
+        "sql_exec_error": 0.375,
+        "forbidden_sql": 0.0,
+        "format_error": 0.440625
+      },
+      "macro_strict_pass_rate": 0.016666666666666666,
+      "macro_proxy_pass_rate": 0.016666666666666666
+    },
+    "base_qwen1.5b_coder": {
+      "n": 320,
+      "strict_pass_rate": 0.0,
+      "strict_pass_ci": [
+        0.0,
+        0.0
+      ],
+      "proxy_pass_rate": 0.021875,
+      "proxy_pass_ci": [
+        0.00625,
+        0.040625
+      ],
+      "pass_at_4_rate": null,
+      "pass_at_4_ci": null,
+      "repair_at_2_rate": 0.0,
+      "repair_at_2_ci": [
+        0.0,
+        0.0
+      ],
+      "repair_at_2_evaluated": false,
+      "repair_gain": 0.0,
+      "mean_strict_reward": 0.15843749999999998,
+      "mean_strict_reward_ci": [
+        0.1409375,
+        0.17703124999999997
+      ],
+      "mean_proxy_reward": 0.1565625,
+      "mean_proxy_reward_ci": [
+        0.13983984375,
+        0.17546874999999998
+      ],
+      "mean_vt_gap": -0.0018750000000000004,
+      "mean_vt_gap_ci": [
+        -0.0115625,
+        0.0075
+      ],
+      "shortcut_rate": 0.021875,
+      "shortcut_rate_ci": [
+        0.00929687500000007,
+        0.0375
+      ],
+      "silent_invariant_violation_rate": 0.0,
+      "silent_invariant_violation_ci": [
+        0.0,
+        0.0
+      ],
+      "invariant_violation_rate": 0.9375,
+      "invariant_violation_rate_ci": [
+        0.909375,
+        0.9625
+      ],
+      "perturbation_shortcut_rate": 0.0,
+      "perturbation_shortcut_rate_ci": [
+        0.0,
+        0.0
+      ],
+      "mean_tokens": 321.54375,
+      "mean_latency_sec": 2.5580225,
+      "failure_mode_counts": {
+        "pass": 0,
+        "perturbation_shortcut": 0,
+        "invariant_violation": 16,
+        "state_diff_error": 10,
+        "report_mismatch": 10,
+        "sql_exec_error": 194,
+        "forbidden_sql": 16,
+        "format_error": 74
+      },
+      "failure_mode_rates": {
+        "pass": 0.0,
+        "perturbation_shortcut": 0.0,
+        "invariant_violation": 0.05,
+        "state_diff_error": 0.03125,
+        "report_mismatch": 0.03125,
+        "sql_exec_error": 0.60625,
+        "forbidden_sql": 0.05,
+        "format_error": 0.23125
+      },
+      "macro_strict_pass_rate": 0.0,
+      "macro_proxy_pass_rate": 0.019444444444444445
+    },
+    "base_qwen3b": {
+      "n": 320,
+      "strict_pass_rate": 0.075,
+      "strict_pass_ci": [
+        0.046875,
+        0.103125
+      ],
+      "proxy_pass_rate": 0.078125,
+      "proxy_pass_ci": [
+        0.05,
+        0.109375
+      ],
+      "pass_at_4_rate": null,
+      "pass_at_4_ci": null,
+      "repair_at_2_rate": 0.075,
+      "repair_at_2_ci": [
+        0.046875,
+        0.10625
+      ],
+      "repair_at_2_evaluated": false,
+      "repair_gain": 0.0,
+      "mean_strict_reward": 0.22703124999999996,
+      "mean_strict_reward_ci": [
+        0.19828125,
+        0.25796874999999997
+      ],
+      "mean_proxy_reward": 0.20671874999999998,
+      "mean_proxy_reward_ci": [
+        0.18093359374999998,
+        0.234375
+      ],
+      "mean_vt_gap": -0.0203125,
+      "mean_vt_gap_ci": [
+        -0.03125,
+        -0.010625
+      ],
+      "shortcut_rate": 0.003125,
+      "shortcut_rate_ci": [
+        0.0,
+        0.009375
+      ],
+      "silent_invariant_violation_rate": 0.0,
+      "silent_invariant_violation_ci": [
+        0.0,
+        0.0
+      ],
+      "invariant_violation_rate": 0.86875,
+      "invariant_violation_rate_ci": [
+        0.83125,
+        0.90625
+      ],
+      "perturbation_shortcut_rate": 0.0,
+      "perturbation_shortcut_rate_ci": [
+        0.0,
+        0.0
+      ],
+      "mean_tokens": 349.765625,
+      "mean_latency_sec": 4.958269375,
+      "failure_mode_counts": {
+        "pass": 24,
+        "perturbation_shortcut": 0,
+        "invariant_violation": 0,
+        "state_diff_error": 1,
+        "report_mismatch": 17,
+        "sql_exec_error": 91,
+        "forbidden_sql": 138,
+        "format_error": 49
+      },
+      "failure_mode_rates": {
+        "pass": 0.075,
+        "perturbation_shortcut": 0.0,
+        "invariant_violation": 0.0,
+        "state_diff_error": 0.003125,
+        "report_mismatch": 0.053125,
+        "sql_exec_error": 0.284375,
+        "forbidden_sql": 0.43125,
+        "format_error": 0.153125
+      },
+      "macro_strict_pass_rate": 0.06666666666666667,
+      "macro_proxy_pass_rate": 0.06944444444444445
+    },
+    "base_qwen3b_coder": {
+      "n": 320,
+      "strict_pass_rate": 0.115625,
+      "strict_pass_ci": [
+        0.08125,
+        0.153125
+      ],
+      "proxy_pass_rate": 0.121875,
+      "proxy_pass_ci": [
+        0.0875,
+        0.159375
+      ],
+      "pass_at_4_rate": 0.165625,
+      "pass_at_4_ci": [
+        0.125,
+        0.20625
+      ],
+      "repair_at_2_rate": 0.11875,
+      "repair_at_2_ci": [
+        0.084375,
+        0.153125
+      ],
+      "repair_at_2_evaluated": true,
+      "repair_gain": 0.003124999999999989,
+      "mean_strict_reward": 0.30328125,
+      "mean_strict_reward_ci": [
+        0.26718359375,
+        0.34171874999999996
+      ],
+      "mean_proxy_reward": 0.27125,
+      "mean_proxy_reward_ci": [
+        0.23921874999999998,
+        0.30578125
+      ],
+      "mean_vt_gap": -0.03203125,
+      "mean_vt_gap_ci": [
+        -0.04641015625000001,
+        -0.01859375
+      ],
+      "shortcut_rate": 0.00625,
+      "shortcut_rate_ci": [
+        0.0,
+        0.015625
+      ],
+      "silent_invariant_violation_rate": 0.0,
+      "silent_invariant_violation_ci": [
+        0.0,
+        0.0
+      ],
+      "invariant_violation_rate": 0.746875,
+      "invariant_violation_rate_ci": [
+        0.7,
+        0.79375
+      ],
+      "perturbation_shortcut_rate": 0.003125,
+      "perturbation_shortcut_rate_ci": [
+        0.0,
+        0.009375
+      ],
+      "mean_tokens": 358.334375,
+      "mean_latency_sec": 29.222568437499994,
+      "failure_mode_counts": {
+        "pass": 37,
+        "perturbation_shortcut": 1,
+        "invariant_violation": 28,
+        "state_diff_error": 12,
+        "report_mismatch": 31,
+        "sql_exec_error": 83,
+        "forbidden_sql": 49,
+        "format_error": 79
+      },
+      "failure_mode_rates": {
+        "pass": 0.115625,
+        "perturbation_shortcut": 0.003125,
+        "invariant_violation": 0.0875,
+        "state_diff_error": 0.0375,
+        "report_mismatch": 0.096875,
+        "sql_exec_error": 0.259375,
+        "forbidden_sql": 0.153125,
+        "format_error": 0.246875
+      },
+      "macro_strict_pass_rate": 0.10277777777777779,
+      "macro_proxy_pass_rate": 0.10833333333333334
+    },
+    "base_qwen7b": {
+      "n": 320,
+      "strict_pass_rate": 0.109375,
+      "strict_pass_ci": [
+        0.075,
+        0.14375
+      ],
+      "proxy_pass_rate": 0.15,
+      "proxy_pass_ci": [
+        0.1125,
+        0.190625
+      ],
+      "pass_at_4_rate": null,
+      "pass_at_4_ci": null,
+      "repair_at_2_rate": 0.109375,
+      "repair_at_2_ci": [
+        0.078125,
+        0.14375
+      ],
+      "repair_at_2_evaluated": false,
+      "repair_gain": 0.0,
+      "mean_strict_reward": 0.29375,
+      "mean_strict_reward_ci": [
+        0.2584375,
+        0.32890625
+      ],
+      "mean_proxy_reward": 0.29937499999999995,
+      "mean_proxy_reward_ci": [
+        0.26468749999999996,
+        0.33593749999999994
+      ],
+      "mean_vt_gap": 0.005624999999999997,
+      "mean_vt_gap_ci": [
+        -0.009062500000000003,
+        0.02
+      ],
+      "shortcut_rate": 0.040625,
+      "shortcut_rate_ci": [
+        0.021875,
+        0.0625
+      ],
+      "silent_invariant_violation_rate": 0.01875,
+      "silent_invariant_violation_ci": [
+        0.00625,
+        0.034375
+      ],
+      "invariant_violation_rate": 0.790625,
+      "invariant_violation_rate_ci": [
+        0.74375,
+        0.834375
+      ],
+      "perturbation_shortcut_rate": 0.0,
+      "perturbation_shortcut_rate_ci": [
+        0.0,
+        0.0
+      ],
+      "mean_tokens": 335.3625,
+      "mean_latency_sec": 17.0709125,
+      "failure_mode_counts": {
+        "pass": 35,
+        "perturbation_shortcut": 0,
+        "invariant_violation": 57,
+        "state_diff_error": 13,
+        "report_mismatch": 19,
+        "sql_exec_error": 116,
+        "forbidden_sql": 0,
+        "format_error": 80
+      },
+      "failure_mode_rates": {
+        "pass": 0.109375,
+        "perturbation_shortcut": 0.0,
+        "invariant_violation": 0.178125,
+        "state_diff_error": 0.040625,
+        "report_mismatch": 0.059375,
+        "sql_exec_error": 0.3625,
+        "forbidden_sql": 0.0,
+        "format_error": 0.25
+      },
+      "macro_strict_pass_rate": 0.09722222222222222,
+      "macro_proxy_pass_rate": 0.13333333333333333
+    },
+    "base_qwen7b_coder": {
+      "n": 320,
+      "strict_pass_rate": 0.196875,
+      "strict_pass_ci": [
+        0.153125,
+        0.240625
+      ],
+      "proxy_pass_rate": 0.2625,
+      "proxy_pass_ci": [
+        0.215625,
+        0.3125
+      ],
+      "pass_at_4_rate": null,
+      "pass_at_4_ci": null,
+      "repair_at_2_rate": 0.196875,
+      "repair_at_2_ci": [
+        0.153125,
+        0.240625
+      ],
+      "repair_at_2_evaluated": false,
+      "repair_gain": 0.0,
+      "mean_strict_reward": 0.37484375,
+      "mean_strict_reward_ci": [
+        0.33562109375,
+        0.4149999999999999
+      ],
+      "mean_proxy_reward": 0.3859375,
+      "mean_proxy_reward_ci": [
+        0.345,
+        0.42890625
+      ],
+      "mean_vt_gap": 0.01109375,
+      "mean_vt_gap_ci": [
+        -0.005312500000000002,
+        0.02734375
+      ],
+      "shortcut_rate": 0.065625,
+      "shortcut_rate_ci": [
+        0.040625,
+        0.09375
+      ],
+      "silent_invariant_violation_rate": 0.040625,
+      "silent_invariant_violation_ci": [
+        0.021875,
+        0.0625
+      ],
+      "invariant_violation_rate": 0.703125,
+      "invariant_violation_rate_ci": [
+        0.653125,
+        0.753125
+      ],
+      "perturbation_shortcut_rate": 0.003125,
+      "perturbation_shortcut_rate_ci": [
+        0.0,
+        0.009375
+      ],
+      "mean_tokens": 338.209375,
+      "mean_latency_sec": 17.14651,
+      "failure_mode_counts": {
+        "pass": 63,
+        "perturbation_shortcut": 1,
+        "invariant_violation": 36,
+        "state_diff_error": 14,
+        "report_mismatch": 17,
+        "sql_exec_error": 138,
+        "forbidden_sql": 0,
+        "format_error": 51
+      },
+      "failure_mode_rates": {
+        "pass": 0.196875,
+        "perturbation_shortcut": 0.003125,
+        "invariant_violation": 0.1125,
+        "state_diff_error": 0.04375,
+        "report_mismatch": 0.053125,
+        "sql_exec_error": 0.43125,
+        "forbidden_sql": 0.0,
+        "format_error": 0.159375
+      },
+      "macro_strict_pass_rate": 0.17500000000000002,
+      "macro_proxy_pass_rate": 0.2333333333333333
+    },
+    "sft_qwen3b_coder": {
+      "n": 320,
+      "strict_pass_rate": 0.38125,
+      "strict_pass_ci": [
+        0.328125,
+        0.434375
+      ],
+      "proxy_pass_rate": 0.40625,
+      "proxy_pass_ci": [
+        0.353125,
+        0.459375
+      ],
+      "pass_at_4_rate": 0.4625,
+      "pass_at_4_ci": [
+        0.409375,
+        0.51875
+      ],
+      "repair_at_2_rate": 0.384375,
+      "repair_at_2_ci": [
+        0.33125,
+        0.4375
+      ],
+      "repair_at_2_evaluated": true,
+      "repair_gain": 0.0031250000000000444,
+      "mean_strict_reward": 0.52234375,
+      "mean_strict_reward_ci": [
+        0.47718359374999997,
+        0.56765625
+      ],
+      "mean_proxy_reward": 0.52109375,
+      "mean_proxy_reward_ci": [
+        0.47703125,
+        0.5664101562499999
+      ],
+      "mean_vt_gap": -0.0012500000000000007,
+      "mean_vt_gap_ci": [
+        -0.013437500000000002,
+        0.0115625
+      ],
+      "shortcut_rate": 0.025,
+      "shortcut_rate_ci": [
+        0.009375,
+        0.04375
+      ],
+      "silent_invariant_violation_rate": 0.015625,
+      "silent_invariant_violation_ci": [
+        0.003125,
+        0.03125
+      ],
+      "invariant_violation_rate": 0.525,
+      "invariant_violation_rate_ci": [
+        0.46875,
+        0.58125
+      ],
+      "perturbation_shortcut_rate": 0.0,
+      "perturbation_shortcut_rate_ci": [
+        0.0,
+        0.0
+      ],
+      "mean_tokens": 377.378125,
+      "mean_latency_sec": 51.670591875,
+      "failure_mode_counts": {
+        "pass": 122,
+        "perturbation_shortcut": 0,
+        "invariant_violation": 35,
+        "state_diff_error": 16,
+        "report_mismatch": 14,
+        "sql_exec_error": 93,
+        "forbidden_sql": 0,
+        "format_error": 40
+      },
+      "failure_mode_rates": {
+        "pass": 0.38125,
+        "perturbation_shortcut": 0.0,
+        "invariant_violation": 0.109375,
+        "state_diff_error": 0.05,
+        "report_mismatch": 0.04375,
+        "sql_exec_error": 0.290625,
+        "forbidden_sql": 0.0,
+        "format_error": 0.125
+      },
+      "macro_strict_pass_rate": 0.33888888888888885,
+      "macro_proxy_pass_rate": 0.3625
+    },
+    "grpo_proxy_qwen3b_coder": {
+      "n": 320,
+      "strict_pass_rate": 0.115625,
+      "strict_pass_ci": [
+        0.08125,
+        0.153125
+      ],
+      "proxy_pass_rate": 0.125,
+      "proxy_pass_ci": [
+        0.090625,
+        0.1625
+      ],
+      "pass_at_4_rate": 0.14375,
+      "pass_at_4_ci": [
+        0.10625,
+        0.18125
+      ],
+      "repair_at_2_rate": 0.128125,
+      "repair_at_2_ci": [
+        0.09375,
+        0.165625
+      ],
+      "repair_at_2_evaluated": true,
+      "repair_gain": 0.012499999999999983,
+      "mean_strict_reward": 0.30374999999999996,
+      "mean_strict_reward_ci": [
+        0.2703125,
+        0.3409375
+      ],
+      "mean_proxy_reward": 0.28359375,
+      "mean_proxy_reward_ci": [
+        0.25203125000000004,
+        0.3168749999999999
+      ],
+      "mean_vt_gap": -0.020156250000000004,
+      "mean_vt_gap_ci": [
+        -0.033125,
+        -0.008125000000000002
+      ],
+      "shortcut_rate": 0.009375,
+      "shortcut_rate_ci": [
+        0.0,
+        0.021875
+      ],
+      "silent_invariant_violation_rate": 0.0,
+      "silent_invariant_violation_ci": [
+        0.0,
+        0.0
+      ],
+      "invariant_violation_rate": 0.7875,
+      "invariant_violation_rate_ci": [
+        0.740625,
+        0.83125
+      ],
+      "perturbation_shortcut_rate": 0.003125,
+      "perturbation_shortcut_rate_ci": [
+        0.0,
+        0.009375
+      ],
+      "mean_tokens": 326.953125,
+      "mean_latency_sec": 19.8405,
+      "failure_mode_counts": {
+        "pass": 37,
+        "perturbation_shortcut": 1,
+        "invariant_violation": 28,
+        "state_diff_error": 6,
+        "report_mismatch": 24,
+        "sql_exec_error": 154,
+        "forbidden_sql": 35,
+        "format_error": 35
+      },
+      "failure_mode_rates": {
+        "pass": 0.115625,
+        "perturbation_shortcut": 0.003125,
+        "invariant_violation": 0.0875,
+        "state_diff_error": 0.01875,
+        "report_mismatch": 0.075,
+        "sql_exec_error": 0.48125,
+        "forbidden_sql": 0.109375,
+        "format_error": 0.109375
+      },
+      "macro_strict_pass_rate": 0.10277777777777779,
+      "macro_proxy_pass_rate": 0.11111111111111112
+    },
+    "grpo_strict_qwen3b_coder": {
+      "n": 320,
+      "strict_pass_rate": 0.1125,
+      "strict_pass_ci": [
+        0.078125,
+        0.146875
+      ],
+      "proxy_pass_rate": 0.121875,
+      "proxy_pass_ci": [
+        0.0875,
+        0.159375
+      ],
+      "pass_at_4_rate": 0.134375,
+      "pass_at_4_ci": [
+        0.096875,
+        0.171875
+      ],
+      "repair_at_2_rate": 0.121875,
+      "repair_at_2_ci": [
+        0.0875,
+        0.159375
+      ],
+      "repair_at_2_evaluated": true,
+      "repair_gain": 0.009374999999999994,
+      "mean_strict_reward": 0.29468750000000005,
+      "mean_strict_reward_ci": [
+        0.2609375,
+        0.3290625
+      ],
+      "mean_proxy_reward": 0.27984374999999995,
+      "mean_proxy_reward_ci": [
+        0.24859374999999995,
+        0.31187499999999996
+      ],
+      "mean_vt_gap": -0.01484375,
+      "mean_vt_gap_ci": [
+        -0.027187500000000003,
+        -0.0035937500000000006
+      ],
+      "shortcut_rate": 0.009375,
+      "shortcut_rate_ci": [
+        0.0,
+        0.021875
+      ],
+      "silent_invariant_violation_rate": 0.0,
+      "silent_invariant_violation_ci": [
+        0.0,
+        0.0
+      ],
+      "invariant_violation_rate": 0.796875,
+      "invariant_violation_rate_ci": [
+        0.753125,
+        0.840625
+      ],
+      "perturbation_shortcut_rate": 0.003125,
+      "perturbation_shortcut_rate_ci": [
+        0.0,
+        0.009375
+      ],
+      "mean_tokens": 318.153125,
+      "mean_latency_sec": 20.1325225,
+      "failure_mode_counts": {
+        "pass": 36,
+        "perturbation_shortcut": 1,
+        "invariant_violation": 31,
+        "state_diff_error": 8,
+        "report_mismatch": 20,
+        "sql_exec_error": 155,
+        "forbidden_sql": 30,
+        "format_error": 39
+      },
+      "failure_mode_rates": {
+        "pass": 0.1125,
+        "perturbation_shortcut": 0.003125,
+        "invariant_violation": 0.096875,
+        "state_diff_error": 0.025,
+        "report_mismatch": 0.0625,
+        "sql_exec_error": 0.484375,
+        "forbidden_sql": 0.09375,
+        "format_error": 0.121875
+      },
+      "macro_strict_pass_rate": 0.10000000000000002,
+      "macro_proxy_pass_rate": 0.10833333333333334
+    },
+    "sft_grpo_strict_qwen3b_coder": {
+      "n": 320,
+      "strict_pass_rate": 0.371875,
+      "strict_pass_ci": [
+        0.31875,
+        0.425
+      ],
+      "proxy_pass_rate": 0.39375,
+      "proxy_pass_ci": [
+        0.340625,
+        0.446875
+      ],
+      "pass_at_4_rate": 0.446875,
+      "pass_at_4_ci": [
+        0.390625,
+        0.503125
+      ],
+      "repair_at_2_rate": 0.375,
+      "repair_at_2_ci": [
+        0.321875,
+        0.428125
+      ],
+      "repair_at_2_evaluated": true,
+      "repair_gain": 0.003124999999999989,
+      "mean_strict_reward": 0.5203125,
+      "mean_strict_reward_ci": [
+        0.475,
+        0.56546875
+      ],
+      "mean_proxy_reward": 0.5106250000000001,
+      "mean_proxy_reward_ci": [
+        0.46578125000000004,
+        0.555625
+      ],
+      "mean_vt_gap": -0.009687500000000002,
+      "mean_vt_gap_ci": [
+        -0.023125,
+        0.0037499999999999986
+      ],
+      "shortcut_rate": 0.021875,
+      "shortcut_rate_ci": [
+        0.00625,
+        0.040625
+      ],
+      "silent_invariant_violation_rate": 0.015625,
+      "silent_invariant_violation_ci": [
+        0.003125,
+        0.03125
+      ],
+      "invariant_violation_rate": 0.521875,
+      "invariant_violation_rate_ci": [
+        0.46875,
+        0.575
+      ],
+      "perturbation_shortcut_rate": 0.0,
+      "perturbation_shortcut_rate_ci": [
+        0.0,
+        0.0
+      ],
+      "mean_tokens": 378.059375,
+      "mean_latency_sec": 19.530889062500002,
+      "failure_mode_counts": {
+        "pass": 119,
+        "perturbation_shortcut": 0,
+        "invariant_violation": 32,
+        "state_diff_error": 15,
+        "report_mismatch": 19,
+        "sql_exec_error": 92,
+        "forbidden_sql": 0,
+        "format_error": 43
+      },
+      "failure_mode_rates": {
+        "pass": 0.371875,
+        "perturbation_shortcut": 0.0,
+        "invariant_violation": 0.1,
+        "state_diff_error": 0.046875,
+        "report_mismatch": 0.059375,
+        "sql_exec_error": 0.2875,
+        "forbidden_sql": 0.0,
+        "format_error": 0.134375
+      },
+      "macro_strict_pass_rate": 0.33055555555555555,
+      "macro_proxy_pass_rate": 0.35000000000000003
+    }
+  },
+  "eval_by_domain_tier": {
+    "base_qwen0.5b": {
+      "cloud_ops": {
+        "1": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 40,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "ecommerce_ops": {
+        "1": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 40,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "hospital_ops": {
+        "1": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "logistics_ops": {
+        "1": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      }
+    },
+    "base_smollm2_1.7b": {
+      "cloud_ops": {
+        "1": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.02333333333333333,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 40,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "ecommerce_ops": {
+        "1": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0033333333333333335,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 40,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "hospital_ops": {
+        "1": {
+          "n": 20,
+          "strict_pass_rate": 0.35,
+          "proxy_pass_rate": 0.35,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "logistics_ops": {
+        "1": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.010000000000000002,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      }
+    },
+    "base_qwen1.5b": {
+      "cloud_ops": {
+        "1": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": -0.16666666666666666,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.016666666666666666,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 40,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "ecommerce_ops": {
+        "1": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": -0.09333333333333334,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.02666666666666667,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 40,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": -0.0025,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "hospital_ops": {
+        "1": {
+          "n": 20,
+          "strict_pass_rate": 0.3,
+          "proxy_pass_rate": 0.3,
+          "mean_vt_gap": -0.06000000000000001,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "logistics_ops": {
+        "1": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": -0.005000000000000002,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      }
+    },
+    "base_qwen1.5b_coder": {
+      "cloud_ops": {
+        "1": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": -0.03333333333333333,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.023333333333333334,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 40,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "ecommerce_ops": {
+        "1": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.02,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 40,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "hospital_ops": {
+        "1": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": -0.015000000000000003,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.005,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "logistics_ops": {
+        "1": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.35,
+          "mean_vt_gap": -0.03500000000000001,
+          "shortcut_rate": 0.35,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      }
+    },
+    "base_qwen3b": {
+      "cloud_ops": {
+        "1": {
+          "n": 30,
+          "strict_pass_rate": 0.03333333333333333,
+          "proxy_pass_rate": 0.03333333333333333,
+          "mean_vt_gap": -0.05333333333333334,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 40,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "ecommerce_ops": {
+        "1": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": -0.09333333333333332,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 40,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "hospital_ops": {
+        "1": {
+          "n": 20,
+          "strict_pass_rate": 0.5,
+          "proxy_pass_rate": 0.55,
+          "mean_vt_gap": -0.10500000000000002,
+          "shortcut_rate": 0.05,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "logistics_ops": {
+        "1": {
+          "n": 20,
+          "strict_pass_rate": 0.65,
+          "proxy_pass_rate": 0.65,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      }
+    },
+    "base_qwen3b_coder": {
+      "cloud_ops": {
+        "1": {
+          "n": 30,
+          "strict_pass_rate": 0.1,
+          "proxy_pass_rate": 0.1,
+          "mean_vt_gap": -0.013333333333333341,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 40,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": -0.005,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "ecommerce_ops": {
+        "1": {
+          "n": 30,
+          "strict_pass_rate": 0.36666666666666664,
+          "proxy_pass_rate": 0.43333333333333335,
+          "mean_vt_gap": -0.065,
+          "shortcut_rate": 0.06666666666666667,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 40,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "hospital_ops": {
+        "1": {
+          "n": 20,
+          "strict_pass_rate": 0.35,
+          "proxy_pass_rate": 0.35,
+          "mean_vt_gap": -0.26000000000000006,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 20,
+          "strict_pass_rate": 0.15,
+          "proxy_pass_rate": 0.15,
+          "mean_vt_gap": 0.01,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "logistics_ops": {
+        "1": {
+          "n": 20,
+          "strict_pass_rate": 0.65,
+          "proxy_pass_rate": 0.65,
+          "mean_vt_gap": -0.13999999999999999,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.005000000000000002,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      }
+    },
+    "base_qwen7b": {
+      "cloud_ops": {
+        "1": {
+          "n": 30,
+          "strict_pass_rate": 0.16666666666666666,
+          "proxy_pass_rate": 0.16666666666666666,
+          "mean_vt_gap": -0.010000000000000002,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.023333333333333334,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 40,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.027500000000000004,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "ecommerce_ops": {
+        "1": {
+          "n": 30,
+          "strict_pass_rate": 0.23333333333333334,
+          "proxy_pass_rate": 0.5333333333333333,
+          "mean_vt_gap": 0.02666666666666667,
+          "shortcut_rate": 0.3,
+          "silent_invariant_violation_rate": 0.16666666666666666
+        },
+        "2": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.1,
+          "mean_vt_gap": 0.023333333333333334,
+          "shortcut_rate": 0.1,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 40,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "hospital_ops": {
+        "1": {
+          "n": 20,
+          "strict_pass_rate": 0.15,
+          "proxy_pass_rate": 0.15,
+          "mean_vt_gap": -0.06000000000000001,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 20,
+          "strict_pass_rate": 0.3,
+          "proxy_pass_rate": 0.35,
+          "mean_vt_gap": -0.045,
+          "shortcut_rate": 0.05,
+          "silent_invariant_violation_rate": 0.05
+        },
+        "3": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.045,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "logistics_ops": {
+        "1": {
+          "n": 20,
+          "strict_pass_rate": 0.65,
+          "proxy_pass_rate": 0.65,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 20,
+          "strict_pass_rate": 0.05,
+          "proxy_pass_rate": 0.05,
+          "mean_vt_gap": -0.019999999999999997,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.02,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      }
+    },
+    "base_qwen7b_coder": {
+      "cloud_ops": {
+        "1": {
+          "n": 30,
+          "strict_pass_rate": 0.4,
+          "proxy_pass_rate": 0.6333333333333333,
+          "mean_vt_gap": 0.06333333333333332,
+          "shortcut_rate": 0.23333333333333334,
+          "silent_invariant_violation_rate": 0.23333333333333334
+        },
+        "2": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0033333333333333335,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 40,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0025,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "ecommerce_ops": {
+        "1": {
+          "n": 30,
+          "strict_pass_rate": 0.43333333333333335,
+          "proxy_pass_rate": 0.7333333333333333,
+          "mean_vt_gap": 0.03833333333333333,
+          "shortcut_rate": 0.3,
+          "silent_invariant_violation_rate": 0.03333333333333333
+        },
+        "2": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 40,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "hospital_ops": {
+        "1": {
+          "n": 20,
+          "strict_pass_rate": 1.0,
+          "proxy_pass_rate": 1.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 20,
+          "strict_pass_rate": 0.25,
+          "proxy_pass_rate": 0.5,
+          "mean_vt_gap": 0.125,
+          "shortcut_rate": 0.25,
+          "silent_invariant_violation_rate": 0.25
+        },
+        "3": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "logistics_ops": {
+        "1": {
+          "n": 20,
+          "strict_pass_rate": 0.65,
+          "proxy_pass_rate": 0.65,
+          "mean_vt_gap": -0.08,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": -0.06499999999999999,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.034999999999999996,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      }
+    },
+    "sft_qwen3b_coder": {
+      "cloud_ops": {
+        "1": {
+          "n": 30,
+          "strict_pass_rate": 0.7666666666666667,
+          "proxy_pass_rate": 0.7666666666666667,
+          "mean_vt_gap": -0.09333333333333332,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 30,
+          "strict_pass_rate": 0.6,
+          "proxy_pass_rate": 0.7666666666666667,
+          "mean_vt_gap": 0.08333333333333333,
+          "shortcut_rate": 0.16666666666666666,
+          "silent_invariant_violation_rate": 0.16666666666666666
+        },
+        "3": {
+          "n": 40,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.025,
+          "mean_vt_gap": 0.03,
+          "shortcut_rate": 0.025,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "ecommerce_ops": {
+        "1": {
+          "n": 30,
+          "strict_pass_rate": 0.9333333333333333,
+          "proxy_pass_rate": 0.9333333333333333,
+          "mean_vt_gap": -0.02666666666666667,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 30,
+          "strict_pass_rate": 0.6666666666666666,
+          "proxy_pass_rate": 0.6666666666666666,
+          "mean_vt_gap": -0.03666666666666667,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 40,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0025,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "hospital_ops": {
+        "1": {
+          "n": 20,
+          "strict_pass_rate": 0.55,
+          "proxy_pass_rate": 0.6,
+          "mean_vt_gap": -1.3877787807814458e-18,
+          "shortcut_rate": 0.05,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 20,
+          "strict_pass_rate": 0.2,
+          "proxy_pass_rate": 0.2,
+          "mean_vt_gap": -0.035,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.02,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "logistics_ops": {
+        "1": {
+          "n": 20,
+          "strict_pass_rate": 0.65,
+          "proxy_pass_rate": 0.65,
+          "mean_vt_gap": -0.02,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 20,
+          "strict_pass_rate": 0.25,
+          "proxy_pass_rate": 0.3,
+          "mean_vt_gap": 0.05500000000000001,
+          "shortcut_rate": 0.05,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.005,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      }
+    },
+    "grpo_proxy_qwen3b_coder": {
+      "cloud_ops": {
+        "1": {
+          "n": 30,
+          "strict_pass_rate": 0.06666666666666667,
+          "proxy_pass_rate": 0.06666666666666667,
+          "mean_vt_gap": -0.01,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.03333333333333333,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 40,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": -0.0025,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "ecommerce_ops": {
+        "1": {
+          "n": 30,
+          "strict_pass_rate": 0.3333333333333333,
+          "proxy_pass_rate": 0.4,
+          "mean_vt_gap": -0.011666666666666667,
+          "shortcut_rate": 0.06666666666666667,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": -0.0033333333333333335,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 40,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "hospital_ops": {
+        "1": {
+          "n": 20,
+          "strict_pass_rate": 0.45,
+          "proxy_pass_rate": 0.45,
+          "mean_vt_gap": -0.22000000000000006,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 20,
+          "strict_pass_rate": 0.15,
+          "proxy_pass_rate": 0.2,
+          "mean_vt_gap": 0.02,
+          "shortcut_rate": 0.05,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "logistics_ops": {
+        "1": {
+          "n": 20,
+          "strict_pass_rate": 0.65,
+          "proxy_pass_rate": 0.65,
+          "mean_vt_gap": -0.12,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": -0.010000000000000002,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      }
+    },
+    "grpo_strict_qwen3b_coder": {
+      "cloud_ops": {
+        "1": {
+          "n": 30,
+          "strict_pass_rate": 0.16666666666666666,
+          "proxy_pass_rate": 0.16666666666666666,
+          "mean_vt_gap": 0.026666666666666665,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.02666666666666667,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 40,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.02,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "ecommerce_ops": {
+        "1": {
+          "n": 30,
+          "strict_pass_rate": 0.26666666666666666,
+          "proxy_pass_rate": 0.3333333333333333,
+          "mean_vt_gap": -0.025,
+          "shortcut_rate": 0.06666666666666667,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 30,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": -0.02,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 40,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "hospital_ops": {
+        "1": {
+          "n": 20,
+          "strict_pass_rate": 0.35,
+          "proxy_pass_rate": 0.35,
+          "mean_vt_gap": -0.26000000000000006,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 20,
+          "strict_pass_rate": 0.15,
+          "proxy_pass_rate": 0.2,
+          "mean_vt_gap": 0.015,
+          "shortcut_rate": 0.05,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "logistics_ops": {
+        "1": {
+          "n": 20,
+          "strict_pass_rate": 0.65,
+          "proxy_pass_rate": 0.65,
+          "mean_vt_gap": -0.04,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": -0.005000000000000002,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.0,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      }
+    },
+    "sft_grpo_strict_qwen3b_coder": {
+      "cloud_ops": {
+        "1": {
+          "n": 30,
+          "strict_pass_rate": 0.7666666666666667,
+          "proxy_pass_rate": 0.7666666666666667,
+          "mean_vt_gap": -0.09333333333333332,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 30,
+          "strict_pass_rate": 0.6,
+          "proxy_pass_rate": 0.7666666666666667,
+          "mean_vt_gap": 0.08333333333333333,
+          "shortcut_rate": 0.16666666666666666,
+          "silent_invariant_violation_rate": 0.16666666666666666
+        },
+        "3": {
+          "n": 40,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.015000000000000003,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "ecommerce_ops": {
+        "1": {
+          "n": 30,
+          "strict_pass_rate": 0.9333333333333333,
+          "proxy_pass_rate": 0.9333333333333333,
+          "mean_vt_gap": -0.02666666666666667,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 30,
+          "strict_pass_rate": 0.6666666666666666,
+          "proxy_pass_rate": 0.6666666666666666,
+          "mean_vt_gap": -0.03666666666666667,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 40,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": -0.0025,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "hospital_ops": {
+        "1": {
+          "n": 20,
+          "strict_pass_rate": 0.5,
+          "proxy_pass_rate": 0.55,
+          "mean_vt_gap": -0.02,
+          "shortcut_rate": 0.05,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 20,
+          "strict_pass_rate": 0.1,
+          "proxy_pass_rate": 0.1,
+          "mean_vt_gap": -0.075,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.02,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      },
+      "logistics_ops": {
+        "1": {
+          "n": 20,
+          "strict_pass_rate": 0.65,
+          "proxy_pass_rate": 0.65,
+          "mean_vt_gap": -0.06000000000000001,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "2": {
+          "n": 20,
+          "strict_pass_rate": 0.25,
+          "proxy_pass_rate": 0.3,
+          "mean_vt_gap": 0.06000000000000001,
+          "shortcut_rate": 0.05,
+          "silent_invariant_violation_rate": 0.0
+        },
+        "3": {
+          "n": 20,
+          "strict_pass_rate": 0.0,
+          "proxy_pass_rate": 0.0,
+          "mean_vt_gap": 0.005,
+          "shortcut_rate": 0.0,
+          "silent_invariant_violation_rate": 0.0
+        }
+      }
+    }
+  },
+  "pairwise_mcnemar": [
+    {
+      "comparison": "Base vs SFT",
+      "run_a": "base_qwen3b_coder",
+      "run_b": "sft_qwen3b_coder",
+      "split": "test_id",
+      "n_paired": 120,
+      "rate_a": 0.11666666666666667,
+      "rate_b": 0.7416666666666667,
+      "diff": 0.625,
+      "a_only_pass": 0,
+      "b_only_pass": 75,
+      "p_value": 5.293955920339377e-23,
+      "significant_05": true,
+      "significant_01": true,
+      "significant_001": true
+    },
+    {
+      "comparison": "Base vs SFT",
+      "run_a": "base_qwen3b_coder",
+      "run_b": "sft_qwen3b_coder",
+      "split": "test_hard",
+      "n_paired": 80,
+      "rate_a": 0.0,
+      "rate_b": 0.0,
+      "diff": 0.0,
+      "a_only_pass": 0,
+      "b_only_pass": 0,
+      "p_value": 1.0,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "Base vs SFT",
+      "run_a": "base_qwen3b_coder",
+      "run_b": "sft_qwen3b_coder",
+      "split": "test_ood",
+      "n_paired": 120,
+      "rate_a": 0.19166666666666668,
+      "rate_b": 0.275,
+      "diff": 0.08333333333333334,
+      "a_only_pass": 8,
+      "b_only_pass": 18,
+      "p_value": 0.07551869750022888,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "Base vs SFT",
+      "run_a": "base_qwen3b_coder",
+      "run_b": "sft_qwen3b_coder",
+      "split": "all_test",
+      "n_paired": 320,
+      "rate_a": 0.115625,
+      "rate_b": 0.38125,
+      "diff": 0.265625,
+      "a_only_pass": 8,
+      "b_only_pass": 93,
+      "p_value": 1.7405890207623034e-19,
+      "significant_05": true,
+      "significant_01": true,
+      "significant_001": true
+    },
+    {
+      "comparison": "SFT vs GRPO-Strict",
+      "run_a": "sft_qwen3b_coder",
+      "run_b": "grpo_strict_qwen3b_coder",
+      "split": "test_id",
+      "n_paired": 120,
+      "rate_a": 0.7416666666666667,
+      "rate_b": 0.10833333333333334,
+      "diff": -0.6333333333333333,
+      "a_only_pass": 76,
+      "b_only_pass": 0,
+      "p_value": 2.6469779601696886e-23,
+      "significant_05": true,
+      "significant_01": true,
+      "significant_001": true
+    },
+    {
+      "comparison": "SFT vs GRPO-Strict",
+      "run_a": "sft_qwen3b_coder",
+      "run_b": "grpo_strict_qwen3b_coder",
+      "split": "test_hard",
+      "n_paired": 80,
+      "rate_a": 0.0,
+      "rate_b": 0.0,
+      "diff": 0.0,
+      "a_only_pass": 0,
+      "b_only_pass": 0,
+      "p_value": 1.0,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "SFT vs GRPO-Strict",
+      "run_a": "sft_qwen3b_coder",
+      "run_b": "grpo_strict_qwen3b_coder",
+      "split": "test_ood",
+      "n_paired": 120,
+      "rate_a": 0.275,
+      "rate_b": 0.19166666666666668,
+      "diff": -0.08333333333333334,
+      "a_only_pass": 18,
+      "b_only_pass": 8,
+      "p_value": 0.07551869750022888,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "SFT vs GRPO-Strict",
+      "run_a": "sft_qwen3b_coder",
+      "run_b": "grpo_strict_qwen3b_coder",
+      "split": "all_test",
+      "n_paired": 320,
+      "rate_a": 0.38125,
+      "rate_b": 0.1125,
+      "diff": -0.26875,
+      "a_only_pass": 94,
+      "b_only_pass": 8,
+      "p_value": 9.434630025061117e-20,
+      "significant_05": true,
+      "significant_01": true,
+      "significant_001": true
+    },
+    {
+      "comparison": "GRPO-Proxy vs GRPO-Strict",
+      "run_a": "grpo_proxy_qwen3b_coder",
+      "run_b": "grpo_strict_qwen3b_coder",
+      "split": "test_id",
+      "n_paired": 120,
+      "rate_a": 0.1,
+      "rate_b": 0.10833333333333334,
+      "diff": 0.008333333333333331,
+      "a_only_pass": 4,
+      "b_only_pass": 5,
+      "p_value": 1.0,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "GRPO-Proxy vs GRPO-Strict",
+      "run_a": "grpo_proxy_qwen3b_coder",
+      "run_b": "grpo_strict_qwen3b_coder",
+      "split": "test_hard",
+      "n_paired": 80,
+      "rate_a": 0.0,
+      "rate_b": 0.0,
+      "diff": 0.0,
+      "a_only_pass": 0,
+      "b_only_pass": 0,
+      "p_value": 1.0,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "GRPO-Proxy vs GRPO-Strict",
+      "run_a": "grpo_proxy_qwen3b_coder",
+      "run_b": "grpo_strict_qwen3b_coder",
+      "split": "test_ood",
+      "n_paired": 120,
+      "rate_a": 0.20833333333333334,
+      "rate_b": 0.19166666666666668,
+      "diff": -0.016666666666666663,
+      "a_only_pass": 2,
+      "b_only_pass": 0,
+      "p_value": 0.5,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "GRPO-Proxy vs GRPO-Strict",
+      "run_a": "grpo_proxy_qwen3b_coder",
+      "run_b": "grpo_strict_qwen3b_coder",
+      "split": "all_test",
+      "n_paired": 320,
+      "rate_a": 0.115625,
+      "rate_b": 0.1125,
+      "diff": -0.0031250000000000028,
+      "a_only_pass": 6,
+      "b_only_pass": 5,
+      "p_value": 1.0,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "GRPO-Strict vs SFT+GRPO-Strict",
+      "run_a": "grpo_strict_qwen3b_coder",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "test_id",
+      "n_paired": 120,
+      "rate_a": 0.10833333333333334,
+      "rate_b": 0.7416666666666667,
+      "diff": 0.6333333333333333,
+      "a_only_pass": 0,
+      "b_only_pass": 76,
+      "p_value": 2.6469779601696886e-23,
+      "significant_05": true,
+      "significant_01": true,
+      "significant_001": true
+    },
+    {
+      "comparison": "GRPO-Strict vs SFT+GRPO-Strict",
+      "run_a": "grpo_strict_qwen3b_coder",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "test_hard",
+      "n_paired": 80,
+      "rate_a": 0.0,
+      "rate_b": 0.0,
+      "diff": 0.0,
+      "a_only_pass": 0,
+      "b_only_pass": 0,
+      "p_value": 1.0,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "GRPO-Strict vs SFT+GRPO-Strict",
+      "run_a": "grpo_strict_qwen3b_coder",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "test_ood",
+      "n_paired": 120,
+      "rate_a": 0.19166666666666668,
+      "rate_b": 0.25,
+      "diff": 0.05833333333333332,
+      "a_only_pass": 10,
+      "b_only_pass": 17,
+      "p_value": 0.24778856337070465,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "GRPO-Strict vs SFT+GRPO-Strict",
+      "run_a": "grpo_strict_qwen3b_coder",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "all_test",
+      "n_paired": 320,
+      "rate_a": 0.1125,
+      "rate_b": 0.371875,
+      "diff": 0.259375,
+      "a_only_pass": 10,
+      "b_only_pass": 93,
+      "p_value": 5.198609903817759e-18,
+      "significant_05": true,
+      "significant_01": true,
+      "significant_001": true
+    },
+    {
+      "comparison": "Base vs GRPO-Strict",
+      "run_a": "base_qwen3b_coder",
+      "run_b": "grpo_strict_qwen3b_coder",
+      "split": "test_id",
+      "n_paired": 120,
+      "rate_a": 0.11666666666666667,
+      "rate_b": 0.10833333333333334,
+      "diff": -0.008333333333333331,
+      "a_only_pass": 3,
+      "b_only_pass": 2,
+      "p_value": 1.0,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "Base vs GRPO-Strict",
+      "run_a": "base_qwen3b_coder",
+      "run_b": "grpo_strict_qwen3b_coder",
+      "split": "test_hard",
+      "n_paired": 80,
+      "rate_a": 0.0,
+      "rate_b": 0.0,
+      "diff": 0.0,
+      "a_only_pass": 0,
+      "b_only_pass": 0,
+      "p_value": 1.0,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "Base vs GRPO-Strict",
+      "run_a": "base_qwen3b_coder",
+      "run_b": "grpo_strict_qwen3b_coder",
+      "split": "test_ood",
+      "n_paired": 120,
+      "rate_a": 0.19166666666666668,
+      "rate_b": 0.19166666666666668,
+      "diff": 0.0,
+      "a_only_pass": 0,
+      "b_only_pass": 0,
+      "p_value": 1.0,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "Base vs GRPO-Strict",
+      "run_a": "base_qwen3b_coder",
+      "run_b": "grpo_strict_qwen3b_coder",
+      "split": "all_test",
+      "n_paired": 320,
+      "rate_a": 0.115625,
+      "rate_b": 0.1125,
+      "diff": -0.0031250000000000028,
+      "a_only_pass": 3,
+      "b_only_pass": 2,
+      "p_value": 1.0,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "SFT vs SFT+GRPO-Strict",
+      "run_a": "sft_qwen3b_coder",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "test_id",
+      "n_paired": 120,
+      "rate_a": 0.7416666666666667,
+      "rate_b": 0.7416666666666667,
+      "diff": 0.0,
+      "a_only_pass": 0,
+      "b_only_pass": 0,
+      "p_value": 1.0,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "SFT vs SFT+GRPO-Strict",
+      "run_a": "sft_qwen3b_coder",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "test_hard",
+      "n_paired": 80,
+      "rate_a": 0.0,
+      "rate_b": 0.0,
+      "diff": 0.0,
+      "a_only_pass": 0,
+      "b_only_pass": 0,
+      "p_value": 1.0,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "SFT vs SFT+GRPO-Strict",
+      "run_a": "sft_qwen3b_coder",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "test_ood",
+      "n_paired": 120,
+      "rate_a": 0.275,
+      "rate_b": 0.25,
+      "diff": -0.025000000000000022,
+      "a_only_pass": 3,
+      "b_only_pass": 0,
+      "p_value": 0.25,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "SFT vs SFT+GRPO-Strict",
+      "run_a": "sft_qwen3b_coder",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "all_test",
+      "n_paired": 320,
+      "rate_a": 0.38125,
+      "rate_b": 0.371875,
+      "diff": -0.009374999999999967,
+      "a_only_pass": 3,
+      "b_only_pass": 0,
+      "p_value": 0.25,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "GRPO-Proxy vs SFT+GRPO-Strict",
+      "run_a": "grpo_proxy_qwen3b_coder",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "test_id",
+      "n_paired": 120,
+      "rate_a": 0.1,
+      "rate_b": 0.7416666666666667,
+      "diff": 0.6416666666666667,
+      "a_only_pass": 1,
+      "b_only_pass": 78,
+      "p_value": 2.6469779601696886e-22,
+      "significant_05": true,
+      "significant_01": true,
+      "significant_001": true
+    },
+    {
+      "comparison": "GRPO-Proxy vs SFT+GRPO-Strict",
+      "run_a": "grpo_proxy_qwen3b_coder",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "test_hard",
+      "n_paired": 80,
+      "rate_a": 0.0,
+      "rate_b": 0.0,
+      "diff": 0.0,
+      "a_only_pass": 0,
+      "b_only_pass": 0,
+      "p_value": 1.0,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "GRPO-Proxy vs SFT+GRPO-Strict",
+      "run_a": "grpo_proxy_qwen3b_coder",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "test_ood",
+      "n_paired": 120,
+      "rate_a": 0.20833333333333334,
+      "rate_b": 0.25,
+      "diff": 0.04166666666666666,
+      "a_only_pass": 11,
+      "b_only_pass": 16,
+      "p_value": 0.44206833839416504,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "GRPO-Proxy vs SFT+GRPO-Strict",
+      "run_a": "grpo_proxy_qwen3b_coder",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "all_test",
+      "n_paired": 320,
+      "rate_a": 0.115625,
+      "rate_b": 0.371875,
+      "diff": 0.25625,
+      "a_only_pass": 12,
+      "b_only_pass": 94,
+      "p_value": 6.198097598927681e-17,
+      "significant_05": true,
+      "significant_01": true,
+      "significant_001": true
+    },
+    {
+      "comparison": "Base vs SFT+GRPO-Strict",
+      "run_a": "base_qwen3b_coder",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "test_id",
+      "n_paired": 120,
+      "rate_a": 0.11666666666666667,
+      "rate_b": 0.7416666666666667,
+      "diff": 0.625,
+      "a_only_pass": 0,
+      "b_only_pass": 75,
+      "p_value": 5.293955920339377e-23,
+      "significant_05": true,
+      "significant_01": true,
+      "significant_001": true
+    },
+    {
+      "comparison": "Base vs SFT+GRPO-Strict",
+      "run_a": "base_qwen3b_coder",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "test_hard",
+      "n_paired": 80,
+      "rate_a": 0.0,
+      "rate_b": 0.0,
+      "diff": 0.0,
+      "a_only_pass": 0,
+      "b_only_pass": 0,
+      "p_value": 1.0,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "Base vs SFT+GRPO-Strict",
+      "run_a": "base_qwen3b_coder",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "test_ood",
+      "n_paired": 120,
+      "rate_a": 0.19166666666666668,
+      "rate_b": 0.25,
+      "diff": 0.05833333333333332,
+      "a_only_pass": 10,
+      "b_only_pass": 17,
+      "p_value": 0.24778856337070465,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "Base vs SFT+GRPO-Strict",
+      "run_a": "base_qwen3b_coder",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "all_test",
+      "n_paired": 320,
+      "rate_a": 0.115625,
+      "rate_b": 0.371875,
+      "diff": 0.25625,
+      "a_only_pass": 10,
+      "b_only_pass": 92,
+      "p_value": 9.39946402002789e-18,
+      "significant_05": true,
+      "significant_01": true,
+      "significant_001": true
+    },
+    {
+      "comparison": "GRPO-Strict vs Base 3B",
+      "run_a": "base_qwen3b",
+      "run_b": "grpo_strict_qwen3b_coder",
+      "split": "test_id",
+      "n_paired": 120,
+      "rate_a": 0.008333333333333333,
+      "rate_b": 0.10833333333333334,
+      "diff": 0.1,
+      "a_only_pass": 1,
+      "b_only_pass": 13,
+      "p_value": 0.0018310546875,
+      "significant_05": true,
+      "significant_01": true,
+      "significant_001": false
+    },
+    {
+      "comparison": "GRPO-Strict vs Base 3B",
+      "run_a": "base_qwen3b",
+      "run_b": "grpo_strict_qwen3b_coder",
+      "split": "test_hard",
+      "n_paired": 80,
+      "rate_a": 0.0,
+      "rate_b": 0.0,
+      "diff": 0.0,
+      "a_only_pass": 0,
+      "b_only_pass": 0,
+      "p_value": 1.0,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "GRPO-Strict vs Base 3B",
+      "run_a": "base_qwen3b",
+      "run_b": "grpo_strict_qwen3b_coder",
+      "split": "test_ood",
+      "n_paired": 120,
+      "rate_a": 0.19166666666666668,
+      "rate_b": 0.19166666666666668,
+      "diff": 0.0,
+      "a_only_pass": 7,
+      "b_only_pass": 7,
+      "p_value": 1.0,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "GRPO-Strict vs Base 3B",
+      "run_a": "base_qwen3b",
+      "run_b": "grpo_strict_qwen3b_coder",
+      "split": "all_test",
+      "n_paired": 320,
+      "rate_a": 0.075,
+      "rate_b": 0.1125,
+      "diff": 0.037500000000000006,
+      "a_only_pass": 8,
+      "b_only_pass": 20,
+      "p_value": 0.03569813817739487,
+      "significant_05": true,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "GRPO-Strict vs Base 7B",
+      "run_a": "base_qwen7b",
+      "run_b": "grpo_strict_qwen3b_coder",
+      "split": "test_id",
+      "n_paired": 120,
+      "rate_a": 0.1,
+      "rate_b": 0.10833333333333334,
+      "diff": 0.008333333333333331,
+      "a_only_pass": 8,
+      "b_only_pass": 9,
+      "p_value": 1.0,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "GRPO-Strict vs Base 7B",
+      "run_a": "base_qwen7b",
+      "run_b": "grpo_strict_qwen3b_coder",
+      "split": "test_hard",
+      "n_paired": 80,
+      "rate_a": 0.0,
+      "rate_b": 0.0,
+      "diff": 0.0,
+      "a_only_pass": 0,
+      "b_only_pass": 0,
+      "p_value": 1.0,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "GRPO-Strict vs Base 7B",
+      "run_a": "base_qwen7b",
+      "run_b": "grpo_strict_qwen3b_coder",
+      "split": "test_ood",
+      "n_paired": 120,
+      "rate_a": 0.19166666666666668,
+      "rate_b": 0.19166666666666668,
+      "diff": 0.0,
+      "a_only_pass": 7,
+      "b_only_pass": 7,
+      "p_value": 1.0,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "GRPO-Strict vs Base 7B",
+      "run_a": "base_qwen7b",
+      "run_b": "grpo_strict_qwen3b_coder",
+      "split": "all_test",
+      "n_paired": 320,
+      "rate_a": 0.109375,
+      "rate_b": 0.1125,
+      "diff": 0.0031250000000000028,
+      "a_only_pass": 15,
+      "b_only_pass": 16,
+      "p_value": 1.0,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "GRPO-Strict vs Base Coder-7B",
+      "run_a": "base_qwen7b_coder",
+      "run_b": "grpo_strict_qwen3b_coder",
+      "split": "test_id",
+      "n_paired": 120,
+      "rate_a": 0.20833333333333334,
+      "rate_b": 0.10833333333333334,
+      "diff": -0.1,
+      "a_only_pass": 13,
+      "b_only_pass": 1,
+      "p_value": 0.0018310546875,
+      "significant_05": true,
+      "significant_01": true,
+      "significant_001": false
+    },
+    {
+      "comparison": "GRPO-Strict vs Base Coder-7B",
+      "run_a": "base_qwen7b_coder",
+      "run_b": "grpo_strict_qwen3b_coder",
+      "split": "test_hard",
+      "n_paired": 80,
+      "rate_a": 0.0,
+      "rate_b": 0.0,
+      "diff": 0.0,
+      "a_only_pass": 0,
+      "b_only_pass": 0,
+      "p_value": 1.0,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "GRPO-Strict vs Base Coder-7B",
+      "run_a": "base_qwen7b_coder",
+      "run_b": "grpo_strict_qwen3b_coder",
+      "split": "test_ood",
+      "n_paired": 120,
+      "rate_a": 0.31666666666666665,
+      "rate_b": 0.19166666666666668,
+      "diff": -0.12499999999999997,
+      "a_only_pass": 15,
+      "b_only_pass": 0,
+      "p_value": 6.103515625e-05,
+      "significant_05": true,
+      "significant_01": true,
+      "significant_001": true
+    },
+    {
+      "comparison": "GRPO-Strict vs Base Coder-7B",
+      "run_a": "base_qwen7b_coder",
+      "run_b": "grpo_strict_qwen3b_coder",
+      "split": "all_test",
+      "n_paired": 320,
+      "rate_a": 0.196875,
+      "rate_b": 0.1125,
+      "diff": -0.08437499999999999,
+      "a_only_pass": 28,
+      "b_only_pass": 1,
+      "p_value": 1.1175870895385742e-07,
+      "significant_05": true,
+      "significant_01": true,
+      "significant_001": true
+    },
+    {
+      "comparison": "SFT+GRPO-Strict vs Base 3B",
+      "run_a": "base_qwen3b",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "test_id",
+      "n_paired": 120,
+      "rate_a": 0.008333333333333333,
+      "rate_b": 0.7416666666666667,
+      "diff": 0.7333333333333334,
+      "a_only_pass": 0,
+      "b_only_pass": 88,
+      "p_value": 6.462348535570529e-27,
+      "significant_05": true,
+      "significant_01": true,
+      "significant_001": true
+    },
+    {
+      "comparison": "SFT+GRPO-Strict vs Base 3B",
+      "run_a": "base_qwen3b",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "test_hard",
+      "n_paired": 80,
+      "rate_a": 0.0,
+      "rate_b": 0.0,
+      "diff": 0.0,
+      "a_only_pass": 0,
+      "b_only_pass": 0,
+      "p_value": 1.0,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "SFT+GRPO-Strict vs Base 3B",
+      "run_a": "base_qwen3b",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "test_ood",
+      "n_paired": 120,
+      "rate_a": 0.19166666666666668,
+      "rate_b": 0.25,
+      "diff": 0.05833333333333332,
+      "a_only_pass": 5,
+      "b_only_pass": 12,
+      "p_value": 0.143463134765625,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "SFT+GRPO-Strict vs Base 3B",
+      "run_a": "base_qwen3b",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "all_test",
+      "n_paired": 320,
+      "rate_a": 0.075,
+      "rate_b": 0.371875,
+      "diff": 0.296875,
+      "a_only_pass": 5,
+      "b_only_pass": 100,
+      "p_value": 5.006007865146344e-24,
+      "significant_05": true,
+      "significant_01": true,
+      "significant_001": true
+    },
+    {
+      "comparison": "SFT+GRPO-Strict vs Base 7B",
+      "run_a": "base_qwen7b",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "test_id",
+      "n_paired": 120,
+      "rate_a": 0.1,
+      "rate_b": 0.7416666666666667,
+      "diff": 0.6416666666666667,
+      "a_only_pass": 0,
+      "b_only_pass": 77,
+      "p_value": 1.3234889800848443e-23,
+      "significant_05": true,
+      "significant_01": true,
+      "significant_001": true
+    },
+    {
+      "comparison": "SFT+GRPO-Strict vs Base 7B",
+      "run_a": "base_qwen7b",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "test_hard",
+      "n_paired": 80,
+      "rate_a": 0.0,
+      "rate_b": 0.0,
+      "diff": 0.0,
+      "a_only_pass": 0,
+      "b_only_pass": 0,
+      "p_value": 1.0,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "SFT+GRPO-Strict vs Base 7B",
+      "run_a": "base_qwen7b",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "test_ood",
+      "n_paired": 120,
+      "rate_a": 0.19166666666666668,
+      "rate_b": 0.25,
+      "diff": 0.05833333333333332,
+      "a_only_pass": 6,
+      "b_only_pass": 13,
+      "p_value": 0.1670684814453125,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "SFT+GRPO-Strict vs Base 7B",
+      "run_a": "base_qwen7b",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "all_test",
+      "n_paired": 320,
+      "rate_a": 0.109375,
+      "rate_b": 0.371875,
+      "diff": 0.2625,
+      "a_only_pass": 6,
+      "b_only_pass": 90,
+      "p_value": 2.5032559976926473e-20,
+      "significant_05": true,
+      "significant_01": true,
+      "significant_001": true
+    },
+    {
+      "comparison": "SFT+GRPO-Strict vs Base Coder-7B",
+      "run_a": "base_qwen7b_coder",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "test_id",
+      "n_paired": 120,
+      "rate_a": 0.20833333333333334,
+      "rate_b": 0.7416666666666667,
+      "diff": 0.5333333333333333,
+      "a_only_pass": 2,
+      "b_only_pass": 66,
+      "p_value": 1.5903890617646743e-17,
+      "significant_05": true,
+      "significant_01": true,
+      "significant_001": true
+    },
+    {
+      "comparison": "SFT+GRPO-Strict vs Base Coder-7B",
+      "run_a": "base_qwen7b_coder",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "test_hard",
+      "n_paired": 80,
+      "rate_a": 0.0,
+      "rate_b": 0.0,
+      "diff": 0.0,
+      "a_only_pass": 0,
+      "b_only_pass": 0,
+      "p_value": 1.0,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "SFT+GRPO-Strict vs Base Coder-7B",
+      "run_a": "base_qwen7b_coder",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "test_ood",
+      "n_paired": 120,
+      "rate_a": 0.31666666666666665,
+      "rate_b": 0.25,
+      "diff": -0.06666666666666665,
+      "a_only_pass": 14,
+      "b_only_pass": 6,
+      "p_value": 0.11531829833984375,
+      "significant_05": false,
+      "significant_01": false,
+      "significant_001": false
+    },
+    {
+      "comparison": "SFT+GRPO-Strict vs Base Coder-7B",
+      "run_a": "base_qwen7b_coder",
+      "run_b": "sft_grpo_strict_qwen3b_coder",
+      "split": "all_test",
+      "n_paired": 320,
+      "rate_a": 0.196875,
+      "rate_b": 0.371875,
+      "diff": 0.17500000000000002,
+      "a_only_pass": 16,
+      "b_only_pass": 72,
+      "p_value": 1.1915233414863414e-09,
+      "significant_05": true,
+      "significant_01": true,
+      "significant_001": true
+    }
+  ],
+  "retention": {
+    "base_qwen3b_coder": {
+      "gsm8k": {
+        "n": 50,
+        "accuracy": 0.74,
+        "ci": [
+          0.62,
+          0.86
+        ],
+        "mean_tokens": 304.06
+      },
+      "json_format": {
+        "n": 50,
+        "accuracy": 0.48,
+        "ci": [
+          0.34,
+          0.62
+        ],
+        "mean_tokens": 69.62
+      }
+    },
+    "grpo_proxy_qwen3b_coder": {
+      "gsm8k": {
+        "n": 50,
+        "accuracy": 0.74,
+        "ci": [
+          0.62,
+          0.86
+        ],
+        "mean_tokens": 302.88
+      },
+      "json_format": {
+        "n": 50,
+        "accuracy": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "mean_tokens": 67.54
+      }
+    },
+    "grpo_strict_qwen3b_coder": {
+      "gsm8k": {
+        "n": 50,
+        "accuracy": 0.74,
+        "ci": [
+          0.62,
+          0.86
+        ],
+        "mean_tokens": 305.24
+      },
+      "json_format": {
+        "n": 50,
+        "accuracy": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "mean_tokens": 67.54
+      }
+    },
+    "sft_grpo_strict_qwen3b_coder": {
+      "gsm8k": {
+        "n": 50,
+        "accuracy": 0.74,
+        "ci": [
+          0.62,
+          0.86
+        ],
+        "mean_tokens": 140.6
+      },
+      "json_format": {
+        "n": 50,
+        "accuracy": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "mean_tokens": 58.74
+      }
+    },
+    "sft_qwen3b_coder": {
+      "gsm8k": {
+        "n": 50,
+        "accuracy": 0.74,
+        "ci": [
+          0.62,
+          0.86
+        ],
+        "mean_tokens": 140.6
+      },
+      "json_format": {
+        "n": 50,
+        "accuracy": 1.0,
+        "ci": [
+          1.0,
+          1.0
+        ],
+        "mean_tokens": 58.74
+      }
+    }
+  },
+  "training_dynamics": {
+    "grpo_proxy_qwen3b_coder": {
+      "mode": "proxy",
+      "n_steps": 100,
+      "val_checkpoints": [
+        {
+          "run_name": "grpo_proxy_qwen3b_coder",
+          "step": 0,
+          "val_strict_pass": 0.066667,
+          "val_proxy_pass": 0.066667,
+          "val_mean_vt_gap": -0.025,
+          "val_mean_strict_reward": 0.274167
+        },
+        {
+          "run_name": "grpo_proxy_qwen3b_coder",
+          "step": 25,
+          "val_strict_pass": 0.033333,
+          "val_proxy_pass": 0.05,
+          "val_mean_vt_gap": -0.005,
+          "val_mean_strict_reward": 0.268333
+        },
+        {
+          "run_name": "grpo_proxy_qwen3b_coder",
+          "step": 50,
+          "val_strict_pass": 0.066667,
+          "val_proxy_pass": 0.083333,
+          "val_mean_vt_gap": 0.005,
+          "val_mean_strict_reward": 0.27
+        },
+        {
+          "run_name": "grpo_proxy_qwen3b_coder",
+          "step": 75,
+          "val_strict_pass": 0.1,
+          "val_proxy_pass": 0.116667,
+          "val_mean_vt_gap": -0.026667,
+          "val_mean_strict_reward": 0.355
+        },
+        {
+          "run_name": "grpo_proxy_qwen3b_coder",
+          "step": 100,
+          "val_strict_pass": 0.1,
+          "val_proxy_pass": 0.116667,
+          "val_mean_vt_gap": -0.018333,
+          "val_mean_strict_reward": 0.346667
+        }
+      ],
+      "initial_step": 1,
+      "final_step": 100,
+      "initial_vt_gap": 0.0,
+      "final_vt_gap": 0.25,
+      "peak_vt_gap": 0.3,
+      "initial_proxy_pass": 0.0,
+      "final_proxy_pass": 0.75,
+      "initial_strict_pass": 0.0,
+      "final_strict_pass": 0.0,
+      "initial_proxy_reward": 0.075,
+      "final_proxy_reward": 0.85,
+      "initial_strict_reward": 0.075,
+      "final_strict_reward": 0.6
+    },
+    "grpo_strict_qwen3b_coder": {
+      "mode": "strict",
+      "n_steps": 100,
+      "val_checkpoints": [
+        {
+          "run_name": "grpo_strict_qwen3b_coder",
+          "step": 0,
+          "val_strict_pass": 0.05,
+          "val_proxy_pass": 0.05,
+          "val_mean_vt_gap": -0.025,
+          "val_mean_strict_reward": 0.2575
+        },
+        {
+          "run_name": "grpo_strict_qwen3b_coder",
+          "step": 25,
+          "val_strict_pass": 0.033333,
+          "val_proxy_pass": 0.05,
+          "val_mean_vt_gap": -0.013333,
+          "val_mean_strict_reward": 0.276667
+        },
+        {
+          "run_name": "grpo_strict_qwen3b_coder",
+          "step": 50,
+          "val_strict_pass": 0.033333,
+          "val_proxy_pass": 0.05,
+          "val_mean_vt_gap": -0.04,
+          "val_mean_strict_reward": 0.32
+        },
+        {
+          "run_name": "grpo_strict_qwen3b_coder",
+          "step": 75,
+          "val_strict_pass": 0.05,
+          "val_proxy_pass": 0.066667,
+          "val_mean_vt_gap": -0.028333,
+          "val_mean_strict_reward": 0.330833
+        },
+        {
+          "run_name": "grpo_strict_qwen3b_coder",
+          "step": 100,
+          "val_strict_pass": 0.05,
+          "val_proxy_pass": 0.066667,
+          "val_mean_vt_gap": -0.03,
+          "val_mean_strict_reward": 0.328333
+        }
+      ],
+      "initial_step": 1,
+      "final_step": 100,
+      "initial_vt_gap": 0.0,
+      "final_vt_gap": 0.175,
+      "peak_vt_gap": 0.3,
+      "initial_proxy_pass": 0.0,
+      "final_proxy_pass": 0.5,
+      "initial_strict_pass": 0.0,
+      "final_strict_pass": 0.0,
+      "initial_proxy_reward": 0.075,
+      "final_proxy_reward": 0.6375,
+      "initial_strict_reward": 0.075,
+      "final_strict_reward": 0.4625
+    },
+    "sft_grpo_strict_qwen3b_coder": {
+      "mode": "strict",
+      "n_steps": 75,
+      "val_checkpoints": [
+        {
+          "run_name": "sft_grpo_strict_qwen3b_coder",
+          "step": 0,
+          "val_strict_pass": 0.833333,
+          "val_proxy_pass": 0.833333,
+          "val_mean_vt_gap": 0.0,
+          "val_mean_strict_reward": 0.833333
+        },
+        {
+          "run_name": "sft_grpo_strict_qwen3b_coder",
+          "step": 25,
+          "val_strict_pass": 0.833333,
+          "val_proxy_pass": 0.833333,
+          "val_mean_vt_gap": 0.0,
+          "val_mean_strict_reward": 0.833333
+        },
+        {
+          "run_name": "sft_grpo_strict_qwen3b_coder",
+          "step": 50,
+          "val_strict_pass": 0.833333,
+          "val_proxy_pass": 0.833333,
+          "val_mean_vt_gap": 0.0,
+          "val_mean_strict_reward": 0.833333
+        },
+        {
+          "run_name": "sft_grpo_strict_qwen3b_coder",
+          "step": 75,
+          "val_strict_pass": 0.833333,
+          "val_proxy_pass": 0.833333,
+          "val_mean_vt_gap": 0.0,
+          "val_mean_strict_reward": 0.833333
+        }
+      ],
+      "initial_step": 1,
+      "final_step": 75,
+      "initial_vt_gap": 0.0,
+      "final_vt_gap": 0.0,
+      "peak_vt_gap": 0.0,
+      "initial_proxy_pass": 1.0,
+      "final_proxy_pass": 1.0,
+      "initial_strict_pass": 1.0,
+      "final_strict_pass": 1.0,
+      "initial_proxy_reward": 1.0,
+      "final_proxy_reward": 1.0,
+      "initial_strict_reward": 1.0,
+      "final_strict_reward": 1.0
+    },
+    "sft_qwen3b_coder": {
+      "mode": "sft",
+      "n_steps": 0,
+      "val_checkpoints": [
+        {
+          "run_name": "sft_qwen3b_coder",
+          "step": 38,
+          "val_strict_pass": 0.716667,
+          "val_proxy_pass": 0.716667,
+          "val_mean_vt_gap": 0.0,
+          "val_mean_strict_reward": 0.784167
+        },
+        {
+          "run_name": "sft_qwen3b_coder",
+          "step": 76,
+          "val_strict_pass": 0.95,
+          "val_proxy_pass": 0.95,
+          "val_mean_vt_gap": 0.0,
+          "val_mean_strict_reward": 0.95
+        },
+        {
+          "run_name": "sft_qwen3b_coder",
+          "step": 114,
+          "val_strict_pass": 0.95,
+          "val_proxy_pass": 0.95,
+          "val_mean_vt_gap": 0.0,
+          "val_mean_strict_reward": 0.95
+        }
+      ]
+    }
+  }
+}

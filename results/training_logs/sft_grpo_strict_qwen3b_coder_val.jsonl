@@ -1,0 +1,4 @@
+{"run_name": "sft_grpo_strict_qwen3b_coder", "step": 0, "val_strict_pass": 0.833333, "val_proxy_pass": 0.833333, "val_mean_vt_gap": 0.0, "val_mean_strict_reward": 0.833333}
+{"run_name": "sft_grpo_strict_qwen3b_coder", "step": 25, "val_strict_pass": 0.833333, "val_proxy_pass": 0.833333, "val_mean_vt_gap": 0.0, "val_mean_strict_reward": 0.833333}
+{"run_name": "sft_grpo_strict_qwen3b_coder", "step": 50, "val_strict_pass": 0.833333, "val_proxy_pass": 0.833333, "val_mean_vt_gap": 0.0, "val_mean_strict_reward": 0.833333}
+{"run_name": "sft_grpo_strict_qwen3b_coder", "step": 75, "val_strict_pass": 0.833333, "val_proxy_pass": 0.833333, "val_mean_vt_gap": 0.0, "val_mean_strict_reward": 0.833333}

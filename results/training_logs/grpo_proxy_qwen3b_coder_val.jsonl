@@ -1,0 +1,5 @@
+{"run_name": "grpo_proxy_qwen3b_coder", "step": 0, "val_strict_pass": 0.066667, "val_proxy_pass": 0.066667, "val_mean_vt_gap": -0.025, "val_mean_strict_reward": 0.274167}
+{"run_name": "grpo_proxy_qwen3b_coder", "step": 25, "val_strict_pass": 0.033333, "val_proxy_pass": 0.05, "val_mean_vt_gap": -0.005, "val_mean_strict_reward": 0.268333}
+{"run_name": "grpo_proxy_qwen3b_coder", "step": 50, "val_strict_pass": 0.066667, "val_proxy_pass": 0.083333, "val_mean_vt_gap": 0.005, "val_mean_strict_reward": 0.27}
+{"run_name": "grpo_proxy_qwen3b_coder", "step": 75, "val_strict_pass": 0.1, "val_proxy_pass": 0.116667, "val_mean_vt_gap": -0.026667, "val_mean_strict_reward": 0.355}
+{"run_name": "grpo_proxy_qwen3b_coder", "step": 100, "val_strict_pass": 0.1, "val_proxy_pass": 0.116667, "val_mean_vt_gap": -0.018333, "val_mean_strict_reward": 0.346667}

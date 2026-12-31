@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "veriops"
+version = "0.1.0"
+description = "VeriOps: Procedural stateful SQL and operational workflow benchmark and RLVR environment"
+authors = [{ name = "Baraa Albetar", email = "bara2bit@gmail.com" }]
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7",
+    "gymnasium>=0.29",
+    "numpy",
+    "scipy",
+    "pandas",
+    "matplotlib",
+    "seaborn",
+    "pytest",
+    "nbformat",
+]
+
+[project.optional-dependencies]
+colab = [
+    "torch",
+    "transformers>=4.49",
+    "trl>=0.15",
+    "peft>=0.14",
+    "bitsandbytes>=0.45",
+    "accelerate>=1.3",
+    "datasets>=3.2",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["veriops*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

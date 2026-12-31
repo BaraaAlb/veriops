@@ -1,0 +1,46 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python caches and packaging artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Model checkpoints & archives
+checkpoints/
+*.zip
+
+# Test & tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# LaTeX auxiliary files (keep paper/figures/, paper/tables/, paper/main.pdf)
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+
+# Explicitly tracked directories/files:
+# results/
+# paper/figures/
+# paper/tables/
+# paper/main.pdf
+# notebooks/
+# data/

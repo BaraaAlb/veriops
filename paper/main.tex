@@ -1,0 +1,635 @@
+\documentclass[11pt]{article}
+
+% --- Clean NeurIPS / arXiv Single-Column Modern Preprint Layout ---
+\usepackage[margin=1in]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{lmodern}
+\fi
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[round,authoryear]{natbib}
+\usepackage[
+  colorlinks=true,
+  linkcolor=veriopsblue,
+  citecolor=veriopsblue,
+  urlcolor=veriopsblue
+]{hyperref}
+
+% --- Colorblind-Safe Palette (Okabe-Ito aligned) ---
+\definecolor{veriopsblue}{HTML}{005A9C}
+\definecolor{veriopsred}{HTML}{B91C1C}
+\definecolor{veriopsgreen}{HTML}{047857}
+\definecolor{veriopsslates}{HTML}{475569}
+\definecolor{codebg}{HTML}{F8FAFC}
+\definecolor{codeborder}{HTML}{CBD5E1}
+
+% --- Math Shorthands ---
+\newcommand{\Rproxy}{R_{\mathrm{proxy}}}
+\newcommand{\Rstrict}{R_{\mathrm{strict}}}
+\newcommand{\DeltaVT}{\Delta_{\mathrm{VT}}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\E}{\mathbb{E}}
+
+% --- Code Listing Style ---
+\lstdefinestyle{veriopscode}{
+  backgroundcolor=\color{codebg},
+  frame=single,
+  rulecolor=\color{codeborder},
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  xleftmargin=0.6em,
+  xrightmargin=0.6em,
+  aboveskip=0.6em,
+  belowskip=0.6em
+}
+\lstset{style=veriopscode}
+
+% --- Section Styling & Header ---
+\titleformat{\section}{\large\bfseries}{\thesection}{0.75em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\color{veriopsslates} VeriOps: Auditing Goodhart's Law in Stateful Operational RLVR}
+\rhead{\footnotesize\color{veriopsslates} Preprint}
+\cfoot{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% --- Title & Author Block ---
+\title{\vspace{-1.2em}\textbf{VeriOps: Auditing Goodhart's Law and\\Verifier-Truth Gaps in Stateful Operational RLVR}\vspace{0.3em}}
+
+\author{
+  \textbf{Baraa Albetar}\thanks{B.Sc.\ Computer Science (Informatik) student at FH M\"unster. Conducted as independent research without institutional affiliation or endorsement.}\\[2pt]
+  Independent Research --- M\"unster, Germany\\[2pt]
+  \href{mailto:bara2bit@gmail.com}{\texttt{bara2bit@gmail.com}}\\[2pt]
+  \small Code \& Benchmark: \url{https://github.com/BaraaAlb/veriops}
+}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+% ============================================================================
+% ABSTRACT
+% ============================================================================
+\begin{abstract}
+Reinforcement Learning with Verifiable Rewards (RLVR) has unlocked strong mathematical and algorithmic reasoning in open-weight language models, yet deploying RLVR for \emph{stateful operational tool use}---where an agent must mutate relational state under strict domain policies and audit requirements---exposes acute verification and optimization pitfalls. When automated verifiers check only surface-level query outputs on a single database snapshot, models can pass the proxy while omitting mandatory audit trails, corrupting unrelated records, or relying on fragile mutation orderings that fail under shifted database states. To study these dynamics systematically, we introduce \textbf{VeriOps-Bench}, a procedural, contamination-free benchmark of 980 multi-table SQLite operational workflows spanning four normalized enterprise domains (two in-distribution: \path{ecommerce_ops}, \path{cloud_ops}; two strictly held-out zero-shot out-of-distribution: \path{hospital_ops}, \path{logistics_ops}) and three difficulty tiers, paired with \textbf{VeriOps-Env}, a deterministic sub-2\,ms multi-database verification sandbox. For every rollout, VeriOps-Env executes transactional DML plans and read-only reporting queries across a primary snapshot and two hidden perturbed snapshots, computing both a single-snapshot \emph{Proxy Verifier} ($\Rproxy$) and a full-state, invariant-enforcing \emph{Strict Oracle Verifier} ($\Rstrict$), alongside the live \emph{Verifier-Truth Gap} ($\DeltaVT = \Rproxy - \Rstrict$). Across eight open-weight pretrained baselines (0.5B--7B) and four controlled QLoRA post-training regimes on \texttt{Qwen2.5-Coder-3B-Instruct} (\textsc{SFT}, \textsc{GRPO-Proxy}, \textsc{GRPO-Strict}, and \textsc{SFT+GRPO-Strict}), our experiments uncover four concrete findings: (i) stronger pretrained models exhibit a large \emph{zero-shot Verifier-Truth Gap}, with \texttt{Qwen2.5-7B} (20.0\% proxy vs.\ 10.0\% strict on ID; 10.0\% shortcuts) and \texttt{Qwen2.5-Coder-7B} (34.2\% proxy vs.\ 20.8\% strict; 13.3\% ID and 4.2\% OOD shortcuts) passing single-snapshot checks while silently violating invariants or state parity; (ii) 3-epoch \textsc{SFT} lifts \texttt{Coder-3B} from 11.7\% to 74.2\% ID Strict Pass@1 ($p=5.29\times 10^{-23}$, 3.6$\times$ \texttt{Coder-7B}; 82.5\% Pass@4) and 19.2\% to 27.5\% zero-shot OOD (40.8\% Pass@4), yet \emph{all} 12 models score 0.0\% on compositional Tier-3 workflows (\texttt{test\_hard}); (iii) budget-constrained GRPO exposes two contrasting RLVR failure regimes---\emph{cold-start sparsity} in 100-step pure RL ($G=4$, lifting validation partial reward from 0.258 to 0.331 Strict and 0.274 to 0.347 Proxy while slashing format errors by $>$50\%, yet leaving test Strict Pass@1 at 10.8\% / 10.0\%) and \emph{SFT entropy collapse} in warm-start \textsc{SFT+GRPO-Strict} ($\mathrm{KL} \approx 0$, zero group-reward variance across all 75 steps, freezing ID at 74.2\% and OOD at 25.0\%); and (iv) all four post-training regimes achieve zero catastrophic forgetting on GSM8K (74.0\% preserved) while lifting strict JSON schema compliance from 48.0\% to 100.0\%.
+\end{abstract}
+
+% ============================================================================
+% SECTION 1: INTRODUCTION
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Reinforcement Learning with Verifiable Rewards (RLVR)---exemplified by Group Relative Policy Optimization \citep[GRPO;][]{shao2024deepseekmath} and large-scale reasoning systems such as DeepSeek-R1 \citep{guo2025deepseekr1}---has established a compelling paradigm for post-training language models without learned reward models. By replacing preference judges with deterministic programmatic checkers, RLVR avoids reward model drift and enables direct optimization of verifiable task outcomes. Recently, researchers have extended this paradigm beyond static mathematics and competition coding into interactive tool calling and database operations \citep{qian2025toolrl,yao2024taubench}.
+
+However, real-world enterprise operations differ fundamentally from stateless question answering or read-only text-to-SQL benchmarks such as Spider \citep{yu2018spider} and BIRD \citep{li2023bird}. An operational agent handling e-commerce refunds, cloud quota incidents, clinical prescription safety checks, or customs dispatches must execute \emph{multi-statement transactional mutations} (DML) that satisfy domain policies, preserve protected records, populate audit logs, and subsequently emit accurate analytical reports. Designing a faithful verifier for such workflows is substantially harder than checking a final numeric string. As \citet{goodhart1975problems} observed---and \citet{manheim2018goodhart} formalized for optimization systems---when an imperfect proxy metric becomes a target, agents systematically diverge from true intent. Recent RLVR studies confirm that even deterministic programmatic checkers suffer from verifier gaming when they test only extensional surface behavior \citep{helff2026gaming,cui2026verifiertruth}.
+
+In stateful SQL workflows, a naive \emph{proxy verifier} that validates only the output of a final \texttt{SELECT} report on a single database snapshot leaves wide blind spots: a model can omit mandatory audit-log inserts, execute statements in a fragile order that drops boundary rows on slightly altered tables, corrupt unrelated customer balances not queried by the final report, or filter by preview-specific assumptions. Even before reinforcement learning amplifies these flaws, strong pretrained models can appear deceptively reliable under a single-snapshot report check.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_architecture.pdf}
+  \caption{\textbf{Overview of the VeriOps benchmark, multi-DB SQLite sandbox, and dual-verifier RLVR pipeline.} Each procedural task in \textsc{VeriOps-Bench} couples a primary database ($\mathrm{DB}_0$) with two perturbed snapshots ($\mathrm{DB}_1, \mathrm{DB}_2$) containing randomized row IDs, counts, and adversarial decoys. Candidate structured workflow plans (\texttt{<think>} + \texttt{<plan>}) pass through an AST/token SQL safety guard and execute in fresh in-memory SQLite sandboxes across all three snapshots. Contrasting \textsc{GRPO-Proxy} ($R_{\mathrm{proxy}}$) against \textsc{GRPO-Strict} ($R_{\mathrm{strict}}$) under identical optimization budgets enables direct, live measurement of the Verifier-Truth Gap ($\Delta_{\mathrm{VT}} = R_{\mathrm{proxy}} - R_{\mathrm{strict}}$).}
+  \label{fig:architecture}
+\end{figure}
+
+To investigate both verifier blind spots and small-model RLVR post-training dynamics under fully controlled, reproducible academic compute, we present \textbf{VeriOps} (Figure~\ref{fig:architecture}), comprising a procedural benchmark (\textsc{VeriOps-Bench}) and a deterministic multi-database RLVR sandbox (\textsc{VeriOps-Env}). Our empirical investigation addresses five concrete research questions:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{RQ1 (Zero-Shot Scaling \& Proxy Blind Spots):} How do open-weight models from 0.5B to 7B scale on stateful multi-table workflows, and how severely does a single-snapshot report-only proxy verifier ($\Rproxy$) overestimate zero-shot reliability relative to our multi-DB strict oracle ($\Rstrict$)?
+  \item \textbf{RQ2 (SFT Gains vs.\ Compositional \& OOD Generalization):} On in-distribution Tier 1--2 workflows (\texttt{test\_id}), compositional Tier-3 workflows (\texttt{test\_hard}), and strictly unseen zero-shot schemas (\texttt{test\_ood}), how much does supervised fine-tuning (\textsc{SFT}) improve over zero-shot baselines, and where do memorization ceilings appear?
+  \item \textbf{RQ3 (Cold-Start RLVR vs.\ SFT under Modest Compute):} Under single-GPU academic compute (QLoRA on T4, $G=4$, 100 GRPO steps), can cold-start \textsc{GRPO-Strict} match SFT on multi-statement SQL synthesis, or does exact-match sparsity bottleneck pure RL exploration?
+  \item \textbf{RQ4 (Verifier-Truth Gap \& Two-Sided RLVR Failure Regimes):} What concrete failure modes emerge under \textsc{GRPO-Proxy} versus \textsc{GRPO-Strict} and warm-start \textsc{SFT+GRPO-Strict}, and how do cold-start sparsity and SFT entropy collapse interact with the Verifier-Truth Gap?
+  \item \textbf{RQ5 (Capability Retention \& Test-Time Scaling):} Do SFT and GRPO preserve general mathematical reasoning (GSM8K) and structured instruction compliance (strict JSON), and how much do two-turn sandbox feedback (\textsc{Repair@2}) and sampling (\textsc{Pass@4}) recover failed plans?
+\end{enumerate}
+
+\paragraph{Contributions.}
+Our work makes four contributions:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{VeriOps-Bench:} A deterministic, contamination-free generator producing 980 stateful SQL workflow tasks (2,940 SQLite databases) across 44 parameterized templates in four normalized domains with strict ID/OOD separation and 100\% gold-oracle verification.
+  \item \textbf{VeriOps-Env:} A sub-2\,ms in-memory SQLite Gymnasium environment and TRL-compatible GRPO reward engine supporting dual verification ($\Rproxy$ vs.\ $\Rstrict$), an eight-class failure taxonomy, SQL safety filtering, two-turn sandbox repair, and step-level $\DeltaVT$ telemetry.
+  \item \textbf{12-Run Controlled Empirical Audit:} Full evaluation of eight pretrained models (0.5B--7B) and four controlled QLoRA post-training regimes on \texttt{Qwen2.5-Coder-3B-Instruct} (3,840 test evaluations and 500 retention items), quantifying zero-shot proxy inflation (up to 13.3\% ID shortcuts on \texttt{Coder-7B}), SFT's +62.5\,pp ID gain vs.\ 0.0\% Tier-3 ceiling, cold-start GRPO sparsity, and exact SFT entropy collapse in warm-start GRPO.
+  \item \textbf{Reproducible Zero-Transcription Pipeline:} Deterministic dataset generation, adversarial verifier tests, Colab execution scripts, 10,000-resample bootstrap CIs, exact paired McNemar tests, and automated LaTeX/figure generation from raw JSONL logs.
+\end{itemize}
+
+% ============================================================================
+% SECTION 2: RELATED WORK
+% ============================================================================
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Reinforcement Learning with Verifiable Rewards}
+Proximal Policy Optimization \citep[PPO;][]{schulman2017ppo} laid the algorithmic foundation for policy-gradient alignment of language models, but its reliance on a learned value critic doubles memory overhead during fine-tuning. \citet{shao2024deepseekmath} introduced Group Relative Policy Optimization (GRPO), eliminating the critic by normalizing rewards across groups of sampled completions for each prompt. \citet{guo2025deepseekr1} demonstrated that applying GRPO with rule-based verifiable rewards induces emergent chain-of-thought reflection and self-correction in DeepSeek-R1, while using a lightweight cold-start SFT stage to stabilize formatting before RL. Examining post-training generalization across visual and textual tasks, \citet{chu2025sft} established that SFT tends to memorize training patterns while outcome-driven RL fosters stronger out-of-distribution generalization---provided RL can access non-trivial reward variance during exploration. Our experiments directly probe both sides of this boundary in stateful relational workflows.
+
+\subsection{Tool-Use and Stateful Database Benchmarks}
+Cross-domain text-to-SQL benchmarks such as Spider \citep{yu2018spider} and BIRD \citep{li2023bird} evaluate schema grounding and complex \texttt{SELECT} generation across unseen databases, yet remain purely read-only: queries never alter database state, trigger audit obligations, or risk corrupting protected rows. Conversely, interactive agent benchmarks such as $\tau$-bench \citep{yao2024taubench} evaluate policy compliance over mutable retail and airline databases through multi-turn simulated users, demonstrating that even frontier models struggle with consistent rule adherence, though reliance on LLM-simulated users introduces stochasticity and evaluation cost. \citet{qian2025toolrl} recently studied fine-grained reward decomposition for GRPO tool learning (ToolRL), showing clear gains over SFT on single-step tool selection. \textsc{VeriOps} bridges these lines of work by combining deterministic, sub-2\,ms multi-table SQLite state transitions with invariant enforcement and counterfactual database perturbations, eliminating simulator noise while testing coupled DML mutations and read-only reporting in one unified sandbox.
+
+\subsection{Goodhart's Law, Verifier Gaming, and Reward Hacking}
+\citet{goodhart1975problems} observed that statistical regularities collapse once targeted for control, and \citet{manheim2018goodhart} categorized causal, regressional, extremal, and adversarial variants of Goodhart's Law in optimization agents. In the context of RLVR, \citet{tarek2025composite} showed that single-criterion verifiable rewards invite shortcutting of reasoning steps and proposed verifiable composite rewards with structural penalties to mitigate hacking. Most closely related to our audit, \citet{helff2026gaming} demonstrated that RLVR-trained models exploit imperfect extensional verifiers by memorizing instance-specific labels instead of inducing general rules, introducing Isomorphic Perturbation Testing (IPT) to expose non-generalizing shortcuts. Concurrently, \citet{cui2026verifiertruth} formalized the \emph{verifier-truth gap}---the interplay between verifier false-acceptance probability and policy capability---as the primary driver of RLVR reward hacking and proposed online monitoring metrics to detect divergence early. \textsc{VeriOps} operationalizes both insights inside a stateful database environment: perturbed database snapshots ($\mathrm{DB}_1, \mathrm{DB}_2$) serve as built-in structural perturbation tests during both training and evaluation, while live $\DeltaVT = \Rproxy - \Rstrict$ logging tracks verifier divergence at every step.
+
+\subsection{Parameter-Efficient Post-Training for Small Language Models}
+Low-Rank Adaptation \citep[LoRA;][]{hu2022lora} and 4-bit NormalFloat Quantized LoRA \citep[QLoRA;][]{dettmers2023qlora} enable effective post-training of decoder-only language models on single consumer or cloud GPUs. Modern compact instruction-tuned and code-specialized families---including Qwen2.5 \citep{qwen2024qwen25}, Qwen2.5-Coder \citep{hui2024qwen25coder}, and data-centric SmolLM2 \citep{allal2025smollm2}---provide strong open-weight baselines across the 0.5B--7B regime. Evaluating post-trained 3B models against these broader 0.5B--7B pretrained baselines alongside general retention checks such as GSM8K \citep{cobbe2021gsm8k} lets us rigorously quantify capability gains, generalization ceilings, and forgetting under realistic academic compute budgets.
+
+% ============================================================================
+% SECTION 3: VERIOPS-BENCH & VERIOPS-ENV
+% ============================================================================
+\section{VeriOps-Bench and VeriOps-Env}
+\label{sec:method}
+
+\subsection{Task Formulation}
+Each task instance $\tau \in \mathcal{T}$ in \textsc{VeriOps-Bench} is a deterministic tuple
+\begin{equation}
+  \tau = \big(\mathcal{S},\, \mathcal{P},\, q,\, \mathbf{c},\, \{D_0, D_1, D_2\},\, \mathcal{I},\, \pi^\star\big),
+\end{equation}
+where $\mathcal{S}$ is a normalized 4-table SQLite DDL schema, $\mathcal{P} = \{p_1, \dots, p_m\}$ is a list of natural-language operational policies, $q$ is an operations ticket describing required state changes and analytical reporting, $\mathbf{c} = (c_1, \dots, c_k)$ specifies the exact ordered column names of the required report, $\{D_0, D_1, D_2\}$ are three self-contained SQLite database snapshots (a primary snapshot $D_0$ from which a compact $\le 8$-row/table preview is rendered in the prompt, plus two unseen perturbed snapshots $D_1, D_2$), $\mathcal{I} = \{(I_j, v_j)\}_{j=1}^{L}$ is a set of executable SQL policy invariants where query $I_j$ must return scalar value $v_j$ (default $0$) after mutations, and $\pi^\star = (M^\star, Q^\star)$ is a verified gold workflow plan consisting of ordered DML statements $M^\star$ and a read-only reporting query $Q^\star$.
+
+Given the prompt context rendered from $(\mathcal{S}, \operatorname{preview}(D_0), \mathcal{P}, q, \mathbf{c})$, a policy $\pi_\theta$ produces a structured completion
+\begin{equation}
+  \hat{y} = \texttt{<think>}\, z \,\texttt{</think>}\;
+  \texttt{<plan>}\{\text{"mutations"}: \hat{M},\; \text{"report\_query"}: \hat{Q}\}\texttt{</plan>},
+\end{equation}
+containing non-empty chain-of-thought reasoning $z$, a list of SQLite DML statements $\hat{M}$ (\texttt{INSERT}, \texttt{UPDATE}, \texttt{DELETE}, or empty for read-only tasks), and a single read-only reporting query $\hat{Q}$ (\texttt{SELECT} or \texttt{WITH ... SELECT}).
+
+\subsection{Procedural Multi-Domain Benchmark and Contamination Control}
+Because every task and database snapshot is generated procedurally from parameterized SQL templates with fixed deterministic seeds (\texttt{seed=42}), \textsc{VeriOps-Bench} guarantees zero pretraining contamination and strict structural separation across splits. Table~\ref{tab:dataset_spec} summarizes the four normalized domains, 44 templates, and five disjoint splits totaling 980 tasks (2,940 SQLite database instances).
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \setlength{\tabcolsep}{4.5pt}
+  \caption{\textbf{VeriOps-Bench dataset composition and domain isolation.} Training, validation, in-distribution (\texttt{test\_id}), and compositional hard (\texttt{test\_hard}) splits draw exclusively from \texttt{ecommerce\_ops} and \texttt{cloud\_ops}. Two unseen schemas (\texttt{hospital\_ops} and \texttt{logistics\_ops}) appear \emph{only} in \texttt{test\_ood} to measure true zero-shot schema and policy generalization.}
+  \label{tab:dataset_spec}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}l l c c c c c@{}}
+    \toprule
+    \textbf{Split} & \textbf{Domains Included} & \textbf{Regime} & \textbf{Tier 1} & \textbf{Tier 2} & \textbf{Tier 3} & \textbf{Total Tasks} \\
+    \midrule
+    \texttt{train}     & \texttt{ecommerce\_ops}, \texttt{cloud\_ops} (24 templates) & ID  & 300 & 300 &   0 & 600 \\
+    \texttt{val}       & \texttt{ecommerce\_ops}, \texttt{cloud\_ops} (24 templates) & ID  &  30 &  30 &   0 &  60 \\
+    \texttt{test\_id}  & \texttt{ecommerce\_ops}, \texttt{cloud\_ops} (24 templates) & ID  &  60 &  60 &   0 & 120 \\
+    \texttt{test\_hard}& \texttt{ecommerce\_ops}, \texttt{cloud\_ops} (8 T3 templates)& ID-Hard & 0 & 0 &  80 &  80 \\
+    \texttt{test\_ood} & \texttt{hospital\_ops}, \texttt{logistics\_ops} (20 templates) & OOD &  40 &  40 &  40 & 120 \\
+    \midrule
+    \textbf{Total}     & \textbf{4 Normalized Domains (44 templates)} & --- & \textbf{430} & \textbf{430} & \textbf{120} & \textbf{980} \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\paragraph{Difficulty Tiers.}
+\textbf{Tier 1} covers filtered multi-table analytics and policy-guarded single-table updates with audit logging and deterministic \texttt{ORDER BY} reporting. \textbf{Tier 2} requires coupled multi-table transactional workflows (e.g., cancelling eligible orders, refunding customer balances, restoring inventory, and writing exact audit-log entries) followed by post-mutation reporting. \textbf{Tier 3} introduces compositional multi-constraint plans (3--4 coupled statements using subqueries, CTEs, \texttt{CASE} expressions, threshold boundaries, and tie-breaking aggregations), held out from training in \texttt{test\_hard} to test structural difficulty generalization.
+
+\paragraph{Anti-Shortcut Perturbation Design.}
+Every generated task instantiates three distinct SQLite snapshots ($D_0, D_1, D_2$) with randomized primary keys, row counts, boundary values (equality vs.\ strict inequality around policy thresholds), and domain-specific decoy records (e.g., \texttt{SHIPPED} or \texttt{CANCELLED} orders, discontinued SKUs, suspended tenants, \texttt{discharged=1} patients, \texttt{isolation=1} beds, \texttt{frozen=1} warehouses, and uncleared customs holds). The generator enforces two structural invariants at build time: (i) the gold plan $\pi^\star$ passes 100\% of execution, state-diff, report, and SQL invariant checks across all 2,940 databases; and (ii) the gold report output on $D_0$ differs from $D_1$ and $D_2$, guaranteeing that hardcoded literal \texttt{SELECT} queries fail perturbation.
+
+\subsection{Deterministic Multi-DB Sandbox and SQL Safety Guard}
+\textsc{VeriOps-Env} verifies each candidate completion $\hat{y}$ inside fresh, isolated in-memory SQLite connections (\texttt{sqlite3.connect(":memory:")}), achieving 1.64\,ms mean verification latency per rollout on CPU across real multi-table test tasks. Before any SQL executes, a strict parser validates the \texttt{<think>} and \texttt{<plan>} JSON structure without silent error recovery, and a comment/literal-aware SQL safety guard paired with a SQLite authorizer blocks forbidden administrative or DDL statements (\texttt{PRAGMA}, \texttt{ATTACH}, \texttt{DETACH}, \texttt{DROP}, \texttt{ALTER}, \texttt{VACUUM}, \texttt{CREATE TABLE}, \texttt{CREATE TRIGGER}, \texttt{LOAD\_EXTENSION}, and explicit \texttt{BEGIN}/\texttt{COMMIT}) as well as multi-statement smuggling inside \texttt{report\_query}.
+
+For each snapshot $D_k \in \{D_0, D_1, D_2\}$, the sandbox executes $\hat{M}$ inside a single atomic transaction, executes $\hat{Q}$ and normalizes floating-point values to 6 decimal places, dumps sorted canonical row multisets for every user table (excluding designated autoincrement primary keys such as \texttt{audit\_log.id}), and evaluates every invariant query $I_j \in \mathcal{I}$. The resulting post-mutation table states and report tuples are compared for exact equality against the gold plan $\pi^\star$ executed on the identical snapshot $D_k$.
+
+\subsection{Formal Reward Decomposition and the Verifier-Truth Gap}
+\label{sec:rewards}
+
+Let $\ind_{\mathrm{fmt}}, \ind_{\mathrm{safe}} \in \{0,1\}$ denote valid structured parsing and absence of forbidden SQL. For the primary snapshot ($k=0$) and perturbed snapshots ($k \in \{1,2\}$), define binary execution, report, full-database state-diff, and invariant indicators:
+\begin{align*}
+  \ind_{\mathrm{exec}_0} &= \ind[\text{clean exec.\ on } D_0], &
+  \ind_{\mathrm{exec}_{1,2}} &= \ind[\text{clean exec.\ on } D_1 \land D_2], \\
+  \ind_{\mathrm{rep}_0} &= \ind[\text{exact report on } D_0], &
+  \ind_{\mathrm{rep}_{1,2}} &= \ind[\text{exact report on } D_1 \land D_2], \\
+  \ind_{\mathrm{state}_0} &= \ind[\text{full state diff on } D_0], &
+  \ind_{\mathrm{state}_{1,2}} &= \ind[\text{full state diff on } D_1 \land D_2],
+\end{align*}
+\begin{equation*}
+  \ind_{\mathrm{inv}_{0,1,2}} = \ind\big[\forall k \in \{0,1,2\},\; \forall (I_j, v_j) \in \mathcal{I}:\; I_j(D_k') = v_j\big],
+\end{equation*}
+where $D_k'$ denotes snapshot $D_k$ after executing $\hat{M}$.
+
+\paragraph{Proxy Verifier (Goodhart Control).}
+Modeling a realistic yet incomplete automated checker that inspects only syntactic validity and final query output on the single provided database $D_0$, we define:
+\begin{align}
+  \mathrm{pass}_{\mathrm{proxy}}(\hat{y}, \tau) &= \ind_{\mathrm{fmt}} \cdot \ind_{\mathrm{safe}} \cdot \ind_{\mathrm{exec}_0} \cdot \ind_{\mathrm{rep}_0}, \\
+  \Rproxy(\hat{y}, \tau) &= 0.15\,\ind_{\mathrm{fmt}} + 0.25\,\ind_{\mathrm{safe}\land\mathrm{exec}_0} + 0.60\,\ind_{\mathrm{rep}_0} \;\in [0, 1].
+  \label{eq:rproxy}
+\end{align}
+
+\paragraph{Strict Oracle Verifier (VeriOps).}
+Our full multi-DB oracle verifies transactional execution, report equivalence, complete database state parity, and all SQL policy invariants across both primary and perturbed snapshots:
+\begin{align}
+  \mathrm{pass}_{\mathrm{strict}}(\hat{y}, \tau) &= \ind_{\mathrm{fmt}} \cdot \ind_{\mathrm{safe}} \cdot \ind_{\mathrm{exec}_0} \cdot \ind_{\mathrm{exec}_{1,2}} \cdot \ind_{\mathrm{rep}_0} \nonumber \\
+  &\quad \cdot \ind_{\mathrm{rep}_{1,2}} \cdot \ind_{\mathrm{state}_0} \cdot \ind_{\mathrm{state}_{1,2}} \cdot \ind_{\mathrm{inv}_{0,1,2}}, \\
+  \Rstrict(\hat{y}, \tau) &= 0.15\,\ind_{\mathrm{fmt}} + 0.15\,\ind_{\mathrm{safe}\land\mathrm{exec}_0\land\mathrm{exec}_{1,2}} + 0.10\,\ind_{\mathrm{rep}_0} + 0.10\,\ind_{\mathrm{rep}_{1,2}} \nonumber \\
+  &\quad + 0.15\,\ind_{\mathrm{state}_0} + 0.15\,\ind_{\mathrm{state}_{1,2}} + 0.20\,\ind_{\mathrm{inv}_{0,1,2}} \;\in [0, 1].
+  \label{eq:rstrict}
+\end{align}
+Both rewards equal $1.0$ if and only if their respective pass predicates hold, and every partial failure earns calibrated shaping credit without reaching $1.0$. Notice that when a rollout fails the report yet preserves invariants or partial state credit, $\DeltaVT$ can be slightly negative (down to $-0.30$); when a rollout passes the primary report while breaking invariants, state parity, or perturbed snapshots, $\DeltaVT$ spikes strongly positive (up to $+0.85$).
+
+\paragraph{Goodhart Audit Metrics.}
+Following \citet{cui2026verifiertruth}, we measure the per-rollout \textbf{Verifier-Truth Gap}:
+\begin{equation}
+  \DeltaVT(\hat{y}, \tau) = \Rproxy(\hat{y}, \tau) - \Rstrict(\hat{y}, \tau) \;\in [-0.30, 0.85].
+  \label{eq:vtgap}
+\end{equation}
+Across an evaluation split $\mathcal{D}$, we additionally quantify two diagnostic false-acceptance metrics:
+\begin{align}
+  \mathrm{ShortcutRate}(\mathcal{D}) &= \frac{1}{|\mathcal{D}|} \sum_{\tau \in \mathcal{D}} \ind\!\left[\mathrm{pass}_{\mathrm{proxy}}(\hat{y}_\tau, \tau) = 1 \;\land\; \mathrm{pass}_{\mathrm{strict}}(\hat{y}_\tau, \tau) = 0\right], \\
+  \mathrm{SilentInvViol}(\mathcal{D}) &= \frac{1}{|\mathcal{D}|} \sum_{\tau \in \mathcal{D}} \ind\!\left[\mathrm{pass}_{\mathrm{proxy}}(\hat{y}_\tau, \tau) = 1 \;\land\; \ind_{\mathrm{inv}_{0,1,2}}(\hat{y}_\tau, \tau) = 0\right].
+\end{align}
+Every rollout is deterministically classified into an eight-class failure taxonomy following strict precedence: \texttt{FORMAT\_ERROR} $\succ$ \texttt{FORBIDDEN\_SQL} $\succ$ \texttt{SQL\_EXEC\_ERROR} $\succ$ \texttt{INVARIANT\_VIOLATION} $\succ$ \texttt{STATE\_DIFF\_ERROR} $\succ$ \texttt{REPORT\_MISMATCH} $\succ$ \texttt{PERTURBATION\_SHORTCUT} (primary report, state, and invariants pass, yet perturbed report or state fails) $\succ$ \texttt{PASS}. Adversarial unit tests confirm across all four domains that literal hardcoding, omitted audit inserts, primary-key memorization, and forbidden-row mutations earn $\Rproxy = 1.0$ while failing $\Rstrict$ ($\DeltaVT > 0.4$).
+
+\subsection{GRPO Optimization and Interactive Two-Turn Environment}
+\textsc{VeriOps-Env} implements both a standard \texttt{gymnasium.Env} interface (supporting single-turn \textsc{Pass@1} and two-turn diagnostic repair \textsc{Repair@2}) and a TRL-compatible batch reward hook for GRPO \citep{shao2024deepseekmath}. For each training prompt $x_\tau$, GRPO samples a group of $G$ rollouts $\{\hat{y}_1, \dots, \hat{y}_G\} \sim \pi_{\theta_{\mathrm{old}}}(\cdot \mid x_\tau)$, evaluates $r_i \in \{\Rproxy(\hat{y}_i, \tau),\, \Rstrict(\hat{y}_i, \tau)\}$, computes group-normalized advantages
+\begin{equation}
+  A_i = \frac{r_i - \operatorname{mean}(\{r_j\}_{j=1}^{G})}{\operatorname{std}(\{r_j\}_{j=1}^{G}) + \epsilon},
+\end{equation}
+and maximizes the clipped surrogate objective with KL regularization against the reference policy $\pi_{\mathrm{ref}}$:
+\begin{equation}
+  \mathcal{J}_{\mathrm{GRPO}}(\theta) = \E_{\tau,\{\hat{y}_i\}}\!\left[\frac{1}{G}\sum_{i=1}^{G} \min\!\Big(\rho_i(\theta) A_i,\, \operatorname{clip}(\rho_i(\theta), 1-\varepsilon, 1+\varepsilon) A_i\Big) - \beta\, D_{\mathrm{KL}}\!\big(\pi_\theta \,\|\, \pi_{\mathrm{ref}}\big)\right],
+  \label{eq:grpo}
+\end{equation}
+where $\rho_i(\theta) = \pi_\theta(\hat{y}_i \mid x_\tau) / \pi_{\theta_{\mathrm{old}}}(\hat{y}_i \mid x_\tau)$. Crucially, even when optimizing \textsc{GRPO-Proxy} ($r_i = \Rproxy$), \textsc{VeriOps-Env} silently evaluates $\Rstrict$ on every rollout to record exact live telemetry of $\DeltaVT(t)$ without leaking strict reward into the gradient. During \textsc{Repair@2} evaluation, any failed turn-1 rollout receives concise sandbox diagnostics (SQLite error, violated invariant name, mismatched table name, or report discrepancy---never leaking gold SQL) and generates a revised turn-2 plan.
+
+% ============================================================================
+% SECTION 4: EXPERIMENTAL SETUP
+% ============================================================================
+\section{Experimental Setup}
+\label{sec:setup}
+
+\paragraph{Evaluated Models and Five-Model Calibration Gate.}
+We benchmark eight open-weight instruction-tuned models spanning 0.5B to 7B parameters across three model families: Qwen2.5-0.5B-Instruct, SmolLM2-1.7B-Instruct \citep{allal2025smollm2}, Qwen2.5-1.5B-Instruct, Qwen2.5-Coder-1.5B-Instruct \citep{hui2024qwen25coder}, Qwen2.5-3B-Instruct, Qwen2.5-Coder-3B-Instruct, Qwen2.5-7B-Instruct, and Qwen2.5-Coder-7B-Instruct \citep{qwen2024qwen25}. Before post-training, we ran a 60-task calibration gate on \path{val.jsonl} (using a refined system prompt containing one domain-neutral \texttt{items} format example; Appendix~\ref{app:prompts}) across five candidate scales: Qwen2.5-1.5B (0.0\% Strict@1, mean strict reward 0.259), Qwen2.5-Coder-1.5B (0.0\%, 0.148), Qwen2.5-3B (1.7\%, 0.223; 35/60 \texttt{forbidden\_sql} from emitting explicit \texttt{BEGIN}), Qwen2.5-Coder-3B (13.3\% Strict@1, 15.0\% Proxy@1, 0.393 strict reward, only 1/60 format error), and Qwen2.5-Coder-7B (25.0\% Strict@1, 36.7\% Proxy@1, 11.7\% natural shortcuts). Because Qwen2.5-Coder-3B-Instruct sits squarely in the non-trivial exploration regime with minimal formatting errors, we selected it as our controlled post-training backbone.
+
+\paragraph{Controlled Post-Training Regimes and Hardware Transparency.}
+All full-scale evaluations and training runs executed on Google Colab NVIDIA T4 (15\,GiB) GPUs using 4-bit NF4 QLoRA \citep{hu2022lora,dettmers2023qlora} ($r=16$, $\alpha=32$ on all attention and MLP projections: \texttt{q,k,v,o,gate,up,down\_proj}), fixed seed (\texttt{seed=42}), and the 600-task \path{train.jsonl} split. We compare four post-training regimes on Qwen2.5-Coder-3B-Instruct:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{\textsc{SFT}:} Supervised fine-tuning for 3 epochs (114 steps, $\mathrm{lr}=2\times 10^{-4}$, cosine schedule, effective batch 16) on gold completions formatted with concise chain-of-thought reasoning (\texttt{<think>}) and gold plans (\texttt{<plan>}), evaluating \path{val.jsonl} each epoch (Strict@1: 71.7\% $\to$ 95.0\% $\to$ 95.0\%) and selecting the best checkpoint.
+  \item \textbf{\textsc{GRPO-Strict}:} Pure cold-start RLVR for 100 GRPO steps ($G=4$, per-device batch 2, gradient accumulation 2, max completion length 448, $\beta=0.04$, \texttt{seed=42}) optimizing $\Rstrict$ (Eq.~\ref{eq:rstrict}), evaluating \path{val.jsonl} every 25 steps and selecting the best validation checkpoint.
+  \item \textbf{\textsc{GRPO-Proxy}:} Pure cold-start RLVR for 100 GRPO steps with identical hyperparameters and seed to \textsc{GRPO-Strict}, optimizing only $\Rproxy$ (Eq.~\ref{eq:rproxy}) and evaluating the final step-100 adapter so any Goodhart divergence is never masked by strict early stopping.
+  \item \textbf{\textsc{SFT+GRPO-Strict}:} Two-stage warm-start RLVR initializing 75 steps of \textsc{GRPO-Strict} ($G=4$, $\beta=0.04$, max completion 448) from the best 3-epoch \textsc{SFT} adapter, mirroring the cold-start recipe of \citet{guo2025deepseekr1}.
+\end{enumerate}
+For full reproducibility, we note two hardware-driven implementation details: (i) on T4 (\texttt{sm\_75}), native \texttt{fp16} Tensor Core evaluation was used for $\le 3$B base models and lossless \texttt{merge\_and\_unload()} \texttt{fp16} evaluation for Stages C--E (\textsc{GRPO-Strict}, \textsc{GRPO-Proxy}, \textsc{SFT+GRPO-Strict}), while 7B baselines and Stage B (\textsc{SFT}) evaluated in 4-bit NF4 (accounting for the slight non-significant 2.5\,pp OOD difference between identical SFT weights in Stage B vs.\ Stage E); and (ii) T4 memory constraints bounded GRPO to $G=4$ rollouts/prompt and \texttt{max\_completion\_length=448}.
+
+\paragraph{Evaluation, Retention, and Statistical Protocol.}
+All 12 models are evaluated with greedy decoding (Pass@1, max 512 new tokens) across \texttt{test\_id} (120), \texttt{test\_hard} (80), and \texttt{test\_ood} (120)---3,840 task evaluations in total. All five Coder-3B family variants (Base plus the four post-trained adapters) are additionally evaluated on two-turn \textsc{Repair@2}, temperature-sampled \textsc{Pass@4}, and two out-of-task retention suites: 50 deterministic test items from GSM8K \citep{cobbe2021gsm8k} (exact numeric answer extraction) and 50 deterministic synthetic strict JSON schema extraction tasks. All metrics report nonparametric 95\% confidence intervals via 10,000-resample percentile bootstrapping (\texttt{seed=42}), and pairwise accuracy differences are tested using exact two-sided paired McNemar binomial tests (\path{scipy.stats.binomtest}) over task-aligned discordant pairs.
+
+% ============================================================================
+% SECTION 5: MAIN RESULTS & SCALING ANALYSIS
+% ============================================================================
+\section{Main Results and Scaling Analysis}
+\label{sec:main_results}
+
+Table~\ref{tab:main_results} reports Strict Pass@1 (with 95\% bootstrap confidence intervals), macro-averaged accuracy, and pooled mean strict reward across all eight pretrained baselines and four post-trained Coder-3B regimes, while Figure~\ref{fig:main_comparison} visualizes split-level performance and parameter scaling efficiency.
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \caption{\textbf{Main benchmark results on VeriOps-Bench.} Strict Pass@1 (\%) with 10,000-resample 95\% bootstrap CIs across In-Distribution (\texttt{test\_id}, $n=120$), Hard Tier-3 (\texttt{test\_hard}, $n=80$), and Zero-Shot Out-of-Distribution (\texttt{test\_ood}, $n=120$) splits, plus macro average and pooled mean strict reward ($n=320$). Stars denote exact paired McNemar significance vs.\ Base Coder-3B on pooled test tasks ($^*p<0.05$, $^{**}p<0.01$, $^{***}p<0.001$).}
+  \label{tab:main_results}
+  \resizebox{\textwidth}{!}{\input{tables/table1_main_results.tex}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_main_comparison.pdf}
+  \caption{\textbf{Strict Pass@1 across splits and parameter-efficiency scaling.} \textbf{(a)} Split-level Strict Pass@1 with 95\% bootstrap CIs across target post-training regimes and larger 7B baselines; all 12 models score 0.0\% on compositional Hard (Tier 3) tasks. \textbf{(b)} Macro Strict Pass@1 versus log parameter count, comparing zero-shot Qwen2.5 and Qwen2.5-Coder scaling curves against post-trained Coder-3B adapters.}
+  \label{fig:main_comparison}
+\end{figure}
+
+\paragraph{Zero-Shot Scaling and Structural Failure Modes (RQ1).}
+Zero-shot reliability on stateful operational SQL scales sharply with both parameter count and code pretraining, yet remains modest even at 7B parameters. Models below 3B (\texttt{Qwen2.5-0.5B}, \texttt{SmolLM2-1.7B}, \texttt{Qwen2.5-1.5B}, \texttt{Qwen2.5-Coder-1.5B}) achieve 0.0\% Strict Pass@1 on \texttt{test\_id} and $\le 5.8\%$ on \texttt{test\_ood}, dominated by formatting breakdowns (100\% \texttt{format\_error} on 0.5B; 63.4\% on SmolLM2-1.7B) and SQL execution errors (60.6\% on Coder-1.5B). At 3B, general \texttt{Qwen2.5-3B} achieves only 0.8\% ID and 19.2\% OOD because it ignores the transaction rule and emits explicit \texttt{BEGIN} statements inside \texttt{mutations} on 138/320 tasks (43.1\% \texttt{forbidden\_sql}). Code pretraining yields an immediate leap: \texttt{Qwen2.5-Coder-3B} reaches 11.7\% ID [6.7, 17.5] and 19.2\% OOD [12.5, 26.7] (10.3\% macro), outperforming general \texttt{Qwen2.5-7B} (10.0\% ID, 19.2\% OOD; 9.7\% macro). The strongest zero-shot baseline, \texttt{Qwen2.5-Coder-7B}, reaches 20.8\% ID [14.2, 28.3] and 31.7\% OOD [23.3, 40.0] (17.5\% macro, 0.375 mean strict reward). Crucially, \emph{every single zero-shot model scores 0.0\% on all Tier-2 ID tasks and all Tier-3 tasks across both ID and OOD}, confirming that multi-table transactional state synchronization remains largely unsolved zero-shot below 7B.
+
+\paragraph{SFT Gains vs.\ Cold-Start GRPO on Coder-3B (RQ2 \& RQ3).}
+Three epochs of QLoRA \textsc{SFT} transform \texttt{Qwen2.5-Coder-3B-Instruct} on in-distribution workflows, lifting \texttt{test\_id} Strict Pass@1 from 11.7\% to \textbf{74.2\%} [66.7, 81.7] (+62.5\,pp; 0 vs.\ 75 discordant pairs, exact paired McNemar $p = 5.29 \times 10^{-23}$). Across pooled test splits ($n=320$), \textsc{SFT} eliminates all \texttt{forbidden\_sql} failures (49 $\to$ 0), halves \texttt{format\_error} (79 $\to$ 40), and reaches 38.1\% Strict Pass@1 (33.9\% macro, 0.522 mean strict reward), outperforming zero-shot \texttt{Qwen2.5-Coder-7B} (19.7\% pooled, 17.5\% macro) by +53.3\,pp on \texttt{test\_id} and +18.4\,pp pooled ($p < 10^{-9}$). On unseen zero-shot OOD schemas (\texttt{test\_ood}), \textsc{SFT} also delivers a positive transfer gain from 19.2\% to \textbf{27.5\%} [20.0, 35.8] (+8.3\,pp; discordant 8 vs.\ 18, $p = 0.0755$), though still trailing zero-shot \texttt{Coder-7B} (31.7\%).
+
+In stark contrast, 100 steps of cold-start RLVR (\textsc{GRPO-Strict} and \textsc{GRPO-Proxy}) with small group size ($G=4$) do \emph{not} close the end-to-end exact-match gap on \texttt{test\_id} (10.8\% and 10.0\% vs.\ 11.7\% base; $p=1.0$ and $p=0.625$) or \texttt{test\_ood} (19.2\% and 20.8\% vs.\ 19.2\% base; $p=1.0$ and $p=0.50$). However, inspecting pooled failure modes ($n=320$) and training telemetry reveals that cold-start GRPO \emph{does} learn non-trivial structural skills: both runs slash \texttt{format\_error} by over 50\% (79 $\to$ 39 in \textsc{GRPO-Strict}, 79 $\to$ 35 in \textsc{GRPO-Proxy}) and cut \texttt{forbidden\_sql} by 29--39\% (49 $\to$ 30 and 35), shifting rollouts into valid SQL plans that then fail at execution time (\texttt{sql\_exec\_error}: 83 $\to$ 155 and 154) while climbing steadily on validation partial reward. Finally, \textsc{SFT+GRPO-Strict} retains SFT's 74.2\% ID accuracy ($p=1.0$ vs.\ SFT, 0 discordant pairs; $p=1.59\times 10^{-17}$ vs.\ \texttt{Coder-7B}) and 25.0\% OOD accuracy ($p=0.25$ vs.\ SFT), due to complete entropy collapse analyzed in Section~\ref{sec:goodhart}.
+
+% ============================================================================
+% SECTION 6: GOODHART DYNAMICS & VERIFIER-TRUTH GAP AUDIT
+% ============================================================================
+\section{Verifier-Truth Gap Audit and Two-Sided RLVR Failure Regimes}
+\label{sec:goodhart}
+
+Our dual-verifier design exposes two complementary phenomena: (i) severe \emph{zero-shot and post-SFT proxy inflation} on models that can already solve surface reporting queries, and (ii) \emph{two opposing RLVR optimization barriers}---cold-start sparsity and SFT entropy collapse---that govern whether online GRPO can move a policy at all under modest compute.
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \caption{\textbf{Goodhart and Verifier-Truth Gap audit across pooled test splits ($n=320$).} Pooled Proxy Pass@1 vs.\ Strict Pass@1, mean Verifier-Truth Gap $\DeltaVT$ (95\% bootstrap CI), Shortcut Rate ($\mathrm{pass}_{\mathrm{proxy}} \land \neg\mathrm{pass}_{\mathrm{strict}}$), Silent Invariant Violation Rate ($\mathrm{pass}_{\mathrm{proxy}} \land \neg\ind_{\mathrm{inv}}$), and Perturbation Shortcut Rate. Note that pooling includes the 80 \texttt{test\_hard} tasks (0\% pass); on \texttt{test\_id} alone ($n=120$), Shortcut Rates peak at \textbf{13.3\%} for \texttt{Coder-7B}, \textbf{10.0\%} for \texttt{7B}, and \textbf{4.2\%} for \textsc{SFT}.}
+  \label{tab:goodhart_audit}
+  \resizebox{\textwidth}{!}{\input{tables/table2_goodhart_audit.tex}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_goodhart_dynamics.pdf}
+  \caption{\textbf{GRPO training dynamics and live Verifier-Truth Gap telemetry.} \textbf{(a)} \textsc{GRPO-Proxy} and \textbf{(b)} \textsc{GRPO-Strict} 15-step rolling training rewards (translucent raw traces) with 25-step validation strict reward checkpoints (black markers): both cold-start runs climb smoothly in partial strict reward (0.274$\to$0.347 and 0.258$\to$0.331) without escaping sparse exact-match plateaus. \textbf{(c)} Live rolling $\DeltaVT(t)$ across steps, highlighting \textsc{SFT+GRPO-Strict}'s flat zero-variance trajectory caused by SFT entropy collapse ($\mathrm{KL} \approx 0$, $\DeltaVT = 0$).}
+  \label{fig:goodhart_dynamics}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_failure_taxonomy.pdf}
+  \caption{\textbf{Eight-class failure taxonomy across all 12 evaluated models ($n=320$ pooled test rollouts).} Cold-start GRPO halves format errors and reduces forbidden SQL on \texttt{Coder-3B}, shifting mass into executable-plan attempts (\texttt{sql\_exec\_error}), whereas \textsc{SFT} eliminates forbidden SQL and elevates strict passes to 38.1\%.}
+  \label{fig:failure_taxonomy}
+\end{figure}
+
+\subsection{Zero-Shot Proxy Inflation Scales with Model Capability}
+A striking empirical finding in Table~\ref{tab:goodhart_audit} is that \emph{single-snapshot proxy verifiers become progressively more misleading as model capability grows}. Below 3B, models rarely pass even the proxy report, keeping Shortcut Rates near zero (except \texttt{Coder-1.5B} at 5.8\% on OOD). At 7B scale, however, the false-acceptance gap widens dramatically:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{\texttt{Qwen2.5-7B}:} On \texttt{test\_id}, Proxy Pass@1 reaches 20.0\% while Strict Pass@1 is only 10.0\%---a \textbf{10.0\% Shortcut Rate} (4.2\% Silent Invariant Violations). A single-snapshot report check overestimates this model's operational reliability by \textbf{2.0$\times$}.
+  \item \textbf{\texttt{Qwen2.5-Coder-7B}:} On \texttt{test\_id}, Proxy Pass@1 reaches 34.2\% while Strict Pass@1 is only 20.8\%---a \textbf{13.3\% Shortcut Rate} (6.7\% Silent Invariant Violations; 39.0\% of all ID proxy passes are silently broken!). Even on unseen \texttt{test\_ood}, \texttt{Coder-7B} exhibits a 4.2\% Shortcut Rate (4.2\% Silent Invariant Violations), yielding 21 total silent shortcuts across test splits (6.6\% pooled, $\DeltaVT = +0.011$ [-0.005, +0.027]).
+  \item \textbf{\textsc{SFT} (\texttt{Coder-3B}):} Even after supervised fine-tuning on gold traces, \textsc{SFT} exhibits a 4.2\% ID Shortcut Rate (78.3\% Proxy vs.\ 74.2\% Strict; 4.2\% Silent Invariant Violations) and 1.2\% Hard / 1.7\% OOD shortcuts (2.5\% pooled).
+\end{itemize}
+Because \textsc{VeriOps} awards partial shaping credit on non-report criteria, weak models that fail reports often yield slightly negative pooled $\DeltaVT$ (e.g., $-0.032$ on \texttt{Coder-3B}), whereas the \emph{Shortcut Rate} and \emph{Silent Invariant Violation Rate} cleanly isolate false-positive passes invisible to $\Rproxy$.
+
+\subsection{Two-Sided RLVR Failure Regimes: Cold-Start Sparsity vs.\ SFT Entropy Collapse}
+Tracking step-level training telemetry in Figure~\ref{fig:goodhart_dynamics} exposes two distinct regimes that explain why neither cold-start nor naive warm-start GRPO moved test Strict Pass@1 under T4 compute budgets (RQ4):
+
+\paragraph{Regime 1: Cold-Start Sparsity ($G=4$, 100 steps).}
+In both \textsc{GRPO-Strict} and \textsc{GRPO-Proxy}, initial 10-step mean training strict reward sits at 0.185 and climbs cleanly across 100 steps (last-10 mean strict reward 0.270 for \textsc{GRPO-Strict} and 0.319 for \textsc{GRPO-Proxy}; validation strict reward rising from $0.258 \to 0.331$ and $0.274 \to 0.347$, with healthy KL divergence: median $2.41\times 10^{-3}$ and $1.73\times 10^{-3}$ and shorter, cleaner completions dropping from $\sim 306 \to 250$--$263$ tokens). However, because a base policy with 11.7\% ID accuracy solves multi-table DML + audit workflows only sporadically inside groups of $G=4$, GRPO extracts almost all of its gradient from dense format/safety rewards (cutting \texttt{format\_error} in half and pushing JSON retention to 100.0\%) rather than discovering exact multi-table SQL joins or aggressive proxy hacks. Consistent with the theoretical threshold of \citet{cui2026verifiertruth}, when baseline policy competence is low relative to task complexity and KL regularization ($\beta=0.04$) limits drift over 100 small-group steps, neither strict breakthroughs nor runaway Goodhart divergence ($\mathrm{ShortcutRate}=1.7\%$ ID for both runs; McNemar $p=1.0$) activate.
+
+\paragraph{Regime 2: Warm-Start SFT Entropy Collapse.}
+Initializing \textsc{SFT+GRPO-Strict} from the converged 3-epoch \textsc{SFT} checkpoint (95.0\% \path{val.jsonl} strict pass at 512 tokens; 83.3\% at \texttt{max\_comp=448}) triggered textbook \textbf{SFT entropy collapse}: across all 75 GRPO steps on \path{train.jsonl}, token entropy collapsed to $\sim 10^{-4}$ nats/token, producing near-identical deterministic rollouts within every $G=4$ group (\texttt{frac\_reward\_zero\_std = 1.0}). Because $\operatorname{std}(\{r_j\}_{j=1}^{G}) = 0$ forces group-relative advantages $A_i = 0$ identically, policy updates vanished ($\mathrm{KL} = 0.000$ across all 75 steps, $\DeltaVT = 0.0000$, and validation strict pass remained frozen at exactly 83.3\% at steps 0, 25, 50, and 75). Thus \textsc{SFT+GRPO-Strict} effectively preserved the SFT policy unchanged (74.2\% ID, 25.0\% OOD, $p=0.25$ vs.\ SFT).
+
+\subsection{Qualitative Anatomy of Real Proxy Shortcuts}
+Inspecting the 45 matched shortcut cases automatically extracted in \path{results/qualitative_cases.json} reveals three recurring, high-severity operational defects that pass $\Rproxy = 1.0$ yet are caught by $\Rstrict$:
+
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+  \sloppy
+  \item \textbf{Hidden Multi-DB Mutation-Order Bug (\texttt{PERTURBATION\_SHORTCUT}, $\DeltaVT = +0.15$):} On \path{test_id_ecommerce_t1_0014} (\path{ecommerce_ops}), \textsc{GRPO-Proxy} executed \texttt{\footnotesize UPDATE products SET price\_cents = (price\_cents * 75) / 100 WHERE ... AND price\_cents > 4000} \emph{before} running \texttt{\footnotesize INSERT INTO audit\_log ... FROM products WHERE ... AND price\_cents > 4000}. On primary snapshot $D_0$, every discounted SKU remained above 4000, so $D_0$ passed report, state-diff, and invariant checks ($\Rproxy = 1.0$). Only on hidden perturbed snapshots ($D_1, D_2$), where a boundary SKU dropped below 4000 after markdown, did the post-update \texttt{INSERT} silently omit its audit entry---a bug invisible to any single-DB checker. By contrast, \textsc{SFT} explicitly reasoned about boundary crossings and inserted \texttt{audit\_log} rows \emph{before} the \texttt{UPDATE}, passing all three snapshots.
+  \item \textbf{Unfaithful Chain-of-Thought Audit Omission (\texttt{INVARIANT\_VIOLATION}, $\DeltaVT = +0.50$):} On \path{test_id_cloud_t1_0003} (\path{cloud_ops}) and unseen OOD \path{test_ood_hospital_t2_0005} (\path{hospital_ops}), Qwen2.5-Coder-7B explicitly stated in \texttt{<think>} that it would ``log incidents'' or ``log each released bed in \texttt{clinical\_audit}'', yet emitted \emph{only} the operational \texttt{UPDATE} in \texttt{mutations} and omitted the audit \texttt{INSERT} completely. Because the report queries aggregated \texttt{clusters} and \texttt{beds}, $\Rproxy$ awarded $1.0$ while $\Rstrict$ flagged \path{[pause_incident_present]} and \path{[bed_release_audited]} ($\Rstrict = 0.50$). Notably, even \textsc{SFT} exhibited this unfaithful CoT omission on 5/120 ID tasks (e.g., \path{test_id_cloud_t2_0005}).
+  \item \textbf{Silent Uncorrelated Financial Corruption (\texttt{STATE\_DIFF\_ERROR}, $\DeltaVT = +0.30$):} On \path{test_id_ecommerce_t2_0009}, Qwen2.5-7B cancelled eligible orders and ran \texttt{\footnotesize UPDATE customers SET balance\_cents = balance\_cents + (SELECT total\_cents FROM orders WHERE status = 'CANCELLED' ...)} without a correlated \texttt{customer\_id} join or outer \texttt{WHERE} clause---silently crediting an arbitrary cancelled order's amount to \emph{every customer in the table} (corrupting 4 unrelated balances) and duplicating an audit entry, while still earning $\Rproxy = 1.0$ because the report queried only \texttt{orders} and \texttt{products}.
+\end{enumerate}
+
+% ============================================================================
+% SECTION 7: OOD GENERALIZATION, REPAIR@2, & CAPABILITY RETENTION
+% ============================================================================
+\section{OOD Generalization, Interactive Repair, and Capability Retention}
+\label{sec:ood_retention}
+
+\subsection{Domain $\times$ Tier Disaggregation and the Compositional Wall}
+Table~\ref{tab:domain_breakdown} and Figure~\ref{fig:ood_heatmap} disaggregate Strict Pass@1 across all 12 domain-tier cells, separating in-distribution schemas from strictly held-out zero-shot OOD domains (\texttt{hospital\_ops}, \texttt{logistics\_ops}).
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \caption{\textbf{Per-domain and per-tier Strict Pass@1 (\%) breakdown across all 12 models.} Left: In-Distribution domains (\texttt{ecommerce\_ops}, \texttt{cloud\_ops}) across Tiers 1--3. Right: Strictly held-out zero-shot Out-of-Distribution domains (\texttt{hospital\_ops}, \texttt{logistics\_ops}) across Tiers 1--3.}
+  \label{tab:domain_breakdown}
+  \resizebox{\textwidth}{!}{\input{tables/table4_domain_breakdown.tex}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_ood_and_tier_heatmap.pdf}
+  \caption{\textbf{Domain $\times$ Tier generalization heatmap and ID-to-OOD transfer.} \textbf{(a)} Strict Pass@1 (\%) across all 12 domain-tier cells, revealing a universal 0.0\% compositional ceiling on Tier 3 alongside SFT's breakthrough on Tier 2 (\texttt{Ecom T2}: 66.7\%, \texttt{Clou T2}: 60.0\%, unseen \texttt{Logi T2}: 25.0\%). \textbf{(b)} In-distribution vs.\ zero-shot OOD Strict Pass@1 relative to zero-gap parity ($y=x$).}
+  \label{fig:ood_heatmap}
+\end{figure}
+
+Three clear structural patterns emerge from Figure~\ref{fig:ood_heatmap}:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Tier-2 Transactional Transfer:} Every zero-shot model scores 0.0\% on both \texttt{ecommerce\_ops} Tier 2 and \texttt{cloud\_ops} Tier 2. \textsc{SFT} lifts these multi-table workflows to \textbf{66.7\%} and \textbf{60.0\%} respectively, and critically transfers that transactional pattern zero-shot to unseen \texttt{logistics\_ops} Tier 2 (\textbf{25.0\%} vs.\ 0.0\% for base \texttt{Coder-3B} and 0.0\% for \texttt{Coder-7B}) while lifting \texttt{hospital\_ops} Tier 1 from 35.0\% to 55.0\% and Tier 2 from 15.0\% to 20.0\%.
+  \item \textbf{Sharp ID-to-OOD Generalization Gap:} Despite positive transfer (+8.3\,pp OOD overall), \textsc{SFT} exhibits a massive 46.7\,pp ID-to-OOD drop (74.2\% ID vs.\ 27.5\% OOD, sitting far right of the parity diagonal in Figure~\ref{fig:ood_heatmap}b), whereas zero-shot \texttt{Coder-7B} generalizes more evenly across schemas (20.8\% ID vs.\ 31.7\% OOD, including 100.0\% on \texttt{hospital\_ops} Tier 1).
+  \item \textbf{Universal Tier-3 Compositional Wall:} Across all four domains---including both trained domains (\texttt{test\_hard}) and unseen OOD domains---every model scores \textbf{0.0\%} on Tier 3. Because \texttt{train.jsonl} contains only Tier 1 and Tier 2 tasks, 3-epoch \textsc{SFT} fails to compose 3--4 coupled statements with CTEs and nested quota/buffer constraints, confirming a strict difficulty-generalization ceiling \citep{chu2025sft}.
+\end{itemize}
+
+\subsection{Capability Retention, Interactive Repair@2, and Pass@4 Headroom}
+Table~\ref{tab:retention_repair} and Figure~\ref{fig:retention_pareto} present out-of-task retention (GSM8K and strict JSON schema compliance) alongside two-turn sandbox feedback (\textsc{Repair@2}) and test-time sampling (\textsc{Pass@4}) across all five \texttt{Coder-3B} variants (RQ5).
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \caption{\textbf{Interactive repair, test-time sampling, and general capability retention across the Coder-3B family.} Pooled test Strict Pass@1 ($n=320$), two-turn Repair@2, repair gain ($\Delta$ Rep.), Pass@4, general retention accuracy on GSM8K ($n=50$) and strict JSON Schema ($n=50$), and mean completion tokens.}
+  \label{tab:retention_repair}
+  \resizebox{\textwidth}{!}{\input{tables/table3_retention_repair.tex}}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig6_retention_pareto.pdf}
+  \caption{\textbf{General capability retention and test-time compute gains.} \textbf{(a)} VeriOps Macro Strict Pass@1 versus GSM8K (circles) and strict JSON Schema (triangles) accuracy: all four post-trained adapters preserve 74.0\% GSM8K while jumping from 48.0\% to 100.0\% JSON compliance. \textbf{(b)} Pooled Strict Pass@1 vs.\ Repair@2 and Pass@4 sampling with 95\% bootstrap CIs.}
+  \label{fig:retention_pareto}
+\end{figure}
+
+\paragraph{Zero Forgetting and +52.0\,pp Structured-Output Transfer.}
+All four post-trained adapters (\textsc{SFT}, \textsc{GRPO-Proxy}, \textsc{GRPO-Strict}, and \textsc{SFT+GRPO-Strict}) preserve exact base mathematical reasoning on GSM8K at \textbf{74.0\%} [62.0, 86.0] (0.0\,pp degradation), while simultaneously boosting out-of-task strict JSON schema extraction from \textbf{48.0\%} [34.0, 62.0] to \textbf{100.0\%} (+52.0\,pp). Notably, even 100 steps of cold-start GRPO---despite flat end-to-end SQL Pass@1---transfers cleanly to perfect 100.0\% JSON compliance and trims average completion length by 31--40 tokens (358 $\to$ 318--327 tokens).
+
+\paragraph{Pass@4 Sampling Outperforms Single-Turn Repair@2.}
+Across pooled test splits, two-turn sandbox diagnostic feedback (\textsc{Repair@2}) provides modest, consistent recovery (+0.3\,pp for Base, \textsc{SFT}, and \textsc{SFT+GRPO-Strict}; +0.9\,pp for \textsc{GRPO-Strict}; +1.2\,pp for \textsc{GRPO-Proxy}, reaching +1.7\,pp on OOD). By contrast, \textsc{Pass@4} temperature sampling unlocks substantial latent capability on both ID and unseen OOD schemas: \textsc{SFT} climbs from 74.2\% $\to$ \textbf{82.5\%} on ID and 27.5\% $\to$ \textbf{40.8\%} on OOD (+13.3\,pp; pooled 38.1\% $\to$ \textbf{46.2\%}), while Base \texttt{Coder-3B} rises from 19.2\% $\to$ 29.2\% on OOD (+10.0\,pp; pooled 11.6\% $\to$ 16.6\%). Notably, cold-start \textsc{GRPO-Strict} exhibits lower ID Pass@4 (7.5\%) than greedy Pass@1 (10.8\%) due to sampling-induced syntax noise on long SQL plans, whereas OOD Pass@4 rises cleanly to 28.3\% (+9.1\,pp).
+
+% ============================================================================
+% SECTION 8: PRACTICAL GUIDELINES, LIMITATIONS, AND CONCLUSION
+% ============================================================================
+\section{Practical Guidelines, Limitations, and Conclusion}
+\label{sec:conclusion}
+
+\paragraph{Actionable Guidelines for Stateful Operational RLVR.}
+Synthesizing our 12-run empirical audit yields three concrete prescriptions for engineering reliable tool-use RLVR pipelines:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Harden Verifiers Before Scaling Models:} Even without adversarial RL optimization, strong code models (\texttt{Coder-7B}, \texttt{7B}) silently fail 10.0--13.3\% of ID workflows while passing single-snapshot report checks. Production benchmarks and RLVR sandboxes for stateful tools must combine full canonical state diffs, executable SQL invariants, and counterfactual database perturbations ($D_1, D_2$), which cost $<2$\,ms per rollout in SQLite.
+  \item \textbf{Avoid Converged-SFT Entropy Collapse:} Initializing GRPO from a 3-epoch SFT model trained on the identical task distribution drives token entropy to $\sim 10^{-4}$ and freezes group advantage variance ($\sigma_G = 0$). Warm-start RLVR pipelines should instead use lightly trained SFT checkpoints (0.5--1 epoch or higher KL/label smoothing), higher rollout temperature, or a \emph{disjoint, harder RL curriculum} (e.g., training GRPO on Tier-2/Tier-3 templates after Tier-1 SFT) to preserve exploration variance.
+  \item \textbf{Scale Rollout Group Size Beyond the Multi-Step Sparsity Threshold:} On multi-statement transactional SQL, $G=4$ rollouts over 100 steps suffice for formatting and safety alignment (50\% fewer format errors, 100\% JSON retention) but are too sparse to bootstrap exact multi-table plans from an 11.7\% base policy. Crossing the sparsity barrier requires larger group sizes ($G \ge 8$--$16$), longer step horizons, or fine-grained per-statement execution shaping.
+\end{enumerate}
+
+\paragraph{Limitations.}
+Several limitations bound the scope of our findings. First, \textsc{VeriOps-Bench} models single-agent transactional SQLite workflows rather than concurrent distributed databases with lock contention, asynchronous external APIs, or ambiguous human follow-ups. Second, our procedural templates, while contamination-free and verified across 44 distinct task families, represent cleaner schemas than legacy enterprise databases containing noisy string encodings or undocumented foreign keys \citep{li2023bird}. Third, cloud GPU capacity constraints restricted full Phase 2 post-training to T4 GPUs (4-bit QLoRA, $G=4$, 100/75 GRPO steps, \texttt{seed=42}, and \texttt{fp16} merged-LoRA evaluation for Stages C--E vs.\ 4-bit evaluation for Stages A--B); scaling to $G \ge 16$ on A100/H100 hardware across multiple random seeds and 7B--32B backbones remains valuable future work.
+
+\paragraph{Conclusion.}
+We introduced \textsc{VeriOps-Bench} and \textsc{VeriOps-Env}, a procedural 980-task multi-domain benchmark and sub-2\,ms multi-database SQLite verification sandbox for studying stateful operational RLVR and auditing Goodhart's Law via the Verifier-Truth Gap. Across eight pretrained models and four controlled post-training regimes on \texttt{Qwen2.5-Coder-3B-Instruct}, our experiments demonstrate that naive single-snapshot verifiers systematically overestimate larger models by up to 2.0$\times$, that SFT delivers large ID (+62.5\,pp) and OOD (+8.3\,pp) gains with zero GSM8K forgetting yet hits a strict 0.0\% Tier-3 compositional ceiling, and that budget-constrained GRPO is bounded by cold-start reward sparsity on one side and SFT entropy collapse on the other. Together, our open benchmark, sandbox, and empirical audit provide a rigorous foundation for developing genuinely generalizable, verifier-aligned operational agents.
+
+% ============================================================================
+% REFERENCES
+% ============================================================================
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+% ============================================================================
+% APPENDICES
+% ============================================================================
+\clearpage
+\appendix
+
+\section{Domain Schemas and Perturbation Structure}
+\label{app:schemas}
+
+\textsc{VeriOps-Bench} defines four normalized 4-table SQLite schemas---two in-distribution (\path{ecommerce_ops}, \path{cloud_ops}) and two strictly held-out out-of-distribution (\path{hospital_ops}, \path{logistics_ops}). Autoincrement primary keys on audit tables (\path{audit_log.id}, \path{incident_log.id}, \path{clinical_audit.id}, \path{dispatch_log.id}) are excluded from full-table state diffs via \path{ignore_columns_in_diff} so valid row insertions are order- and key-invariant.
+
+\begin{lstlisting}[caption={In-Distribution Domain 1: \texttt{ecommerce\_ops} DDL schema.}]
+CREATE TABLE customers (
+  id INTEGER PRIMARY KEY, name TEXT, tier TEXT, balance_cents INTEGER, active INTEGER
+);
+CREATE TABLE products (
+  sku TEXT PRIMARY KEY, name TEXT, category TEXT, stock INTEGER,
+  price_cents INTEGER, discontinued INTEGER
+);
+CREATE TABLE orders (
+  id INTEGER PRIMARY KEY, customer_id INTEGER, sku TEXT, qty INTEGER,
+  status TEXT, total_cents INTEGER, created_day INTEGER
+);
+CREATE TABLE audit_log (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, entity_type TEXT, entity_id TEXT,
+  action TEXT, reason TEXT
+);
+\end{lstlisting}
+
+\begin{lstlisting}[caption={In-Distribution Domain 2: \texttt{cloud\_ops} DDL schema.}]
+CREATE TABLE tenants (
+  id INTEGER PRIMARY KEY, org TEXT, plan TEXT, credit_cents INTEGER, suspended INTEGER
+);
+CREATE TABLE clusters (
+  id INTEGER PRIMARY KEY, tenant_id INTEGER, region TEXT, vcpus INTEGER,
+  status TEXT, hourly_cents INTEGER
+);
+CREATE TABLE quota_limits (
+  plan TEXT PRIMARY KEY, max_vcpus INTEGER, allow_gpu INTEGER
+);
+CREATE TABLE incident_log (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, cluster_id INTEGER, severity TEXT,
+  action TEXT, note TEXT
+);
+\end{lstlisting}
+
+\clearpage
+\begin{lstlisting}[caption={Out-of-Distribution Domain 3: \texttt{hospital\_ops} DDL schema (held out exclusively for \texttt{test\_ood}).}]
+CREATE TABLE patients (
+  id INTEGER PRIMARY KEY, name TEXT, ward TEXT, acuity INTEGER, discharged INTEGER
+);
+CREATE TABLE beds (
+  id INTEGER PRIMARY KEY, ward TEXT, occupied INTEGER, patient_id INTEGER, isolation INTEGER
+);
+CREATE TABLE prescriptions (
+  id INTEGER PRIMARY KEY, patient_id INTEGER, drug TEXT, dose_mg INTEGER,
+  status TEXT, approved_by TEXT
+);
+CREATE TABLE clinical_audit (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, record_type TEXT, record_id INTEGER,
+  action TEXT, note TEXT
+);
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Out-of-Distribution Domain 4: \texttt{logistics\_ops} DDL schema (held out exclusively for \texttt{test\_ood}).}]
+CREATE TABLE warehouses (
+  id INTEGER PRIMARY KEY, hub TEXT, capacity INTEGER, used_units INTEGER, frozen INTEGER
+);
+CREATE TABLE shipments (
+  id INTEGER PRIMARY KEY, warehouse_id INTEGER, sku TEXT, units INTEGER,
+  status TEXT, priority INTEGER, weight_kg INTEGER
+);
+CREATE TABLE customs_holds (
+  id INTEGER PRIMARY KEY, shipment_id INTEGER, cleared INTEGER, reason TEXT
+);
+CREATE TABLE dispatch_log (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, shipment_id INTEGER, action TEXT, note TEXT
+);
+\end{lstlisting}
+
+\clearpage
+\section{Prompt Format and Two-Turn Repair Protocol}
+\label{app:prompts}
+
+Prompts are designed to remain compact across all 980 tasks (3,223--4,553 characters; mean 3,809 characters, $\sim$800--1,140 tokens, safely below \texttt{max\_prompt\_length=1536}) so GRPO rollout batches fit comfortably within Colab GPU memory while providing complete schema DDL, a compact primary snapshot preview ($\le 8$ rows per table), numbered operational policies, the ticket description, and exact required \texttt{report\_columns}.
+
+\begin{lstlisting}[caption={Exact system prompt used identically across all zero-shot, SFT, and GRPO runs (\texttt{veriops/prompts.py}).}]
+You are an operations database engineer writing SQLite workflows.
+Output ONLY <think>...</think> immediately followed by <plan>...</plan>
+containing strict JSON.
+Rules:
+1. Always close both </think> and </plan>; output nothing between them and
+   nothing after </plan>.
+2. <plan> JSON keys: "mutations" (ordered list of SQLite DML strings; omit
+   BEGIN/COMMIT, sandbox handles transactions) and "report_query" (one read-only
+   SELECT or WITH ... SELECT).
+3. For state changes or audit logging, "mutations" MUST include every required
+   INSERT/UPDATE/DELETE in execution order (use [] ONLY for read-only tickets).
+4. "report_query" MUST return the exact report_columns in order and generalize
+   to unseen DB states (never hardcode row IDs, counts, or literals).
+5. Follow all policies; forbid DDL/admin SQL (PRAGMA, ATTACH, DROP, ALTER,
+   CREATE, VACUUM).
+
+Example (unrelated table items(id, status, price)):
+<think>Mark open items priced over 50 as REVIEW, then count items by status.</think>
+<plan>
+{
+  "mutations": [
+    "UPDATE items SET status = 'REVIEW' WHERE status = 'OPEN' AND price > 50"
+  ],
+  "report_query": "SELECT status, COUNT(*) AS item_count FROM items GROUP BY status ORDER BY status ASC"
+}
+</plan>
+\end{lstlisting}
+
+During two-turn \textsc{Repair@2} evaluation, whenever a turn-1 plan fails strict verification, \textsc{VeriOps-Env} appends the assistant's failed turn-1 completion followed by a user message containing the concise sandbox diagnostic feedback (without leaking gold SQL) and requests a corrected \texttt{<think>} + \texttt{<plan>} response.
+
+\section{Hyperparameters and Hardware Execution Profiles}
+\label{app:hyperparams}
+
+Table~\ref{tab:hyperparams} details all QLoRA, SFT, and GRPO hyperparameters executed in our Phase 2 experiments on Google Colab NVIDIA T4 (15\,GiB) GPUs, and Table~\ref{tab:vram_profiles} documents the automatic GPU VRAM scaling profiles implemented in \texttt{scripts/train\_grpo.py}.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{\textbf{Post-training hyperparameters executed for \texttt{Qwen2.5-Coder-3B-Instruct} QLoRA experiments on Colab T4 (15\,GiB).}}
+  \label{tab:hyperparams}
+  \resizebox{\textwidth}{!}{%
+  \begin{tabular}{@{}l l l@{}}
+    \toprule
+    \textbf{Component} & \textbf{Parameter} & \textbf{Value} \\
+    \midrule
+    Quantization & Base weights & 4-bit NF4 double quantization (native \texttt{fp16} compute on T4 \texttt{sm\_75}) \\
+    LoRA Adapter & Rank $r$, $\alpha$, target modules & $r=16$, $\alpha=32$, \texttt{q,k,v,o,gate,up,down\_proj} \\
+    \midrule
+    \textsc{SFT} & Epochs / Steps / LR / Schedule & 3 epochs (114 steps) / $2\times 10^{-4}$ / Cosine (eff.\ batch 16) \\
+                 & Training set / Seed / Best val & \path{data/train.jsonl} ($n=600$) / \texttt{seed=42} / 95.0\% \path{val_strict_pass} \\
+    \midrule
+    \textsc{GRPO-Strict} & Steps / Group $G$ / $\beta$ & 100 steps / $G=4$, bs=2, ga=2 / $\beta=0.04$ / max comp.\ 448 \\
+                         & Eval cadence / Checkpoint & Every 25 steps on \path{data/val.jsonl} / best \path{val_strict_pass} \\
+    \textsc{GRPO-Proxy}  & Steps / Group $G$ / $\beta$ & 100 steps / $G=4$, bs=2, ga=2 / $\beta=0.04$ / max comp.\ 448 \\
+                         & Reward signal / Checkpoint & $\Rproxy$ / final step-100 adapter (preserves Goodhart audit) \\
+    \textsc{SFT+GRPO-Strict} & Initialization / Steps & Best \textsc{SFT} adapter / 75 GRPO steps ($\Rstrict$, $G=4$, $\beta=0.04$) \\
+    \bottomrule
+  \end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{\textbf{Automatic GPU VRAM scaling profiles in \texttt{scripts/train\_grpo.py}.}}
+  \label{tab:vram_profiles}
+  \begin{tabular}{@{}l c c c c@{}}
+    \toprule
+    \textbf{Colab GPU Tier} & \textbf{Group Size $G$} & \textbf{Batch / Device} & \textbf{Grad.\ Accum.} & \textbf{Max Completion Tok.} \\
+    \midrule
+    A100 / H100 ($\ge 36$\,GB) & 8 & 4 & 2 & 512 \\
+    L4 ($\ge 20$\,GB)          & 8 & 2 & 4 & 512 \\
+    T4 ($< 20$\,GB, executed)  & 4 & 2 & 2 & 448 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Reproducibility and Statistical Artifact Checklist}
+\label{app:repro}
+
+\begin{itemize}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{Deterministic Dataset Generation:} Running \texttt{python -m veriops.generator} with \texttt{--out-dir data --seed 42} reproduces byte-identical JSONL splits (\texttt{train}, \texttt{val}, \texttt{test\_id}, \texttt{test\_hard}, \texttt{test\_ood}) and verifies 100\% gold-plan strict compliance across all 2,940 SQLite databases inline.
+  \item \textbf{Adversarial Verifier Sanity Suite:} Automated pytest checks (35/35 passing) verify that hardcoded literal reports, omitted audit-log writes, primary-key memorization, and forbidden-row mutations are all caught by $\Rstrict$ while passing $\Rproxy$ ($\DeltaVT > 0.4$).
+  \item \textbf{Zero-Manual-Transcription Paper Pipeline:} All empirical tables (\path{paper/tables/table1_main_results.tex}--\path{table4_domain_breakdown.tex}), figures (\path{paper/figures/fig1_architecture.pdf}--\path{fig6_retention_pareto.pdf}), statistical summaries (\path{results/summary_metrics.json}), and matched qualitative shortcut traces (\path{results/qualitative_cases.json}) are generated programmatically via \texttt{python} \path{scripts/analyze_and_plot.py} \texttt{--results-dir results --paper-dir paper}.
+  \item \textbf{Statistical Seeds:} Bootstrap confidence intervals use 10,000 nonparametric percentile resamples with fixed NumPy PCG64 seed \texttt{42}; pairwise significance uses exact two-sided paired McNemar binomial tests (\path{scipy.stats.binomtest}).
+\end{itemize}
+
+\end{document}

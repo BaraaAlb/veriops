@@ -1,0 +1,3 @@
+{"run_name": "sft_qwen3b_coder", "step": 38, "val_strict_pass": 0.716667, "val_proxy_pass": 0.716667, "val_mean_vt_gap": 0.0, "val_mean_strict_reward": 0.784167}
+{"run_name": "sft_qwen3b_coder", "step": 76, "val_strict_pass": 0.95, "val_proxy_pass": 0.95, "val_mean_vt_gap": 0.0, "val_mean_strict_reward": 0.95}
+{"run_name": "sft_qwen3b_coder", "step": 114, "val_strict_pass": 0.95, "val_proxy_pass": 0.95, "val_mean_vt_gap": 0.0, "val_mean_strict_reward": 0.95}
